@@ -25,7 +25,8 @@ public class VoicevoxUECore : ModuleRules
 				"Slate",
 				"SlateCore",
 				"Json",
-				"JsonUtilities"
+				"JsonUtilities",
+				"HTTP"
 			}
 		);
 	}

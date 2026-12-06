@@ -85,6 +85,20 @@ public:
 	 */
 	static bool FramePhonemeToJsonObject(const FVoicevoxFramePhoneme& FramePhoneme, FString& OutJsonString);
 	
+	/**
+	 * @brief VOICEVOXから受信したAccentPhraseの無名配列のJSONを変換する
+	 * @param [in] JsonString : AccentPhraseのJSON
+	 * @retun AccentPhrase (アクセント句)の配列
+	 */
+	static TArray<FVoicevoxAccentPhrase> JsonObjectConverterToAccentPhrase(const FString& JsonString);
+	
+	/**
+	 * @brief VOICEVOXから受信したRegisteredUserDictWordの連想配列のJSONを変換する
+	 * @param [in] JsonString : RegisteredUserDictWordのJSON
+	 * @retun ユーザ辞書に登録した単語データのMap
+	 */
+	static TMap<FGuid, FVoicevoxRegisteredUserDictWord> JsonObjectConverterToRegisteredUserDictWord(const FString& JsonString);
+	
 private:
 	
 	/**

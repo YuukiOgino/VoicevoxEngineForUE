@@ -33,16 +33,20 @@ public:
 	//----------------------------------------------------------------
 	// Function
 	//----------------------------------------------------------------
-	
+private:
 	//--------------------------------
 	// コンストラクタ
 	//--------------------------------
-
+	
 	/**
 	 * @brief コンストラクタ
 	 */
-	UVoicevoxWebClientSubsystem() = default;
+	UVoicevoxWebClientSubsystem():UVoicevoxWebApiSubsystem(
+	{
+		{VoicevoxWebApi::Audio_Query, TEXT("/audio_query")},
+	}){}
 
+public:
 	//--------------------------------
 	// override
 	//--------------------------------

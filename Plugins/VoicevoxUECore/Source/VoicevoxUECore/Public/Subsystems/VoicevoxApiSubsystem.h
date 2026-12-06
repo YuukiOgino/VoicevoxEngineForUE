@@ -40,20 +40,6 @@ protected:
 	 * @param[in] MessageFormat : エラーメッセージのフォーマット
 	 */
 	VOICEVOXUECORE_API static void ShowVoicevoxErrorMessage(const FString& MessageFormat);
-
-	/**
-	 * @brief VOICEVOXから受信したAccentPhraseの無名配列のJSONを変換する
-	 * @param [in] JsonString : AccentPhraseのJSON
-	 * @retun AccentPhrase (アクセント句)の配列
-	 */
-	VOICEVOXUECORE_API static TArray<FVoicevoxAccentPhrase> JsonObjectConverterToAccentPhrase(const FString& JsonString);
-	
-	/**
-	 * @brief VOICEVOXから受信したRegisteredUserDictWordの連想配列のJSONを変換する
-	 * @param [in] JsonString : RegisteredUserDictWordのJSON
-	 * @retun ユーザ辞書に登録した単語データのMap
-	 */
-	VOICEVOXUECORE_API static TMap<FGuid, FVoicevoxRegisteredUserDictWord> JsonObjectConverterToRegisteredUserDictWord(const FString& JsonString);
 	
 public:
 

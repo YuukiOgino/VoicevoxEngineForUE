@@ -462,7 +462,7 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxNativeCoreSubsystem::OpenJTalkRcAnalyze(c
 	}
 	
 	// JSONが無名配列で来るので変換する
-	Analyze = JsonObjectConverterToAccentPhrase(UTF8_TO_TCHAR(AccentPhrases));
+	Analyze = FVoicevoxJsonObjectConverter::JsonObjectConverterToAccentPhrase(UTF8_TO_TCHAR(AccentPhrases));
 	JsonFree(AccentPhrases);
 	return Analyze;
 }
@@ -1048,7 +1048,7 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxNativeCoreSubsystem::SynthesizerCreateAcc
 		else
 		{
 			// JSONが無名配列で来るので変換する
-			AccentPhrasesList = JsonObjectConverterToAccentPhrase(UTF8_TO_TCHAR(AccentPhrases));
+			AccentPhrasesList = FVoicevoxJsonObjectConverter::JsonObjectConverterToAccentPhrase(UTF8_TO_TCHAR(AccentPhrases));
 			JsonFree(AccentPhrases);
 		}
 	}
@@ -1103,7 +1103,7 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxNativeCoreSubsystem::SynthesizerReplace(c
 		else
 		{
 			// JSONが無名配列で来るので変換する
-			AccentPhrasesList = JsonObjectConverterToAccentPhrase(UTF8_TO_TCHAR(AccentPhrasesJSON));
+			AccentPhrasesList = FVoicevoxJsonObjectConverter::JsonObjectConverterToAccentPhrase(UTF8_TO_TCHAR(AccentPhrasesJSON));
 			JsonFree(AccentPhrasesJSON);
 		}
 	}
@@ -2037,7 +2037,7 @@ bool UVoicevoxNativeCoreSubsystem::UserDictRemoveWord(const TArray<uint8_t>& Wor
 TMap<FGuid, FVoicevoxRegisteredUserDictWord> UVoicevoxNativeCoreSubsystem::GetUserDictWord()
 {
 	const FString Result = UserDictToJson();
-	TMap<FGuid, FVoicevoxRegisteredUserDictWord> Map = JsonObjectConverterToRegisteredUserDictWord(Result);
+	TMap<FGuid, FVoicevoxRegisteredUserDictWord> Map = FVoicevoxJsonObjectConverter::JsonObjectConverterToRegisteredUserDictWord(Result);
 	return Map;
 }
 

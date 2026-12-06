@@ -169,7 +169,7 @@ enum class VoicevoxResultCode : int32_t
  * @brief ユーザー辞書の単語の種類。
  */
 enum VoicevoxUserDictWordType : int32_t
- {
+{
     /**
      * 固有名詞。
      */
@@ -190,7 +190,19 @@ enum VoicevoxUserDictWordType : int32_t
      * 接尾辞。
      */
     VOICEVOX_USER_DICT_WORD_TYPE_SUFFIX = 4,
-  };
+};
+
+/**
+ * @enum VoicevoxWebApi
+ * @brief WebAPIのEnum
+ */
+enum class VoicevoxWebApi : int32_t
+{
+    /**
+     * 音声合成用のクエリを作成する
+     */
+    Audio_Query,
+};
 
 //------------------------------------------------------------------------
 // typedef
@@ -333,4 +345,20 @@ struct VoicevoxUserDictWord
      * 優先度
      */
     uint32_t priority;
-} ;
+};
+
+
+struct ValidationError
+{
+    TArray<FString> loc;
+    FString msg;
+    FString type;
+    FString input;
+    UObject ctx;
+};
+
+struct HTTPValidationError
+{
+    TArray<ValidationError> detail;
+};
+
