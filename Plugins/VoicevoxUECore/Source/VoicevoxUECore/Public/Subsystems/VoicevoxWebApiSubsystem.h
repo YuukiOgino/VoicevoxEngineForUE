@@ -25,7 +25,13 @@ class UVoicevoxWebApiSubsystem : public UVoicevoxApiSubsystem
 	GENERATED_BODY()
 	
 	//! 接続先のURL
-	FString BaseUrl = TEXT("http://127.0.0.1:50021/");
+	FString BaseUrl = TEXT("http://127.0.0.1:50021");
+	
+	//! 使用するコアバージョン
+	FString CoreVersion = TEXT("");
+	
+	//! タイムアウト秒数
+	float TimeoutSecs = 120.f;
 	
 	//! API名のMap
 	const TMap<VoicevoxWebApi, FString> ApiNameMap;
@@ -63,6 +69,17 @@ public:
 	 */
 	void SetBaseUrl(const FString& NewBaseUrl);
 	
+	/**
+	 * @brief 使用するVOICEVOX COREバージョンをセットする
+	 * @param Version : 使用するVOICEVOX COREバージョン（デフォルトは空欄「サーバー側のデフォルト使用」）
+	 */
+	void SetCoreVersion(const FString& Version);
+	
+	/**
+	 * @brief タイムアウト秒数をセットする
+	 * @param Secs  : タイムアウト秒数（デフォルトは120秒）
+	 */
+	void SetTimeOut(const float Secs);
 	
 	VOICEVOXUECORE_API virtual FVoicevoxAudioQuery GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) override;
 	
