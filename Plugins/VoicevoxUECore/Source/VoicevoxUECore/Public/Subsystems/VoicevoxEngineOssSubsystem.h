@@ -46,18 +46,27 @@ public:
 	 */
 	UVoicevoxEngineOssSubsystem() = default;
 	
+	//--------------------------------
+	// クエリ作成
+	//--------------------------------
 	
+	/**
+	 * @brief 音声合成用のクエリを作成する
+	 * @param[in] StyleId スタイルID
+	 * @param[in] Message 音声データに変換するtextデータ
+	 * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
+	 */
 	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) override;
 	
 protected:
 	
 	//--------------------------------	
-	// VOICEVOX CORE Error関連
+	// VOICEVOX Web Error関連
 	//--------------------------------
 	
 	/**
-	 * @brief エラー結果をメッセージに変換して通知
+	 * @brief エラー結果を通知
 	 * @param [in] JsonString : サーバーから受け取ったエラーのJSON文字列
 	 */
-	VOICEVOXUECORE_API void VoicevoxShowHttpErrorResultMessage(const FString& JsonString) const;
+	VOICEVOXUECORE_API void VoicevoxErrorResultNotification(const FString& JsonString) const;
 };

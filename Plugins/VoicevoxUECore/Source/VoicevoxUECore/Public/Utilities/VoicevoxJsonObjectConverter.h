@@ -99,6 +99,11 @@ public:
 	 */
 	static TMap<FGuid, FVoicevoxRegisteredUserDictWord> JsonObjectConverterToRegisteredUserDictWord(const FString& JsonString);
 	
+	/**
+	 * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
+	 * @param [in] JsonString : ValidationErrorのJSON
+	 * @retun ValidationError
+	 */
 	static FHTTPValidationError JsonObjectConverterToValidationError(const FString& JsonString);
 	
 private:

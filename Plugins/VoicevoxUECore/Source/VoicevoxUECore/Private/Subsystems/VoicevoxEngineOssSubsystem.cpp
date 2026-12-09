@@ -9,6 +9,16 @@
 #include "PlatformHttp.h"
 #include "Utilities/VoicevoxJsonObjectConverter.h"
 
+//--------------------------------
+// クエリ作成
+//--------------------------------
+	
+/**
+ * @brief 音声合成用のクエリを作成する
+ * @param[in] StyleId スタイルID
+ * @param[in] Message 音声データに変換するtextデータ
+ * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
+ */
 void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
 {
 
@@ -36,7 +46,7 @@ void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, c
 			}
 			case 422:
 			{
-				VoicevoxShowHttpErrorResultMessage(JsonString);
+				VoicevoxErrorResultNotification(JsonString);
 				break;
 			}
 			default:
@@ -45,10 +55,14 @@ void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, c
 	});
 }
 
+//--------------------------------	
+// VOICEVOX Web Error関連
+//--------------------------------
+
 /**
- * @brief エラー結果をメッセージに変換して通知
+ * @brief エラー結果を通知
  */
-void UVoicevoxEngineOssSubsystem::VoicevoxShowHttpErrorResultMessage(const FString& JsonString) const
+void UVoicevoxEngineOssSubsystem::VoicevoxErrorResultNotification(const FString& JsonString) const
 {
 	const FHTTPValidationError ValidationError = FVoicevoxJsonObjectConverter::JsonObjectConverterToValidationError(JsonString);
 	ReceiveValidationErrorDelegate.ExecuteIfBound(ValidationError);

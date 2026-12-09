@@ -117,7 +117,17 @@ public:
 	 * @param Secs  : タイムアウト秒数（デフォルトは120秒）
 	 */
 	void SetTimeOut(const float Secs);
+
+	//--------------------------------
+	// クエリ作成
+	//--------------------------------
 	
+	/**
+	 * @brief 音声合成用のクエリを作成する
+	 * @param[in] StyleId スタイルID
+	 * @param[in] Message 音声データに変換するtextデータ
+	 * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
+	 */
 	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) {};
 	
 };

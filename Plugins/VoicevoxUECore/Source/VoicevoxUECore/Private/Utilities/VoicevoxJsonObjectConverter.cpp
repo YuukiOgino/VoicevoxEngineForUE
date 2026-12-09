@@ -404,6 +404,9 @@ TMap<FGuid, FVoicevoxRegisteredUserDictWord> FVoicevoxJsonObjectConverter::JsonO
 	return Result;
 }
 
+/**
+ * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
+ */
 FHTTPValidationError FVoicevoxJsonObjectConverter::JsonObjectConverterToValidationError(const FString& JsonString)
 {
 	FHTTPValidationError ValidationError;
