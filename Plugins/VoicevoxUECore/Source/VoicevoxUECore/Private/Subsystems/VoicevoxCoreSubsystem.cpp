@@ -168,7 +168,6 @@ bool UVoicevoxCoreSubsystem::IsLoadedVoiceModel(const FString& VvmFileName) cons
  */
 FVoicevoxAudioQuery UVoicevoxCoreSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana) const
 {
-	WebInstance->GetAudioQuery(StyleId, Message, bKana);
 	return NativeInstance->GetAudioQuery(StyleId, Message, bKana);
 }
 
