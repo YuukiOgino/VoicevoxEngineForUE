@@ -11,6 +11,10 @@
 
 DEFINE_LOG_CATEGORY(LogVoicevoxWebApi);
 
+//--------------------------------
+// 通信設定関連
+//--------------------------------
+
 /**
  * @brief 接続先のURLをセットする
  */
@@ -35,7 +39,14 @@ void UVoicevoxWebApiSubsystem::SetTimeOut(const float Secs)
 	TimeoutSecs = Secs;
 }
 
-void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const FString& Verb, const FString& Body, FResponsesCallback Callback) const
+//--------------------------------
+// サーバー通信関連
+//--------------------------------
+	
+/**
+ * @brief サーバー通信を実施
+ */
+void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Body, FResponsesCallback Callback) const
 {
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
@@ -47,7 +58,7 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const FString& Ver
 	const FString Url = FString::Printf(TEXT("%s%s"), *BaseUrl, *ApiName);
 	
 	const TSharedRef<IHttpRequest> Request = FHttpModule::Get().CreateRequest();
-	Request->SetVerb(Verb);
+	Request->SetVerb(StaticEnum<EVoicevoxRequestVerb>()->GetNameStringByValue(static_cast<int64>(Verb)));
 	Request->SetTimeout(TimeoutSecs);
 	if (Body.IsEmpty())
 	{
@@ -55,8 +66,17 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const FString& Ver
 	}
 	else
 	{
-		const FString UrlAndQuery = FString::Printf(TEXT("%s?%s"), *Url , *Body);
-		Request->SetURL(UrlAndQuery);
+		// 以下二つはクエリパラメータ前にUUIDを付ける必要があるので、フォーマットを少し買える（UUIDはBodyに含める）
+		if (Api == VoicevoxWebApi::User_Dict_Word_Put || Api == VoicevoxWebApi::User_Dict_Word_Delete)
+		{
+			const FString UrlAndQuery = FString::Printf(TEXT("%s%s"), *Url , *Body);
+			Request->SetURL(UrlAndQuery);
+		}
+		else
+		{
+			const FString UrlAndQuery = FString::Printf(TEXT("%s?%s"), *Url , *Body);
+			Request->SetURL(UrlAndQuery);
+		}
 	}
 	
 	Request->OnProcessRequestComplete().BindLambda( [Callback, this](const FHttpRequestPtr& HttpRequest, const FHttpResponsePtr& HttpResponse, const bool bSucceeded)
@@ -80,8 +100,10 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const FString& Ver
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
 		}
 		
+		// バリデートエラーの場合はJSONをログに表示
 		if  (Code == 422)
 		{
+			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("%s"), *Json);
 		}
 		

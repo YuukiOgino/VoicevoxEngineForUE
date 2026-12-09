@@ -54,9 +54,17 @@ public:
 	 * @brief 音声合成用のクエリを作成する
 	 * @param[in] StyleId スタイルID
 	 * @param[in] Message 音声データに変換するtextデータ
-	 * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) override;
+	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
+	
+	/**
+	 * @brief 音声合成用のクエリをプリセットを用いて作成する
+	 * @param[in] PresetId プリセットID
+	 * @param[in] Message 音声データに変換するtextデータ
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+	 */
+	VOICEVOXUECORE_API virtual void GetAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
 	
 protected:
 	

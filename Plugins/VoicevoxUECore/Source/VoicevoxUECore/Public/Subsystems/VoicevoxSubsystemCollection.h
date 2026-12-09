@@ -13,6 +13,7 @@
 #include "Subsystems/SubsystemCollection.h"
 
 class UVoicevoxCoreApiObject;
+class UVoicevoxWebApiObject;
 
 /**
  * @class FVoicevoxSubsystemCollection

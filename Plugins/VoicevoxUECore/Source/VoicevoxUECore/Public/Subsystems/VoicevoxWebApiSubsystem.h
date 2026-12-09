@@ -10,8 +10,13 @@
 
 #include "CoreMinimal.h"
 #include "VoicevoxApiDefined.h"
+#include "VoicevoxUEDefined.h"
 #include "VoicevoxWebApiSubsystem.generated.h"
 
+/**
+ * @typedef FResponsesCallback
+ * @brief 通信処理完了のコールバック関数
+ */
 using FResponsesCallback = TFunction<void(const int, const FString&)>;
 
 /**
@@ -87,12 +92,12 @@ protected:
 	
 	/**
 	 * @brief サーバー通信を実施
-	 * @param Api 
-	 * @param Verb 
-	 * @param Body 
-	 * @param Callback 
+	 * @param [in]  Api			: API名
+	 * @param [in]  Verb		: HTTP リクエストメソッド
+	 * @param [in]  Body		: Body もしくはクエリパラメータ
+	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
 	 */
-	void Send(VoicevoxWebApi Api, const FString& Verb, const FString& Body, FResponsesCallback Callback) const;
+	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Body, FResponsesCallback Callback) const;
 	
 public:
 	
@@ -126,10 +131,17 @@ public:
 	 * @brief 音声合成用のクエリを作成する
 	 * @param[in] StyleId スタイルID
 	 * @param[in] Message 音声データに変換するtextデータ
-	 * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) {};
+	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bEnableKatakanaEnglish=true) {}
 	
+	/**
+	 * @brief 音声合成用のクエリをプリセットを用いて作成する
+	 * @param[in] PresetId プリセットID
+	 * @param[in] Message 音声データに変換するtextデータ
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+	 */
+	VOICEVOXUECORE_API virtual void GetAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) {}
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

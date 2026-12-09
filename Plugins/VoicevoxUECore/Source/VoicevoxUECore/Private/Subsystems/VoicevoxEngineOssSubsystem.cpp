@@ -15,25 +15,20 @@
 	
 /**
  * @brief 音声合成用のクエリを作成する
- * @param[in] StyleId スタイルID
- * @param[in] Message 音声データに変換するtextデータ
- * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
  */
-void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
+void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
 
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Message));
 	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
-	QueryString.Appendf(TEXT("enable_katakana_english=%s"), bKana ? TEXT("true") : TEXT("false"));
+	QueryString.Appendf(TEXT("enable_katakana_english=%s"), bEnableKatakanaEnglish ? TEXT("true") : TEXT("false"));
 	if (!CoreVersion.IsEmpty())
 	{
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
 	}
 	
-	const FString Verb = TEXT("POST");
-	
-	Send(VoicevoxWebApi::Audio_Query, Verb, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(VoicevoxWebApi::Audio_Query, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -53,6 +48,42 @@ void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, c
 				break;
 		}
 	});
+}
+
+/**
+ * @brief 音声合成用のクエリをプリセットを用いて作成する
+ */
+void UVoicevoxEngineOssSubsystem::GetAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Message));
+	QueryString.Appendf(TEXT("preset_id=%d&"), PresetId);
+	QueryString.Appendf(TEXT("enable_katakana_english=%s"), bEnableKatakanaEnglish ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	Send(VoicevoxWebApi::Audio_Query_From_Preset, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+				{
+					FVoicevoxAudioQuery Query;
+					FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &Query);
+					ReceiveAudioQueryDelegate.ExecuteIfBound(Query);
+					break;
+				}
+				case 422:
+					{
+						VoicevoxErrorResultNotification(JsonString);
+						break;
+					}
+					default:
+			break;
+	}
+});
 }
 
 //--------------------------------	

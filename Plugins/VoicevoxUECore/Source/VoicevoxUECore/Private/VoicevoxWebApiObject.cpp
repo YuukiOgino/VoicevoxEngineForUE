@@ -59,11 +59,26 @@ void UVoicevoxWebApiObject::AddReferencedObjects(UObject* InThis, FReferenceColl
 /**
  * @brief AudioQuery を取得する。
  */
-void UVoicevoxWebApiObject::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
+void UVoicevoxWebApiObject::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->GetAudioQuery(StyleId, Message, bKana);
+		Subsystem->GetAudioQuery(StyleId, Message, bEnableKatakanaEnglish);
+	}
+}
+	
+/**
+ * @brief 音声合成用のクエリをプリセットを用いて作成する
+ * @param[in] PresetId プリセットID
+ * @param[in] Message 音声データに変換するtextデータ
+ * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+ */
+void UVoicevoxWebApiObject::GetAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->GetAudioQueryFromPreset(PresetId, Message, bEnableKatakanaEnglish);
 	}
 }

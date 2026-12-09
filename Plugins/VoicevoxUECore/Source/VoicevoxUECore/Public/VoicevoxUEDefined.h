@@ -95,6 +95,19 @@ enum class EGetMetaType : uint8
 	Song	UMETA(DisplayName = "ソング",	ToolTip = "ソングに対応したMetaを取得"),
 };
 
+/**
+ * @enum EVoicevoxRequestVerb
+ * @brief VOICEVOX WEB APIで使用すｒHTTPリクエストメソッドを示す列挙体
+ */
+UENUM()
+enum class EVoicevoxRequestVerb : uint8
+{
+	GET,
+	PUT,
+	POST,
+	DELETE,
+};
+
 //------------------------------------------------------------------------
 // struct
 //------------------------------------------------------------------------
@@ -562,4 +575,7 @@ struct FHTTPValidationError
 	
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	TArray<FValidationError> Detail;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString DetailMessage;
 };

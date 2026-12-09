@@ -409,47 +409,50 @@ TMap<FGuid, FVoicevoxRegisteredUserDictWord> FVoicevoxJsonObjectConverter::JsonO
  */
 FHTTPValidationError FVoicevoxJsonObjectConverter::JsonObjectConverterToValidationError(const FString& JsonString)
 {
-	FHTTPValidationError ValidationError;
+	FHTTPValidationError ValidationError{};
 	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
 	if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
 	{
 		if (JsonValue.IsValid() && JsonValue->Type == EJson::Object)
 		{
 			const TSharedPtr<FJsonObject> JsonObject = JsonValue->AsObject();
-			for (const TArray<TSharedPtr<FJsonValue>> DetailJsonArray = JsonObject->GetArrayField(TEXT("detail"));
-				const TSharedPtr<FJsonValue>& Element : DetailJsonArray)
+			if (!JsonObject->TryGetStringField(TEXT("detail"), ValidationError.DetailMessage))
 			{
-				FValidationError Error;
-				Error.Type = Element->AsObject()->GetStringField(TEXT("type"));
-				Error.Msg = Element->AsObject()->GetStringField(TEXT("msg"));
-				Error.Input = Element->AsObject()->GetStringField(TEXT("input"));
-				for (const TArray<TSharedPtr<FJsonValue>> LocJsonArray = JsonObject->GetArrayField(TEXT("loc"));
-					const TSharedPtr<FJsonValue>& LocElement : LocJsonArray)
+				for (const TArray<TSharedPtr<FJsonValue>> DetailJsonArray = JsonObject->GetArrayField(TEXT("detail"));
+						const TSharedPtr<FJsonValue>& Element : DetailJsonArray)
 				{
-					// locはStringかIntのどちらかが入っているので、文字列変換に失敗した場合は数値を文字列変換する
-					FString Output;
-					LocElement->TryGetString(Output);
-					if (!Output.IsEmpty())
+					FValidationError Error;
+					Error.Type = Element->AsObject()->GetStringField(TEXT("type"));
+					Error.Msg = Element->AsObject()->GetStringField(TEXT("msg"));
+					Error.Input = Element->AsObject()->GetStringField(TEXT("input"));
+					for (const TArray<TSharedPtr<FJsonValue>> LocJsonArray = JsonObject->GetArrayField(TEXT("loc"));
+						const TSharedPtr<FJsonValue>& LocElement : LocJsonArray)
 					{
-						Error.Loc.Add(Output);
-						continue;
-					}
+						// locはStringかIntのどちらかが入っているので、文字列変換に失敗した場合は数値を文字列変換する
+						FString Output;
+						LocElement->TryGetString(Output);
+						if (!Output.IsEmpty())
+						{
+							Error.Loc.Add(Output);
+							continue;
+						}
 					
-					int Loc;
-					LocElement->TryGetNumber(Loc);
-					Error.Loc.Add(FString::FromInt(Loc));
-				}
+						int Loc;
+						LocElement->TryGetNumber(Loc);
+						Error.Loc.Add(FString::FromInt(Loc));
+					}
 				
-				if (Element->AsObject()->HasField(TEXT("ctx")))
-				{
-					Error.Ctx = Element->AsObject()->GetObjectField(TEXT("ctx"));
-				}
-				else
-				{
-					Error.Ctx.Reset();
-				}
+					if (Element->AsObject()->HasField(TEXT("ctx")))
+					{
+						Error.Ctx = Element->AsObject()->GetObjectField(TEXT("ctx"));
+					}
+					else
+					{
+						Error.Ctx.Reset();
+					}
 				
-				ValidationError.Detail.Add(Error);
+					ValidationError.Detail.Add(Error);
+				}
 			}
 		}
 	}
