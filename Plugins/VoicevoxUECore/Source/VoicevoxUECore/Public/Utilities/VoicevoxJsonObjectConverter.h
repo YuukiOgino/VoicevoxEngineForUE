@@ -99,6 +99,8 @@ public:
 	 */
 	static TMap<FGuid, FVoicevoxRegisteredUserDictWord> JsonObjectConverterToRegisteredUserDictWord(const FString& JsonString);
 	
+	static FHTTPValidationError JsonObjectConverterToValidationError(const FString& JsonString);
+	
 private:
 	
 	/**

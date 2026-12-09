@@ -534,3 +534,32 @@ struct FVoicevoxRegisteredUserDictWord
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString Accent_Associative_Rule;
 };
+
+USTRUCT(BlueprintType)
+struct FValidationError
+{
+	GENERATED_USTRUCT_BODY()
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FString> Loc;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Msg;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Type;
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Input;
+	
+	TSharedPtr<FJsonObject> Ctx;
+};
+
+USTRUCT(BlueprintType)
+struct FHTTPValidationError
+{
+	GENERATED_USTRUCT_BODY()
+	
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FValidationError> Detail;
+};

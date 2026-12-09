@@ -7,8 +7,6 @@
 
 #include "Subsystems/VoicevoxWebApiSubsystem.h"
 #include "HttpModule.h"
-#include "JsonObjectConverter.h"
-#include "PlatformHttp.h"
 #include "Interfaces/IHttpResponse.h"
 
 DEFINE_LOG_CATEGORY(LogVoicevoxWebApi);
@@ -37,8 +35,17 @@ void UVoicevoxWebApiSubsystem::SetTimeOut(const float Secs)
 	TimeoutSecs = Secs;
 }
 
-void UVoicevoxWebApiSubsystem::Send(const FString& Url, const FString& Verb, const FString& Body, FResponsesCallback Callback)
+void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const FString& Verb, const FString& Body, FResponsesCallback Callback) const
 {
+	const FString ApiName = *ApiNameMap.Find(Api);
+	if (ApiName.IsEmpty())
+	{
+		Callback(404, TEXT(""));
+		return;
+	}
+	
+	const FString Url = FString::Printf(TEXT("%s%s"), *BaseUrl, *ApiName);
+	
 	const TSharedRef<IHttpRequest> Request = FHttpModule::Get().CreateRequest();
 	Request->SetVerb(Verb);
 	Request->SetTimeout(TimeoutSecs);
@@ -52,7 +59,7 @@ void UVoicevoxWebApiSubsystem::Send(const FString& Url, const FString& Verb, con
 		Request->SetURL(UrlAndQuery);
 	}
 	
-	Request->OnProcessRequestComplete().BindLambda( [Callback](const FHttpRequestPtr& HttpRequest, const FHttpResponsePtr& HttpResponse, const bool bSucceeded)
+	Request->OnProcessRequestComplete().BindLambda( [Callback, this](const FHttpRequestPtr& HttpRequest, const FHttpResponsePtr& HttpResponse, const bool bSucceeded)
 	{
 		const FString Json = HttpResponse->GetContentAsString();
 		const int32 Code = HttpResponse->GetResponseCode();
@@ -73,51 +80,15 @@ void UVoicevoxWebApiSubsystem::Send(const FString& Url, const FString& Verb, con
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
 		}
 		
+		if  (Code == 422)
+		{
+			UE_LOG(LogVoicevoxWebApi, Error, TEXT("%s"), *Json);
+		}
+		
 		Callback(Code, Json);
 	});
 	
 	Request->ProcessRequest();
 }
 
-FVoicevoxAudioQuery UVoicevoxWebApiSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
-{
-	FVoicevoxAudioQuery AudioQuery {};
-	const FString ApiName = *ApiNameMap.Find(VoicevoxWebApi::Audio_Query);
-	const FString Url = FString::Printf(TEXT("%s%s"), *BaseUrl, *ApiName);
-	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Message));
-	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
-	QueryString.Appendf(TEXT("enable_katakana_english=%s"), bKana ? TEXT("true") : TEXT("false"));
-	if (!CoreVersion.IsEmpty())
-	{
-		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
-	}
-	
-	Send(Url, TEXT("POST"), QueryString.ToString(), [this](const int Code, const FString& JsonString)
-	{
-		switch (Code)
-		{
-		case 200:
-		{
-			FVoicevoxAudioQuery Query;
-			FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &Query);
-			break;
-		}
-		case 422:
-			VoicevoxShowHttpErrorResultMessage(JsonString);
-			break;
-		default:
-			break;
-		}
-	});
-	
-	return AudioQuery;
-}
 
-/**
- * @brief エラー結果をメッセージに変換して表示
- */
-void UVoicevoxWebApiSubsystem::VoicevoxShowHttpErrorResultMessage(const FString& JsonString)
-{
-	
-}

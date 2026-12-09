@@ -347,18 +347,3 @@ struct VoicevoxUserDictWord
     uint32_t priority;
 };
 
-
-struct ValidationError
-{
-    TArray<FString> loc;
-    FString msg;
-    FString type;
-    FString input;
-    UObject ctx;
-};
-
-struct HTTPValidationError
-{
-    TArray<ValidationError> detail;
-};
-

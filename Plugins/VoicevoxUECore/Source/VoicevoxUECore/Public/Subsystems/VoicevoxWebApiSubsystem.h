@@ -9,8 +9,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "VoicevoxCoreApiSubsystem.h"
-#include "UObject/Object.h"
+#include "VoicevoxApiDefined.h"
 #include "VoicevoxWebApiSubsystem.generated.h"
 
 using FResponsesCallback = TFunction<void(const int, const FString&)>;
@@ -20,15 +19,16 @@ using FResponsesCallback = TFunction<void(const int, const FString&)>;
  * @brief VOICEVOXのWeb APIを実行する基礎Subsystemクラス
  */
 UCLASS(Abstract, MinimalAPI)
-class UVoicevoxWebApiSubsystem : public UVoicevoxCoreApiSubsystem
+class UVoicevoxWebApiSubsystem : public USubsystem
 {
 	GENERATED_BODY()
 	
+	//----------------------------------------------------------------
+	// Variable
+	//----------------------------------------------------------------
+	
 	//! 接続先のURL
 	FString BaseUrl = TEXT("http://127.0.0.1:50021");
-	
-	//! 使用するコアバージョン
-	FString CoreVersion = TEXT("");
 	
 	//! タイムアウト秒数
 	float TimeoutSecs = 120.f;
@@ -38,6 +38,18 @@ class UVoicevoxWebApiSubsystem : public UVoicevoxCoreApiSubsystem
 
 protected:
 	
+	//! 使用するコアバージョン
+	FString CoreVersion = TEXT("");
+
+	//----------------------------------------------------------------
+	// Function
+	//----------------------------------------------------------------
+	
+	/**
+	 * @brief API名を上書きした上で取得
+	 * @param Overrides 
+	 * @return API名をまとめたMap
+	 */
 	static TMap<VoicevoxWebApi, FString> CreateMap(const TMap<VoicevoxWebApi, FString>& Overrides)
 	{
 		TMap<VoicevoxWebApi, FString> Result = {};
@@ -49,19 +61,44 @@ protected:
 
 		return Result;
 	}
+
+	//--------------------------------
+	// コンストラクタ
+	//--------------------------------
 	
+	/**
+	 * @brief コンストラクタ
+	 * @param Overrides 
+	 */
 	explicit UVoicevoxWebApiSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides) : ApiNameMap(CreateMap(Overrides)) {}
 	
-private:
+public:
 	
 	/**
 	 * @brief コンストラクタ
 	 */
 	UVoicevoxWebApiSubsystem():ApiNameMap({}){}
+
+protected:
 	
-	void Send(const FString& Url, const FString& Verb, const FString& Body, FResponsesCallback Callback);
+	//--------------------------------
+	// サーバー通信関連
+	//--------------------------------
+	
+	/**
+	 * @brief サーバー通信を実施
+	 * @param Api 
+	 * @param Verb 
+	 * @param Body 
+	 * @param Callback 
+	 */
+	void Send(VoicevoxWebApi Api, const FString& Verb, const FString& Body, FResponsesCallback Callback) const;
 	
 public:
+	
+	//--------------------------------
+	// 通信設定関連
+	//--------------------------------
 	
 	/**
 	 * @brief 接続先のURLをセットする
@@ -81,18 +118,8 @@ public:
 	 */
 	void SetTimeOut(const float Secs);
 	
-	VOICEVOXUECORE_API virtual FVoicevoxAudioQuery GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) override;
+	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana) {};
 	
-protected:
-	//--------------------------------	
-	// VOICEVOX CORE Error関連
-	//--------------------------------
-	
-	/**
-	 * @brief エラー結果をメッセージに変換して表示
-	 * @param [in] JsonString : サーバーから受け取ったエラーのJSON文字列
-	 */
-	VOICEVOXUECORE_API void VoicevoxShowHttpErrorResultMessage(const FString& JsonString);
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

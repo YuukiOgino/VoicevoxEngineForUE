@@ -7,6 +7,7 @@
  */
 #pragma once
 
+#include "Subsystems/VoicevoxEngineOssSubsystem.h"
 #include "Subsystems/VoicevoxWebApiSubsystem.h"
 #include "VoicevoxWebClientSubsystem.generated.h"
 
@@ -19,7 +20,7 @@
  * @brief VOICEVOX COREのWeb Client Subsystem
  */
 UCLASS(MinimalAPI)
-class UVoicevoxWebClientSubsystem final : public UVoicevoxWebApiSubsystem 
+class UVoicevoxWebClientSubsystem final : public UVoicevoxEngineOssSubsystem 
 {
 	GENERATED_BODY()
 protected:
@@ -41,7 +42,7 @@ private:
 	/**
 	 * @brief コンストラクタ
 	 */
-	UVoicevoxWebClientSubsystem():UVoicevoxWebApiSubsystem(
+	UVoicevoxWebClientSubsystem():UVoicevoxEngineOssSubsystem(
 	{
 		{VoicevoxWebApi::Audio_Query, TEXT("/audio_query")},
 	}){}
@@ -71,5 +72,5 @@ public:
 	 * @brief VOICEVOX COREの名前取得
 	 * @return VOICEVOX COREの名前取得
 	 */
-	virtual FString GetVoicevoxCoreName() override;
+	static FString GetVoicevoxCoreName();
 };
