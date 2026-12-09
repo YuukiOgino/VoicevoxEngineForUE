@@ -69,19 +69,19 @@ void UVoicevoxEngineOssSubsystem::GetAudioQueryFromPreset(const int PresetId, co
 		switch (Code)
 		{
 			case 200:
-				{
-					FVoicevoxAudioQuery Query;
-					FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &Query);
-					ReceiveAudioQueryDelegate.ExecuteIfBound(Query);
-					break;
-				}
-				case 422:
-					{
-						VoicevoxErrorResultNotification(JsonString);
-						break;
-					}
-					default:
-			break;
+			{
+				FVoicevoxAudioQuery Query;
+				FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &Query);
+				ReceiveAudioQueryDelegate.ExecuteIfBound(Query);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
 		}
 	});
 }
@@ -92,7 +92,7 @@ void UVoicevoxEngineOssSubsystem::GetAudioQueryFromPreset(const int PresetId, co
  * @param [in] Score  楽譜情報
  * @param [in] StyleId スタイルID(Typeがsingのみ)
  */
-void UVoicevoxEngineOssSubsystem::GetSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId)
+void UVoicevoxEngineOssSubsystem::GetSingFrameAudioQuery(const FVoicevoxScore Score, const VoicevoxStyleId StyleId)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
