@@ -459,3 +459,33 @@ FHTTPValidationError FVoicevoxJsonObjectConverter::JsonObjectConverterToValidati
 	
 	return ValidationError;
 }
+
+/**
+ * @brief VOICEVOXから受信した読み仮名のパース失敗エラーのJSONを変換する
+ */
+FParseKanaBadRequestCollapse FVoicevoxJsonObjectConverter::JsonObjectConverterToParseKananError(const FString& JsonString)
+{
+	FParseKanaBadRequestCollapse ParseKanaError{};
+	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
+	if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
+	{
+		if (JsonValue.IsValid() && JsonValue->Type == EJson::Object)
+		{
+			const TSharedPtr<FJsonObject> JsonObject = JsonValue->AsObject();
+			ParseKanaError.ErrorName = JsonObject->GetStringField(TEXT("error_name"));
+			ParseKanaError.Text = JsonObject->GetStringField(TEXT("text"));
+			if (JsonObject->HasField(TEXT("error_args")))
+			{
+				const TSharedPtr<FJsonObject> Arg = JsonObject->GetObjectField(TEXT("error_args"));
+				for (auto Element : Arg->Values)
+				{
+					FString ArgText;
+					Element.Value->TryGetString(ArgText);
+					ParseKanaError.ErrorArgs.Add(Element.Key, ArgText);
+				}
+			}
+		}
+	}
+	
+	return ParseKanaError;
+}

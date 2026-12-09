@@ -548,34 +548,71 @@ struct FVoicevoxRegisteredUserDictWord
 	FString Accent_Associative_Rule;
 };
 
+/**
+ * @struct FValidationError
+ * @brief バリデーションエラーの構造体
+ */
 USTRUCT(BlueprintType)
 struct FValidationError
 {
 	GENERATED_USTRUCT_BODY()
 	
+	//! バリデーションエラーパラメーター
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	TArray<FString> Loc;
 	
+	//! エラーメッセージ
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString Msg;
 	
+	//! エラー種類
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString Type;
 	
+	//! 入力値エラー
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString Input;
 	
+	// 内容不明のため、JsonObjectのまま格納
 	TSharedPtr<FJsonObject> Ctx;
 };
 
+/**
+ * @struct FHTTPValidationError
+ * @brief バリデーションエラー一覧の構造体
+ */
 USTRUCT(BlueprintType)
 struct FHTTPValidationError
 {
 	GENERATED_USTRUCT_BODY()
 	
+	//! バリデーションエラー詳細リスト
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	TArray<FValidationError> Detail;
 	
+	//! エラー詳細メッセージ
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString DetailMessage;
+};
+
+/**
+ * @struct FParseKanaBadRequestCollapse
+ * @brief 読み仮名のパース失敗エラーの構造体
+ */
+USTRUCT(BlueprintType)
+struct FParseKanaBadRequestCollapse
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//!
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Text;
+	
+	//! 
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString ErrorName;
+	
+	//!
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TMap<FString, FString> ErrorArgs;
 };

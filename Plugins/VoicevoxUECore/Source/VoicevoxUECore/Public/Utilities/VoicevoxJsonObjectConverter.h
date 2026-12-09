@@ -106,6 +106,13 @@ public:
 	 */
 	static FHTTPValidationError JsonObjectConverterToValidationError(const FString& JsonString);
 	
+	/**
+	 * @brief VOICEVOXから受信した読み仮名のパース失敗エラーのJSONを変換する
+	 * @param [in] JsonString : ParseKanaBadRequestCollapseのJSON
+	 * @retun ParseKanaBadRequestCollapse
+	 */
+	static FParseKanaBadRequestCollapse JsonObjectConverterToParseKananError(const FString& JsonString);
+	
 private:
 	
 	/**
