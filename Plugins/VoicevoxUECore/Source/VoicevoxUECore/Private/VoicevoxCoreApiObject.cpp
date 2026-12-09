@@ -6,7 +6,6 @@
  */
 
 #include "VoicevoxCoreApiObject.h"
-
 #include "Engine/Engine.h"
 #include "Subsystems/VoicevoxCoreSubsystem.h"
 #include "Subsystems/VoicevoxNativeCoreSubsystem.h"

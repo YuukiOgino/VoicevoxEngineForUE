@@ -21,6 +21,7 @@ void FVoicevoxUECoreModule::StartupModule()
     FCoreDelegates::OnAllModuleLoadingPhasesComplete.AddLambda([]
     {
 		GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->NativeInitialize();
+    	GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->WebInitialize();
     });
 }
 

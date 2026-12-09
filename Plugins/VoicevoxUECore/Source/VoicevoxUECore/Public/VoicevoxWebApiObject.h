@@ -1,0 +1,83 @@
+// Copyright Yuuki Ogino. All Rights Reserved.
+
+/**
+ * @headerfile VoicevoxWebApiObject.h
+ * @brief  複数のVOICEVOX Web APIへアクセスするSubsystemを管理し、各サーバーに通信するヘッダーファイル
+ * @author Yuuki Ogino
+ */
+
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Subsystems/VoicevoxSubsystemCollection.h"
+#include "UObject/Object.h"
+#include "VoicevoxWebApiObject.generated.h"
+
+/**
+ * @class UVoicevoxWebApiObject
+ * @brief VOICEVOX Web APIへアクセスするSubsystemを管理し、各サーバーに通信するクラス
+ * @details VOICEVOX Web APIへアクセスするSubsystemを管理するオブジェクトです。
+ *			UVoicevoxCoreSubsystem以外からはアクセス不可のため、APIを呼ぶ時はUVoicevoxCoreSubsystemを利用してください。
+ */
+UCLASS(transient)
+class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
+{
+	GENERATED_BODY()
+	
+	//----------------------------------------------------------------
+	// friend class
+	//----------------------------------------------------------------
+	
+	friend class UVoicevoxCoreSubsystem;
+
+	//----------------------------------------------------------------
+	// Variable
+	//----------------------------------------------------------------
+	
+	//! VOICEVOX Web Subsystem管理オブジェクトに登録したクラスリスト
+	TArray<UClass*> SubsystemClasses;
+
+	//! VOICEVOX Web Subsystem管理オブジェクト
+	FVoicevoxWebSubsystemCollection VoicevoxSubsystemCollection;
+	
+	//----------------------------------------------------------------
+	// Function
+	//----------------------------------------------------------------
+
+	/**
+	 * @brief サブシステム管理オブジェクト初期化
+	 */
+	void Init();
+	
+	/**
+	 * @brief サブシステム管理オブジェクト破棄
+	 */
+	void Shutdown();
+	
+	//--------------------------------
+	// VOICEVOX Web AudioQuery関連
+	//--------------------------------
+	
+	/**
+	 * @fn
+	 * voicevox_audio_queryを取得
+	 * @brief AudioQuery を取得する。
+	 * @param[in] StyleId スタイルID
+	 * @param[in] Message 音声データに変換するtextデータ
+	 * @param[in] bKana aquestalk形式のkanaとしてテキストを解釈する
+	 */
+	void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana);
+	
+public:
+
+	//----------------------------------------------------------------
+	// Function
+	//----------------------------------------------------------------
+	
+	/**
+	 * @brief リファレンスオブジェクトをガベージコレクション対象外に登録
+	 * @param [in] InThis 登録するオブジェクト。
+	 * @param [in] Collector FReferenceCollectorオブジェクト
+	 */
+	static void AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector);
+};

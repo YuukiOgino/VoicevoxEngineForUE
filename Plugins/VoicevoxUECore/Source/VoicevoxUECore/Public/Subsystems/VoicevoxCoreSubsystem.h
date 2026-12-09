@@ -16,6 +16,7 @@
 #include "VoicevoxSingScore.h"
 #include "VoicevoxUserDictWord.h"
 #include "Subsystems/EngineSubsystem.h"
+#include "VoicevoxWebApiObject.h"
 #include "VoicevoxCoreSubsystem.generated.h"
 
 //----------------------------------------------------------------
@@ -38,6 +39,7 @@ class VOICEVOXUECORE_API UVoicevoxCoreSubsystem : public UEngineSubsystem
 	//----------------------------------------------------------------
 	
 	friend class UVoicevoxCoreApiObject;
+	friend class UVoicevoxWebApiObject;
 	
 	//----------------------------------------------------------------
 	// Variable
@@ -63,6 +65,10 @@ class VOICEVOXUECORE_API UVoicevoxCoreSubsystem : public UEngineSubsystem
 	UPROPERTY()
 	TObjectPtr<UVoicevoxCoreApiObject> NativeInstance;
 
+	//! VoicevoxNativeCoreSubsystem管理インスタンス 
+	UPROPERTY()
+	TObjectPtr<UVoicevoxWebApiObject> WebInstance;
+	
 	//! 初期化済みフラグ
 	UPROPERTY()
 	bool bIsInitialized = false;
@@ -111,6 +117,11 @@ public:
 	 */
 	void NativeInitialize() const;
 
+	/**
+	 * @brief VoicevoxWebApiSubsystem管理インスタンスの初期化処理実行
+	 */
+	void WebInitialize() const;
+	
 	//----------------------------------------------------------------
 	// VOICEVOX CORE APIアクセス関数
 	//----------------------------------------------------------------

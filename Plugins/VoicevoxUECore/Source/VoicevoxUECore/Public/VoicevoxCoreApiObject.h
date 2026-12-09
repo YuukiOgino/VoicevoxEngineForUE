@@ -13,8 +13,6 @@
 #include "UObject/Object.h"
 #include "VoicevoxCoreApiObject.generated.h"
 
-class UVoicevoxCoreSubsystem;
-
 /**
  * @class UVoicevoxCoreApiObject
  * @brief COREライブラリへアクセスするSubsystemを管理し、各APIへアクセスするクラス
@@ -49,12 +47,12 @@ class UVoicevoxCoreApiObject : public UObject
 	/**
 	 * @brief サブシステム管理オブジェクト初期化
 	 */
-	VOICEVOXUECORE_API void Init();
+	void Init();
 
 	/**
 	 * @brief サブシステム管理オブジェクト破棄
 	 */
-	VOICEVOXUECORE_API void Shutdown();
+	void Shutdown();
 	
 	//--------------------------------
 	// VOICEVOX CORE APIアクセス関数
@@ -438,5 +436,5 @@ public:
 	 * @param [in] InThis 登録するオブジェクト。
 	 * @param [in] Collector FReferenceCollectorオブジェクト
 	 */
-	static VOICEVOXUECORE_API void AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector);
+	static void AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector);
 };

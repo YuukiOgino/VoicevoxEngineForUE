@@ -60,7 +60,7 @@ class FVoicevoxWebSubsystemCollection final : public FSubsystemCollectionBase
 	// friend class
 	//----------------------------------------------------------------
 	
-	friend class UVoicevoxCoreApiObject;
+	friend class UVoicevoxWebApiObject;
 
 	//----------------------------------------------------------------
 	// Function
