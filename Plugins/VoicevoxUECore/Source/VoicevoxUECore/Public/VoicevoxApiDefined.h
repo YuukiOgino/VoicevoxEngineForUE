@@ -262,6 +262,30 @@ enum class VoicevoxWebApi : int32_t
 	 * 2種類のスタイルでモーフィングした音声を合成する
 	 */
     Synthesis_Morphing,
+	Connect_Waves,
+	Validate_Kana,
+	Initialize_Speaker,
+	Is_Initialized_Speaker,
+	Supported_Devices,
+	Presets,
+	Add_Preset,
+	Update_Preset,
+	Delete_Preset,
+	Speakers,
+	Speaker_Info,
+	Singers,
+	Singer_Info,
+	Version,
+	Core_Versions,
+	Engine_Manifest,
+	Get_Portal_Page,
+	User_Dict,
+	User_Dict_Word,
+	User_Dict_Word_Put,
+	User_Dict_Word_Delete,
+	Import_User_Dict,
+	Setting_Get,
+	Setting_Post,
 };
 
 //------------------------------------------------------------------------
