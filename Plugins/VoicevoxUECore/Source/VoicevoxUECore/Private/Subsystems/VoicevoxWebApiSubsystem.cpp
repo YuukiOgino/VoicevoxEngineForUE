@@ -46,7 +46,15 @@ void UVoicevoxWebApiSubsystem::SetTimeOut(const float Secs)
 /**
  * @brief サーバー通信を実施
  */
-void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Body, FResponsesCallback Callback) const
+void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FResponsesCallback& Callback) const
+{
+	Send(Api, Verb, Query, TEXT(""), Callback);
+}
+
+/**
+ * @brief サーバー通信を実施
+ */
+void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const
 {
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
@@ -60,7 +68,8 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 	const TSharedRef<IHttpRequest> Request = FHttpModule::Get().CreateRequest();
 	Request->SetVerb(StaticEnum<EVoicevoxRequestVerb>()->GetNameStringByValue(static_cast<int64>(Verb)));
 	Request->SetTimeout(TimeoutSecs);
-	if (Body.IsEmpty())
+	
+	if (Query.IsEmpty())
 	{
 		Request->SetURL(Url);
 	}
@@ -69,14 +78,21 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 		// 以下二つはクエリパラメータ前にUUIDを付ける必要があるので、フォーマットを少し買える（UUIDはBodyに含める）
 		if (Api == VoicevoxWebApi::User_Dict_Word_Put || Api == VoicevoxWebApi::User_Dict_Word_Delete)
 		{
-			const FString UrlAndQuery = FString::Printf(TEXT("%s%s"), *Url , *Body);
+			const FString UrlAndQuery = FString::Printf(TEXT("%s%s"), *Url , *Query);
 			Request->SetURL(UrlAndQuery);
 		}
 		else
 		{
-			const FString UrlAndQuery = FString::Printf(TEXT("%s?%s"), *Url , *Body);
+			const FString UrlAndQuery = FString::Printf(TEXT("%s?%s"), *Url , *Query);
 			Request->SetURL(UrlAndQuery);
 		}
+	}
+	
+	// Bodyがあれば含める
+	if (!Body.IsEmpty())
+	{
+		Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+		Request->SetContentAsString(Body);
 	}
 	
 	Request->OnProcessRequestComplete().BindLambda( [Callback, this](const FHttpRequestPtr& HttpRequest, const FHttpResponsePtr& HttpResponse, const bool bSucceeded)

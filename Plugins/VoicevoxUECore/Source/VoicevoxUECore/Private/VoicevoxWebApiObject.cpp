@@ -70,9 +70,6 @@ void UVoicevoxWebApiObject::GetAudioQuery(const VoicevoxStyleId StyleId, const F
 	
 /**
  * @brief 音声合成用のクエリをプリセットを用いて作成する
- * @param[in] PresetId プリセットID
- * @param[in] Message 音声データに変換するtextデータ
- * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
  */
 void UVoicevoxWebApiObject::GetAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
@@ -80,5 +77,17 @@ void UVoicevoxWebApiObject::GetAudioQueryFromPreset(const int PresetId, const FS
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->GetAudioQueryFromPreset(PresetId, Message, bEnableKatakanaEnglish);
+	}
+}
+
+/**
+ * @brief 楽譜から歌唱音声合成用のクエリを作成する。
+ */
+void UVoicevoxWebApiObject::GetSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->GetSingFrameAudioQuery(Score, StyleId);
 	}
 }

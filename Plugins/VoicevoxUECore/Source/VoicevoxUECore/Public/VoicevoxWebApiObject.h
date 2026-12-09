@@ -76,6 +76,14 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 */
 	void GetAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true);
 	
+	/**
+	 * @brief 楽譜から歌唱音声合成用のクエリを作成する。
+	 *
+	 * @param [in] Score  楽譜情報
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	 void GetSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId);
+	
 public:
 
 	//----------------------------------------------------------------

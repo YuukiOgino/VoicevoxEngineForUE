@@ -94,10 +94,20 @@ protected:
 	 * @brief サーバー通信を実施
 	 * @param [in]  Api			: API名
 	 * @param [in]  Verb		: HTTP リクエストメソッド
-	 * @param [in]  Body		: Body もしくはクエリパラメータ
+	 * @param [in]  Query		: クエリパラメータ
 	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
 	 */
-	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Body, FResponsesCallback Callback) const;
+	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FResponsesCallback& Callback) const;
+	
+	/**
+	 * @brief サーバー通信を実施
+	 * @param [in]  Api			: API名
+	 * @param [in]  Verb		: HTTP リクエストメソッド
+	 * @param [in]  Query		: クエリパラメータ
+	 * @param [in]  Body		: Body
+	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
+	 */
+	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const;
 	
 public:
 	
@@ -142,6 +152,14 @@ public:
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
 	VOICEVOXUECORE_API virtual void GetAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) {}
+	
+	/**
+	 * @brief 楽譜から歌唱音声合成用のクエリを作成する。
+	 *
+	 * @param [in] Score  楽譜情報
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	VOICEVOXUECORE_API virtual void GetSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId) {}
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

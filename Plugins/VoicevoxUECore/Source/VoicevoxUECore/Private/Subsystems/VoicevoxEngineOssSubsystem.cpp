@@ -82,8 +82,46 @@ void UVoicevoxEngineOssSubsystem::GetAudioQueryFromPreset(const int PresetId, co
 					}
 					default:
 			break;
+		}
+	});
+}
+
+/**
+ * @brief 楽譜から歌唱音声合成用のクエリを作成する。
+ *
+ * @param [in] Score  楽譜情報
+ * @param [in] StyleId スタイルID(Typeがsingのみ)
+ */
+void UVoicevoxEngineOssSubsystem::GetSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
 	}
-});
+	const FString OutputJson = FVoicevoxJsonObjectConverter::ScoreConverterToJsonString(Score);
+	
+	Send(VoicevoxWebApi::Sing_Frame_Audio_Query, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				// FJsonObjectConverter::JsonObjectStringToUStructだとphonemesの変換に失敗してしまうため、手動で変換をかける
+				const FVoicevoxFrameAudioQuery FrameAudioQuery = FVoicevoxJsonObjectConverter::JsonObjectStringToxFrameAudioQuery(JsonString);
+				ReceiveFrameAudioQueryDelegate.ExecuteIfBound(FrameAudioQuery);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
 }
 
 //--------------------------------	

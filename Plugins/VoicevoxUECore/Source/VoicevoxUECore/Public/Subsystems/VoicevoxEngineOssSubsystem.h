@@ -14,6 +14,7 @@
 
 DECLARE_DELEGATE_OneParam(ReceiveValidationError, FHTTPValidationError);
 DECLARE_DELEGATE_OneParam(ReceiveAudioQuery, FVoicevoxAudioQuery);
+DECLARE_DELEGATE_OneParam(ReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery);
 
 /**
  * @class UVoicevoxEngineOssSubsystem
@@ -31,6 +32,9 @@ public:
 	
 	//!
 	ReceiveAudioQuery ReceiveAudioQueryDelegate;
+	
+	//!
+	ReceiveFrameAudioQuery ReceiveFrameAudioQueryDelegate;
 	
 protected:
 	
@@ -65,6 +69,14 @@ public:
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
 	VOICEVOXUECORE_API virtual void GetAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
+	
+	/**
+	 * @brief 楽譜から歌唱音声合成用のクエリを作成する。
+	 *
+	 * @param [in] Score  楽譜情報
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	VOICEVOXUECORE_API virtual void GetSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId) override;
 	
 protected:
 	
