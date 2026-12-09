@@ -202,6 +202,66 @@ enum class VoicevoxWebApi : int32_t
      * 音声合成用のクエリを作成する
      */
     Audio_Query,
+    /**
+     * 音声合成用のクエリの初期値を取得
+     */
+    Audio_Query_From_Preset,
+    /**
+     * 歌唱音声合成用のクエリを作成する
+     */
+    Sing_Frame_Audio_Query,
+    /**
+     * テキストからアクセント句を取得
+     */
+    Accent_Phrases,
+    /**
+     * アクセント句から音素の長さと音高を取得
+     */
+    Mora_Data,
+    /**
+	 * アクセント句から音素の長さを取得
+	 */
+    Mora_Length,
+    /**
+	 * アクセント句から音高を取得
+	 */
+    Mora_Pitch,
+    /**
+	 * 楽譜・歌唱音声合成用のクエリからフレームごとの基本周波数を取得
+	 */
+    Sing_Frame_F0,
+    /**
+	 * 楽譜・歌唱音声合成用のクエリからフレームごとの音量を取得
+	 */
+    Sing_Frame_Volume,
+    /**
+	 * 音声合成する
+	 */
+    Synthesis,
+    /**
+	 * 音声合成する（キャンセル可能）
+	 */
+    Cancellable_Synthesis,
+    /**
+	 * 複数まとめて音声合成する
+	 */
+    Multi_Synthesis,
+	/**
+	 * ストリーミングで音声合成する
+	 */
+    Streaming_Synthesis,
+	/**
+	 * 歌唱音声合成
+	 */
+    Frame_Synthesis,
+	/**
+	 * 指定したスタイルに対してエンジン内のキャラクターがモーフィングが可能か判定する
+	 */
+    Morphable_Targets,
+	/**
+	 * 2種類のスタイルでモーフィングした音声を合成する
+	 */
+    Synthesis_Morphing,
 };
 
 //------------------------------------------------------------------------

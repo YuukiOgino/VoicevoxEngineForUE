@@ -23,13 +23,17 @@ UCLASS(Abstract, MinimalAPI)
 class UVoicevoxEngineOssSubsystem : public UVoicevoxWebApiSubsystem
 {
 	GENERATED_BODY()
+	
 public:
+	
 	//! 
 	ReceiveValidationError ReceiveValidationErrorDelegate;
 	
+	//!
 	ReceiveAudioQuery ReceiveAudioQueryDelegate;
 	
 protected:
+	
 	/**
 	 * @brief コンストラクタ
 	 */

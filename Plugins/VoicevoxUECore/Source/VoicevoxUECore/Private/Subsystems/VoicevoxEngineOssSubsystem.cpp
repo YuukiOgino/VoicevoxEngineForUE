@@ -11,7 +11,6 @@
 
 void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
 {
-	FVoicevoxAudioQuery AudioQuery {};
 
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Message));
