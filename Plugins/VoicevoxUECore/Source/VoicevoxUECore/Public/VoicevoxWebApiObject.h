@@ -55,12 +55,10 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void Shutdown();
 	
 	//--------------------------------
-	// VOICEVOX Web AudioQuery関連
+	// クエリ作成
 	//--------------------------------
 	
 	/**
-	 * @fn
-	 * voicevox_audio_queryを取得
 	 * @brief AudioQuery を取得する。
 	 * @param[in] StyleId スタイルID
 	 * @param[in] Message 音声データに変換するtextデータ
@@ -83,6 +81,19 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
 	 void GetSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId);
+	
+	//--------------------------------
+	// クエリ編集
+	//--------------------------------
+	
+	/**
+	 * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
+	 * @param [in] StyleId スタイルID
+	 * @param [in] Text 音声データに変換する日本語テキスト
+	 * @param [in] bKana AquesTalk形式のkanaとしてテキストを解釈する
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+	 */
+	void GetAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true);
 	
 public:
 

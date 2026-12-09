@@ -604,15 +604,15 @@ struct FParseKanaBadRequestCollapse
 {
 	GENERATED_USTRUCT_BODY()
 	
-	//!
+	//! エラー文言
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString Text;
 	
-	//! 
+	//! エラー名
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	FString ErrorName;
 	
-	//!
+	//! 引数エラー詳細
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	TMap<FString, FString> ErrorArgs;
 };

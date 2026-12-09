@@ -124,6 +124,51 @@ void UVoicevoxEngineOssSubsystem::GetSingFrameAudioQuery(const FVoicevoxScore Sc
 	});
 }
 
+//--------------------------------
+// クエリ編集
+//--------------------------------
+	
+/**
+ * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
+ */
+void UVoicevoxEngineOssSubsystem::GetAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Text));
+	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
+	QueryString.Appendf(TEXT("is_kana=%s&"), bKana ? TEXT("true") : TEXT("false"));
+	QueryString.Appendf(TEXT("enable_katakana_english=%s"), bEnableKatakanaEnglish ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	Send(VoicevoxWebApi::Accent_Phrases, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				const TArray<FVoicevoxAccentPhrase> AccentPhrasesLis = FVoicevoxJsonObjectConverter::JsonObjectConverterToAccentPhrase(JsonString);
+				ReceiveAccentPhraseDelegate.ExecuteIfBound(AccentPhrasesLis);
+				break;
+			}
+			case 400:
+			{
+				VoicevoxErrorParseKanaResultNotification(JsonString);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+
 //--------------------------------	
 // VOICEVOX Web Error関連
 //--------------------------------
@@ -135,4 +180,14 @@ void UVoicevoxEngineOssSubsystem::VoicevoxErrorResultNotification(const FString&
 {
 	const FHTTPValidationError ValidationError = FVoicevoxJsonObjectConverter::JsonObjectConverterToValidationError(JsonString);
 	ReceiveValidationErrorDelegate.ExecuteIfBound(ValidationError);
+}
+
+/**
+ * @brief 読み仮名のパース失敗エラー結果を通知
+ * @param [in] JsonString : サーバーから受け取ったエラーのJSON文字列
+ */
+void UVoicevoxEngineOssSubsystem::VoicevoxErrorParseKanaResultNotification(const FString& JsonString) const
+{
+	const FParseKanaBadRequestCollapse ParseKanaError = FVoicevoxJsonObjectConverter::JsonObjectConverterToParseKananError(JsonString);
+	ReceiveParseKanaErrorDelegate.ExecuteIfBound(ParseKanaError);
 }

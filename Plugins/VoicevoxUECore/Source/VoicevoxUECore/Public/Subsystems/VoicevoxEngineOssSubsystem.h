@@ -13,8 +13,10 @@
 #include "VoicevoxEngineOssSubsystem.generated.h"
 
 DECLARE_DELEGATE_OneParam(ReceiveValidationError, FHTTPValidationError);
+DECLARE_DELEGATE_OneParam(ReceiveParseKanaError, FParseKanaBadRequestCollapse);
 DECLARE_DELEGATE_OneParam(ReceiveAudioQuery, FVoicevoxAudioQuery);
 DECLARE_DELEGATE_OneParam(ReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery);
+DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase, TArray<FVoicevoxAccentPhrase>);
 
 /**
  * @class UVoicevoxEngineOssSubsystem
@@ -27,8 +29,19 @@ class UVoicevoxEngineOssSubsystem : public UVoicevoxWebApiSubsystem
 	
 public:
 	
-	//! 
+	//----------------------------------------------------------------
+	// Variable
+	//----------------------------------------------------------------
+	
+	//--------------------------------
+	// デリゲート
+	//--------------------------------
+	
+	//! バリデーションエラーデリゲート
 	ReceiveValidationError ReceiveValidationErrorDelegate;
+	
+	//! 読み仮名パース失敗エラーデリゲート
+	ReceiveParseKanaError ReceiveParseKanaErrorDelegate;
 	
 	//!
 	ReceiveAudioQuery ReceiveAudioQueryDelegate;
@@ -36,7 +49,18 @@ public:
 	//!
 	ReceiveFrameAudioQuery ReceiveFrameAudioQueryDelegate;
 	
+	//! 
+	ReceiveAccentPhrase ReceiveAccentPhraseDelegate;
+	
 protected:
+	
+	//----------------------------------------------------------------
+	// Function
+	//----------------------------------------------------------------
+	
+	//--------------------------------
+	// コンストラクタ
+	//--------------------------------
 	
 	/**
 	 * @brief コンストラクタ
@@ -78,6 +102,19 @@ public:
 	 */
 	VOICEVOXUECORE_API virtual void GetSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId) override;
 	
+	//--------------------------------
+	// クエリ編集
+	//--------------------------------
+	
+	/**
+	 * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
+	 * @param [in] StyleId スタイルID
+	 * @param [in] Text 音声データに変換する日本語テキスト
+	 * @param [in] bKana AquesTalk形式のkanaとしてテキストを解釈する
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+	 */
+	VOICEVOXUECORE_API virtual void GetAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true) override;
+	
 protected:
 	
 	//--------------------------------	
@@ -89,4 +126,10 @@ protected:
 	 * @param [in] JsonString : サーバーから受け取ったエラーのJSON文字列
 	 */
 	VOICEVOXUECORE_API void VoicevoxErrorResultNotification(const FString& JsonString) const;
+	
+	/**
+	 * @brief 読み仮名のパース失敗エラー結果を通知
+	 * @param [in] JsonString : サーバーから受け取ったエラーのJSON文字列
+	 */
+	VOICEVOXUECORE_API void VoicevoxErrorParseKanaResultNotification(const FString& JsonString) const;
 };

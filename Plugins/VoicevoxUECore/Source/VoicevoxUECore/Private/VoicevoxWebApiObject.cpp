@@ -53,7 +53,7 @@ void UVoicevoxWebApiObject::AddReferencedObjects(UObject* InThis, FReferenceColl
 }
 
 //--------------------------------
-// VOICEVOX Web AudioQuery関連
+// クエリ作成
 //--------------------------------
 	
 /**
@@ -83,11 +83,27 @@ void UVoicevoxWebApiObject::GetAudioQueryFromPreset(const int PresetId, const FS
 /**
  * @brief 楽譜から歌唱音声合成用のクエリを作成する。
  */
-void UVoicevoxWebApiObject::GetSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId)
+void UVoicevoxWebApiObject::GetSingFrameAudioQuery(const FVoicevoxScore& Score, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->GetSingFrameAudioQuery(Score, StyleId);
+	}
+}
+
+//--------------------------------
+// クエリ編集
+//--------------------------------
+	
+/**
+ * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。 
+ */
+void UVoicevoxWebApiObject::GetAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->GetAccentPhrases(StyleId, Text, bKana, bEnableKatakanaEnglish);
 	}
 }
