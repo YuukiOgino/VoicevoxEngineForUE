@@ -5,7 +5,7 @@
  * @author Yuuki Ogino
  */
 
-#include "Subsystems/VoicevoxApiSubsystem.h"
+#include "Subsystems/VoicevoxCoreApiSubsystem.h"
 #include "Engine/Engine.h"
 
 DEFINE_LOG_CATEGORY(LogVoicevoxApi);
@@ -14,7 +14,7 @@ DEFINE_LOG_CATEGORY(LogVoicevoxApi);
  * @brief VOICEVOXから受信したエラーメッセージを表示
  * @param [in] MessageFormat : エラーメッセージのフォーマット
  */
-void UVoicevoxApiSubsystem::ShowVoicevoxErrorMessage(const FString& MessageFormat)
+void UVoicevoxCoreApiSubsystem::ShowVoicevoxErrorMessage(const FString& MessageFormat)
 {
 	UE_LOG(LogVoicevoxApi, Error, TEXT("%s"), *MessageFormat);
 	const FColor Col = FColor::Red;

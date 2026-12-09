@@ -9,7 +9,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "VoicevoxApiSubsystem.h"
+#include "VoicevoxCoreApiSubsystem.h"
 #include "UObject/Object.h"
 #include "VoicevoxWebApiSubsystem.generated.h"
 
@@ -20,7 +20,7 @@ using FResponsesCallback = TFunction<void(const int, const FString&)>;
  * @brief VOICEVOXのWeb APIを実行する基礎Subsystemクラス
  */
 UCLASS(Abstract, MinimalAPI)
-class UVoicevoxWebApiSubsystem : public UVoicevoxApiSubsystem
+class UVoicevoxWebApiSubsystem : public UVoicevoxCoreApiSubsystem
 {
 	GENERATED_BODY()
 	

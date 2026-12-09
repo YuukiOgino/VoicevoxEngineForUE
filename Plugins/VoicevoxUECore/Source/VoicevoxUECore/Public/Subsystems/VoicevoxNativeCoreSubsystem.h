@@ -9,7 +9,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "VoicevoxApiSubsystem.h"
+#include "VoicevoxCoreApiSubsystem.h"
 #include "Subsystems/Subsystem.h"
 #include "VoicevoxNativeCoreSubsystem.generated.h"
 
@@ -18,7 +18,7 @@
  * @brief VOICEVOX COREのネイティブライブラリのAPIを実行する基礎Subsystemクラス
  */
 UCLASS(Abstract, MinimalAPI)
-class UVoicevoxNativeCoreSubsystem : public UVoicevoxApiSubsystem
+class UVoicevoxNativeCoreSubsystem : public UVoicevoxCoreApiSubsystem
 {
 	GENERATED_BODY()
 protected:

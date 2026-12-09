@@ -1,7 +1,7 @@
 // Copyright Yuuki Ogino. All Rights Reserved.
 
 /**
- * @headerfile VoicevoxApiSubsystem.h
+ * @headerfile VoicevoxCoreApiSubsystem.h
  * @brief VOICEVOX COREのAPIを実行する基礎Subsystemヘッダーファイル
  * @author Yuuki Ogino
  */
@@ -12,14 +12,14 @@
 #include "VoicevoxApiDefined.h"
 #include "VoicevoxUEDefined.h"
 #include "Subsystems/Subsystem.h"
-#include "VoicevoxApiSubsystem.generated.h"
+#include "VoicevoxCoreApiSubsystem.generated.h"
 
 /**
- * @class UVoicevoxApiSubsystem
+ * @class UVoicevoxCoreApiSubsystem
  * @brief VOICEVOX COREのAPIを実行する基礎Subsystemクラス
  */
 UCLASS(Abstract, MinimalAPI)
-class UVoicevoxApiSubsystem : public USubsystem
+class UVoicevoxCoreApiSubsystem : public USubsystem
 {
 	GENERATED_BODY()
 protected:
@@ -54,7 +54,7 @@ public:
 	/**
 	 * @brief コンストラクタ
 	 */
-	UVoicevoxApiSubsystem() = default;
+	UVoicevoxCoreApiSubsystem() = default;
 	
 	//--------------------------------
 	// VOICEVOX CORE Initialize関連
