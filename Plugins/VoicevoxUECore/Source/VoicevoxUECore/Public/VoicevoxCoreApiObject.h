@@ -76,13 +76,13 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * ※メインスレッドが暫く止まるほど重いので、非同期で処理してください。（UE::Tasks::Launch等）
 	 */
-	VOICEVOXUECORE_API bool CoreInitialize(bool bUseGPU, int CPUNumThreads = 0, bool bLoadAllModels = false);
+	bool CoreInitialize(bool bUseGPU, int CPUNumThreads = 0, bool bLoadAllModels = false);
 
 	/**
 	 * @brief デフォルトの初期化オプションを生成する
 	 * @return デフォルト値が設定された初期化オプション
 	 */
-	VOICEVOXUECORE_API VoicevoxInitializeOptions MakeDefaultInitializeOptions();
+	VoicevoxInitializeOptions MakeDefaultInitializeOptions();
 	
 	//--------------------------------
 	// VOICEVOX CORE Finalize関連
@@ -96,7 +96,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * VOICEVOXの終了処理は何度も実行可能。
 	 * 実行せずにexitしても大抵の場合問題ないが、CUDAを利用している場合は終了処理を実行しておかないと例外が起こることがある。
 	 */
-	VOICEVOXUECORE_API void Finalize();
+	void Finalize();
 
 	//--------------------------------
 	// VOICEVOX CORE OpenJtake関連
@@ -107,7 +107,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] Text 日本語テキスト
 	 * @returns OpenJTakから解析されたAccentPhrase (アクセント句)の配列
 	 */
-	VOICEVOXUECORE_API TArray<FVoicevoxAccentPhrase> OpenJTalkRcAnalyze(const FString& Text);
+	TArray<FVoicevoxAccentPhrase> OpenJTalkRcAnalyze(const FString& Text);
 	
 	//--------------------------------
 	// VOICEVOX CORE Model関連(旧API)
@@ -124,7 +124,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * ※モデルによってはメインスレッドが暫く止まるほど重いので、その場合は非同期で処理してください。（UE::Tasks::Launch等）
 	 */
-	VOICEVOXUECORE_API bool LoadModel(VoicevoxStyleId StyleId);
+	bool LoadModel(VoicevoxStyleId StyleId);
 
 	//--------------------------------
 	// VOICEVOX CORE VMM関連
@@ -135,27 +135,27 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] VvmFileName vvmファイル名
 	 * @returns 読み込み結果
 	 */
-	VOICEVOXUECORE_API bool LoadVoiceModel(const FString& VvmFileName);
+	bool LoadVoiceModel(const FString& VvmFileName);
 
 	/**
 	 * @brief　全てのVVMファイルを開く。
 	 * @returns 読み込み結果
 	 */
-	VOICEVOXUECORE_API bool AllLoadVoiceModel();
+	bool AllLoadVoiceModel();
 
 	/**
 	 * @breaf 音声モデルの読み込みを解除する。
 	 * @param [in] VvmFileName vvmファイル名
 	 * @returns 解除処理の結果
 	 */
-	VOICEVOXUECORE_API bool UnloadVoiceModel(const FString& VvmFileName);
+	bool UnloadVoiceModel(const FString& VvmFileName);
 
 	/**
 	 * @breaf 指定したIDの音声モデルが読み込まれているか判定する。
 	 * @param [in] VvmFileName vvmファイル名
 	 * @returns モデルが読み込まれているかどうか
 	 */
-	VOICEVOXUECORE_API bool IsLoadedVoiceModel(const FString& VvmFileName);
+	bool IsLoadedVoiceModel(const FString& VvmFileName);
 	
 	//--------------------------------
 	// VOICEVOX CORE AudioQuery関連
@@ -172,14 +172,14 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @details
 	 * ※メインスレッドが暫く止まるほど重いので、非同期で処理してください。（UE::Tasks::Launch等）
 	 */
-	VOICEVOXUECORE_API FVoicevoxAudioQuery GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana);
+	FVoicevoxAudioQuery GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bKana);
 
 	/**
 	 * @brief AccentPhraseの配列からAudioQueryを作る
 	 * @param [in] AccentPhrases AccentPhraseの配列
 	 * @return AudioQuery情報が格納されたjson形式の構造体
 	 */
-	VOICEVOXUECORE_API FVoicevoxAudioQuery GetAudioQueryFromAccentPhrases(const TArray<FVoicevoxAccentPhrase>& AccentPhrases);
+	FVoicevoxAudioQuery GetAudioQueryFromAccentPhrases(const TArray<FVoicevoxAccentPhrase>& AccentPhrases);
 	
 	//--------------------------------
 	// VOICEVOX CORE TextToSpeech関連
@@ -197,13 +197,13 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @details
 	 * ※メインスレッドが暫く止まるほど重いので、非同期で処理してください。（UE::Tasks::Launch等）
 	 */
-	VOICEVOXUECORE_API TArray<uint8> RunTextToSpeech(VoicevoxStyleId StyleId, const FString& Message, bool bKana, bool bEnableInterrogativeUpspeak);
+	TArray<uint8> RunTextToSpeech(VoicevoxStyleId StyleId, const FString& Message, bool bKana, bool bEnableInterrogativeUpspeak);
 
 	/**
 	 * @brief デフォルトのテキスト音声合成オプションを生成する
 	 * @return テキスト音声合成オプション
 	 */
-	VOICEVOXUECORE_API VoicevoxTtsOptions MakeDefaultTtsOptions();
+	VoicevoxTtsOptions MakeDefaultTtsOptions();
 
 	//--------------------------------
 	// VOICEVOX CORE Synthesis関連
@@ -220,7 +220,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @details
 	 * ※メインスレッドが暫く止まるほど重いので、非同期で処理してください。（UE::Tasks::Launch等）
 	 */
-	VOICEVOXUECORE_API TArray<uint8> RunSynthesis(const char* AudioQueryJson, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
+	TArray<uint8> RunSynthesis(const char* AudioQueryJson, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
 
 	/**
 	 * @fn
@@ -233,13 +233,13 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @details
 	 * ※メインスレッドが暫く止まるほど重いので、非同期で処理してください。（UE::Tasks::Launch等）
 	 */
-	VOICEVOXUECORE_API TArray<uint8> RunSynthesis(const FVoicevoxAudioQuery& AudioQueryJson, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
+	TArray<uint8> RunSynthesis(const FVoicevoxAudioQuery& AudioQueryJson, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
 
 	/**
 	 * @brief デフォルトの `voicevox_synthesis` のオプションを生成する
 	 * @return デフォルト値が設定された `voicevox_synthesis` のオプション
 	 */
-	VOICEVOXUECORE_API VoicevoxSynthesisOptions MakeDefaultSynthesisOptions();
+	VoicevoxSynthesisOptions MakeDefaultSynthesisOptions();
 
 	/**
 	 * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
@@ -248,7 +248,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] bKana AquesTalk形式のkanaとしてテキストを解釈する
 	 * @returns AccentPhrase (アクセント句)の配列
 	 */
-	VOICEVOXUECORE_API TArray<FVoicevoxAccentPhrase> SynthesizerCreateAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana);
+	TArray<FVoicevoxAccentPhrase> SynthesizerCreateAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana);
 
 	/**
 	 * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
@@ -257,7 +257,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] StyleId スタイルID
 	 * @returns AccentPhrase (アクセント句)の配列
 	 */
-	VOICEVOXUECORE_API TArray<FVoicevoxAccentPhrase> SynthesizerReplace(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, VoicevoxStyleId StyleId);
+	TArray<FVoicevoxAccentPhrase> SynthesizerReplace(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, VoicevoxStyleId StyleId);
 	
 	//--------------------------------
 	// VOICEVOX CORE Sing関連
@@ -271,7 +271,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * @returns 歌唱音声合成用のクエリ（FrameAudioQuery型）　失敗した場合は空のデータが入る
 	 */
-	VOICEVOXUECORE_API FVoicevoxFrameAudioQuery SynthesizerCreateSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId);
+	FVoicevoxFrameAudioQuery SynthesizerCreateSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId);
 
 	/**
 	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
@@ -282,7 +282,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * @returns フレームごとの基本周波数
 	 */
-	VOICEVOXUECORE_API TArray<float> SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
+	TArray<float> SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
 
 	/**
 	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
@@ -293,7 +293,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * @returns フレームごとの音量
 	 */
-	VOICEVOXUECORE_API TArray<float> SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
+	TArray<float> SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
 
 	/**
 	 * @brief 歌唱音声合成を行う。
@@ -303,7 +303,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * @returns 音声データを出力する先のポインタ。
 	 */
-	VOICEVOXUECORE_API TArray<uint8> SynthesizerFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
+	TArray<uint8> SynthesizerFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
 	
 	//--------------------------------
 	// VOICEVOX CORE validate関連
@@ -316,7 +316,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * @returns 成功時には ::VOICEVOX_RESULT_OK 、失敗時には対応するエラーコード
 	 */
-	VOICEVOXUECORE_API VoicevoxResultCode VoicevoxValidate(EVoicevoxCoreValidateType Type, const FString& Json);
+	VoicevoxResultCode VoicevoxValidate(EVoicevoxCoreValidateType Type, const FString& Json);
 
 	/**
 	 * @brief 与えられた2つのJSONの組み合わせが不正であるときエラーを返す。
@@ -326,7 +326,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 *
 	 * @returns 成功時には ::VOICEVOX_RESULT_OK 、失敗時には対応するエラーコード
 	 */
-	VOICEVOXUECORE_API VoicevoxResultCode VoicevoxValidate(EVoicevoxCoreMultiValidateType Type, const FString& Json, const FString& Json2);
+	VoicevoxResultCode VoicevoxValidate(EVoicevoxCoreMultiValidateType Type, const FString& Json, const FString& Json2);
 	
 	//--------------------------------
 	// VOICEVOX CORE Property関連
@@ -338,7 +338,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @brief 話者名や話者IDのリストを取得する
 	 * @return メタ情報が格納されたjson形式の構造体
 	 */
-	VOICEVOXUECORE_API TArray<FVoicevoxMeta> GetMetaList();
+	TArray<FVoicevoxMeta> GetMetaList();
 
 	/**
 	 * @fn
@@ -347,20 +347,20 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] VvmFileName vvmファイル名
 	 * @return メタ情報が格納されたjson形式の構造体リスト、ない場合は空のリスト
 	 */
-	VOICEVOXUECORE_API TArray<FVoicevoxMeta> GetVoiceModelFileMetaList(const FString& VvmFileName);
+	TArray<FVoicevoxMeta> GetVoiceModelFileMetaList(const FString& VvmFileName);
 
 	/**
 	 * @brief 全てのVoicevoxVoiceModelFileからメタ情報を取得する
 	 * @param [in] Type : 取得するMetaの種類
 	 * @return メタ情報が格納されたjson形式の構造体リスト、ない場合は空のリスト
 	 */
-	VOICEVOXUECORE_API TArray<FVoicevoxMeta> GetAllVoiceModelFileMetaList(EGetMetaType Type);
+	TArray<FVoicevoxMeta> GetAllVoiceModelFileMetaList(EGetMetaType Type);
 
 	/**
 	 * @brief StyleIdをキーとした全てのVoicevoxVoiceModelFile名を格納したTMapを取得
 	 * @return StyleIdをキーとしたVoicevoxVoiceModelFile名のTMap
 	 */
-	VOICEVOXUECORE_API TMap<int, FString> GetVvmFileNameMapToStyleId();
+	TMap<int, FString> GetVvmFileNameMapToStyleId();
 	
 	//--------------------------------
 	// VOICEVOX CORE Dict関連
@@ -373,14 +373,14 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] AccentType アクセント型
 	 * @returns VoicevoxUserDictWord
 	 */
-	VOICEVOXUECORE_API VoicevoxUserDictWord UserDictWordMake(const FString& Surface, const FString& Pronunciation, uintptr_t AccentType);
+	VoicevoxUserDictWord UserDictWordMake(const FString& Surface, const FString& Pronunciation, uintptr_t AccentType);
 	
 	/**
 	 * @brief ユーザー辞書を構築する。
 	 * @param [in] DictPath 読み込む辞書ファイルのパス
 	 * @returns 初期化が成功したか
 	 */
-	VOICEVOXUECORE_API bool UserDictInitialize(const FString& DictPath = TEXT(""));
+	bool UserDictInitialize(const FString& DictPath = TEXT(""));
 	
 	/**
 	 * @brief ユーザー辞書に単語を追加する。
@@ -388,7 +388,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] Word 追加する単語
 	 * @returns 追加した単語のUUID
 	 */
-	VOICEVOXUECORE_API TArray<uint8_t> UserDictAddWord(const VoicevoxUserDictWord* Word);
+	TArray<uint8_t> UserDictAddWord(const VoicevoxUserDictWord* Word);
 
 	/**
 	 * @brief ユーザー辞書の単語を更新する。
@@ -397,7 +397,7 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] Word 新しい単語のデータ
 	 * @returns 結果
 	 */
-	VOICEVOXUECORE_API bool RewriteUserDictWord(const TArray<uint8_t>& WordUuid, const VoicevoxUserDictWord *Word);
+	bool RewriteUserDictWord(const TArray<uint8_t>& WordUuid, const VoicevoxUserDictWord *Word);
 
 	/**
 	 * @brief ユーザー辞書から単語を削除する。
@@ -405,25 +405,25 @@ class UVoicevoxCoreApiObject : public UObject
 	 * @param [in] WordUuid 削除する単語のUUID
 	 * @returns 結果
 	 */
-	VOICEVOXUECORE_API bool DeleteUserDictWord(const TArray<uint8_t>& WordUuid);
+	bool DeleteUserDictWord(const TArray<uint8_t>& WordUuid);
 	
 	/**
 	 * @brief ユーザー辞書の単語を取得する。
 	 * @returns 登録したユーザー辞書の単語マップ
 	 */
-	VOICEVOXUECORE_API TMap<FGuid, FVoicevoxRegisteredUserDictWord> GetUserDictWord();
+	TMap<FGuid, FVoicevoxRegisteredUserDictWord> GetUserDictWord();
 
 	/**
 	 * @brief ユーザー辞書をファイルに保存する。
 	 * @param [in] Path 保存先のファイルパス
 	 * @returns 結果
 	 */
-	VOICEVOXUECORE_API bool UserDictSave(const FString& Path);
+	bool UserDictSave(const FString& Path);
 	
 	/**
 	 * @brief ユーザー辞書を<b>破棄</b>する。
 	 */
-	VOICEVOXUECORE_API void UserDictDelete();
+	void UserDictDelete();
 	
 public:
 
