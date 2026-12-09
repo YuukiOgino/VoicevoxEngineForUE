@@ -262,29 +262,101 @@ enum class VoicevoxWebApi : int32_t
 	 * 2種類のスタイルでモーフィングした音声を合成する
 	 */
     Synthesis_Morphing,
-	Connect_Waves,
+    /**
+     * base64エンコードされた複数のwavデータを一つに結合する
+     */
+    Connect_Waves,
+	/**
+	 * テキストがAquesTalk 風記法に従っているか判定する
+	 */
 	Validate_Kana,
+	/**
+	 * 指定されたスタイルを初期化
+	 */
 	Initialize_Speaker,
+	/**
+	 * 指定されたスタイルが初期化されているか
+	 */
 	Is_Initialized_Speaker,
+	/**
+	 * 対応デバイスの一覧を取得
+	 */
 	Supported_Devices,
+	/**
+	 * エンジンが保持しているプリセットの設定を取得
+	 */
 	Presets,
+	/**
+	 * 新しいプリセットを追加
+	 */
 	Add_Preset,
+	/**
+	 * 既存のプリセットを更新
+	 */
 	Update_Preset,
+	/**
+	 * 既存のプリセットを削除
+	 */
 	Delete_Preset,
+	/**
+	 * 喋れるキャラクターの情報の一覧を取得
+	 */
 	Speakers,
+	/**
+	 * UUID で指定された喋れるキャラクターの情報を取得
+	 */
 	Speaker_Info,
+	/**
+	 * 歌えるキャラクターの情報の一覧を取得
+	 */
 	Singers,
+	/**
+	 * UUID で指定された歌えるキャラクターの情報を取得
+	 */
 	Singer_Info,
+	/**
+	 * エンジンのバージョンを取得
+	 */
 	Version,
+	/**
+	 * 利用可能なコアのバージョン一覧を取得
+	 */
 	Core_Versions,
+	/**
+	 * エンジンマニフェストを取得
+	 */
 	Engine_Manifest,
+	/**
+	 * ポータルページを取得
+	 */
 	Get_Portal_Page,
+	/**
+	 * ユーザー辞書に登録されている単語の一覧を取得
+	 */
 	User_Dict,
+	/**
+	 * ユーザー辞書に言葉を追加
+	 */
 	User_Dict_Word,
+	/**
+	 * ユーザー辞書に登録されている言葉を更新
+	 */
 	User_Dict_Word_Put,
+	/**
+	 * ユーザー辞書に登録されている言葉を削除
+	 */
 	User_Dict_Word_Delete,
+	/**
+	 * 他のユーザー辞書をインポート
+	 */
 	Import_User_Dict,
+	/**
+	 * 設定ページを取得
+	 */
 	Setting_Get,
+	/**
+	 * 設定を更新
+	 */
 	Setting_Post,
 };
 
