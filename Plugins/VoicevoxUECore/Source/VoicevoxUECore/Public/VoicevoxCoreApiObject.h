@@ -1,7 +1,7 @@
 // Copyright Yuuki Ogino. All Rights Reserved.
 
 /**
- * @headerfile VoicevoxApiObject.h
+ * @headerfile VoicevoxCoreApiObject.h
  * @brief  複数のVOICEVOX COREライブラリへアクセスするSubsystemを管理し、各APIへアクセスするヘッダーファイル
  * @author Yuuki Ogino
  */
@@ -11,18 +11,18 @@
 #include "CoreMinimal.h"
 #include "Subsystems/VoicevoxSubsystemCollection.h"
 #include "UObject/Object.h"
-#include "VoicevoxApiObject.generated.h"
+#include "VoicevoxCoreApiObject.generated.h"
 
 class UVoicevoxCoreSubsystem;
 
 /**
- * @class UVoicevoxApiObject
+ * @class UVoicevoxCoreApiObject
  * @brief COREライブラリへアクセスするSubsystemを管理し、各APIへアクセスするクラス
  * @details COREライブラリへアクセスするSubsystemを管理するオブジェクトです。
  *			UVoicevoxCoreSubsystem以外からはアクセス不可のため、APIを呼ぶ時はUVoicevoxCoreSubsystemを利用してください。
  */
 UCLASS(transient)
-class UVoicevoxApiObject : public UObject
+class UVoicevoxCoreApiObject : public UObject
 {
 	GENERATED_BODY()
 

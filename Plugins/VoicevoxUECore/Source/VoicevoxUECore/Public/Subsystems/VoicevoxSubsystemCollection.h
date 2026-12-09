@@ -12,7 +12,7 @@
 #include "Subsystems/VoicevoxNativeCoreSubsystem.h"
 #include "Subsystems/SubsystemCollection.h"
 
-class UVoicevoxApiObject;
+class UVoicevoxCoreApiObject;
 
 /**
  * @class FVoicevoxSubsystemCollection
@@ -25,7 +25,7 @@ class FVoicevoxSubsystemCollection final : public FSubsystemCollectionBase
 	// friend class
 	//----------------------------------------------------------------
 	
-	friend class UVoicevoxApiObject;
+	friend class UVoicevoxCoreApiObject;
 
 	//----------------------------------------------------------------
 	// Function
@@ -60,7 +60,7 @@ class FVoicevoxWebSubsystemCollection final : public FSubsystemCollectionBase
 	// friend class
 	//----------------------------------------------------------------
 	
-	friend class UVoicevoxApiObject;
+	friend class UVoicevoxCoreApiObject;
 
 	//----------------------------------------------------------------
 	// Function

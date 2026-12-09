@@ -5,7 +5,7 @@
  * @author Yuuki Ogino
  */
 
-#include "VoicevoxApiObject.h"
+#include "VoicevoxCoreApiObject.h"
 
 #include "Engine/Engine.h"
 #include "Subsystems/VoicevoxCoreSubsystem.h"
@@ -15,7 +15,7 @@
 /**
  * @brief サブシステム管理オブジェクト初期化
  */
-void UVoicevoxApiObject::Init()
+void UVoicevoxCoreApiObject::Init()
 {
 #if (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION == 0)
 	VoicevoxSubsystemCollection.Initialize(this);
@@ -32,7 +32,7 @@ void UVoicevoxApiObject::Init()
 /**
  * @brief サブシステム管理オブジェクト破棄
  */
-void UVoicevoxApiObject::Shutdown()
+void UVoicevoxCoreApiObject::Shutdown()
 {
 	VoicevoxSubsystemCollection.Deinitialize();
 	SubsystemClasses.Empty();
@@ -41,9 +41,9 @@ void UVoicevoxApiObject::Shutdown()
 /**
  * @brief リファレンスオブジェクトをガベージコレクション対象外に登録
  */
-void UVoicevoxApiObject::AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector)
+void UVoicevoxCoreApiObject::AddReferencedObjects(UObject* InThis, FReferenceCollector& Collector)
 {
-	UVoicevoxApiObject* This = CastChecked<UVoicevoxApiObject>(InThis);
+	UVoicevoxCoreApiObject* This = CastChecked<UVoicevoxCoreApiObject>(InThis);
 #if (ENGINE_MAJOR_VERSION == 5 && ENGINE_MINOR_VERSION == 0)
 	This->VoicevoxSubsystemCollection.AddReferencedObjects(Collector);
 #else
@@ -63,7 +63,7 @@ void UVoicevoxApiObject::AddReferencedObjects(UObject* InThis, FReferenceCollect
 /**
  * @brief 音声合成するための初期化を行う。VOICEVOXのAPIを正しく実行するには先に初期化が必要
  */
-bool UVoicevoxApiObject::CoreInitialize(const bool bUseGPU, const int CPUNumThreads, const bool bLoadAllModels)
+bool UVoicevoxCoreApiObject::CoreInitialize(const bool bUseGPU, const int CPUNumThreads, const bool bLoadAllModels)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -87,7 +87,7 @@ bool UVoicevoxApiObject::CoreInitialize(const bool bUseGPU, const int CPUNumThre
  * @brief デフォルトの初期化オプションを生成する
  * @return デフォルト値が設定された初期化オプション
  */
-VoicevoxInitializeOptions UVoicevoxApiObject::MakeDefaultInitializeOptions()
+VoicevoxInitializeOptions UVoicevoxCoreApiObject::MakeDefaultInitializeOptions()
 {
 	// デフォルト値は最初に処理したSubsystemの値を返す
 	const auto Element = *SubsystemClasses.begin();
@@ -102,7 +102,7 @@ VoicevoxInitializeOptions UVoicevoxApiObject::MakeDefaultInitializeOptions()
 /**
  * @brief 終了処理を行う。以降VOICEVOXのAPIを利用するためには再度Initializeメソッドを行う必要がある。
  */
-void UVoicevoxApiObject::Finalize()
+void UVoicevoxCoreApiObject::Finalize()
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -118,7 +118,7 @@ void UVoicevoxApiObject::Finalize()
 /**
  * @brief 日本語のテキストを解析する。
  */
-TArray<FVoicevoxAccentPhrase> UVoicevoxApiObject::OpenJTalkRcAnalyze(const FString& Text)
+TArray<FVoicevoxAccentPhrase> UVoicevoxCoreApiObject::OpenJTalkRcAnalyze(const FString& Text)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -139,7 +139,7 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxApiObject::OpenJTalkRcAnalyze(const FStri
 /**
  * @brief モデルをロードする。
  */
-bool UVoicevoxApiObject::LoadModel(const VoicevoxStyleId StyleId)
+bool UVoicevoxCoreApiObject::LoadModel(const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -160,7 +160,7 @@ bool UVoicevoxApiObject::LoadModel(const VoicevoxStyleId StyleId)
 /**
  * @brief　VVMファイルのロード実行
  */
-bool UVoicevoxApiObject::LoadVoiceModel(const FString& VvmFileName)
+bool UVoicevoxCoreApiObject::LoadVoiceModel(const FString& VvmFileName)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -178,7 +178,7 @@ bool UVoicevoxApiObject::LoadVoiceModel(const FString& VvmFileName)
  * @brief　全てのVVMファイルを開く。
  * @returns 読み込み結果
  */
-bool UVoicevoxApiObject::AllLoadVoiceModel()
+bool UVoicevoxCoreApiObject::AllLoadVoiceModel()
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -195,7 +195,7 @@ bool UVoicevoxApiObject::AllLoadVoiceModel()
 /**
  * @breaf 音声モデルの読み込みを解除する。
  */
-bool UVoicevoxApiObject::UnloadVoiceModel(const FString& VvmFileName)
+bool UVoicevoxCoreApiObject::UnloadVoiceModel(const FString& VvmFileName)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -212,7 +212,7 @@ bool UVoicevoxApiObject::UnloadVoiceModel(const FString& VvmFileName)
 /**
  * @breaf 指定したIDの音声モデルが読み込まれているか判定する。
  */
-bool UVoicevoxApiObject::IsLoadedVoiceModel(const FString& VvmFileName)
+bool UVoicevoxCoreApiObject::IsLoadedVoiceModel(const FString& VvmFileName)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -233,7 +233,7 @@ bool UVoicevoxApiObject::IsLoadedVoiceModel(const FString& VvmFileName)
 /**
  * @brief AudioQuery を取得する。
  */
-FVoicevoxAudioQuery UVoicevoxApiObject::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
+FVoicevoxAudioQuery UVoicevoxCoreApiObject::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bKana)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -247,7 +247,7 @@ FVoicevoxAudioQuery UVoicevoxApiObject::GetAudioQuery(const VoicevoxStyleId Styl
 /**
  * @brief  AccentPhraseの配列からAudioQueryを作る。
  */
-FVoicevoxAudioQuery UVoicevoxApiObject::GetAudioQueryFromAccentPhrases(const TArray<FVoicevoxAccentPhrase>& AccentPhrases)
+FVoicevoxAudioQuery UVoicevoxCoreApiObject::GetAudioQueryFromAccentPhrases(const TArray<FVoicevoxAccentPhrase>& AccentPhrases)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -265,7 +265,7 @@ FVoicevoxAudioQuery UVoicevoxApiObject::GetAudioQueryFromAccentPhrases(const TAr
 /**
  * @brief Textデータを音声データに変換する。
  */
-TArray<uint8> UVoicevoxApiObject::RunTextToSpeech(const VoicevoxStyleId StyleId, const FString& Message, bool bKana, bool bEnableInterrogativeUpspeak)
+TArray<uint8> UVoicevoxCoreApiObject::RunTextToSpeech(const VoicevoxStyleId StyleId, const FString& Message, bool bKana, bool bEnableInterrogativeUpspeak)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -280,7 +280,7 @@ TArray<uint8> UVoicevoxApiObject::RunTextToSpeech(const VoicevoxStyleId StyleId,
  * @brief デフォルトのテキスト音声合成オプションを生成する
  * @return テキスト音声合成オプション
  */
-VoicevoxTtsOptions UVoicevoxApiObject::MakeDefaultTtsOptions()
+VoicevoxTtsOptions UVoicevoxCoreApiObject::MakeDefaultTtsOptions()
 {
 	// デフォルト値は最初に処理したSubsystemの値を返す
 	const auto Element = *SubsystemClasses.begin();
@@ -295,7 +295,7 @@ VoicevoxTtsOptions UVoicevoxApiObject::MakeDefaultTtsOptions()
 /**
  * @brief AudioQueryを音声データに変換する。
  */
-TArray<uint8> UVoicevoxApiObject::RunSynthesis(const char* AudioQueryJson, const VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
+TArray<uint8> UVoicevoxCoreApiObject::RunSynthesis(const char* AudioQueryJson, const VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -309,7 +309,7 @@ TArray<uint8> UVoicevoxApiObject::RunSynthesis(const char* AudioQueryJson, const
 /**
  * @brief AudioQueryを音声データに変換する。
  */
-TArray<uint8> UVoicevoxApiObject::RunSynthesis(const FVoicevoxAudioQuery& AudioQueryJson, const VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
+TArray<uint8> UVoicevoxCoreApiObject::RunSynthesis(const FVoicevoxAudioQuery& AudioQueryJson, const VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -323,7 +323,7 @@ TArray<uint8> UVoicevoxApiObject::RunSynthesis(const FVoicevoxAudioQuery& AudioQ
 /**
  * @brief デフォルトの `voicevox_synthesis` のオプションを生成する
  */
-VoicevoxSynthesisOptions UVoicevoxApiObject::MakeDefaultSynthesisOptions()
+VoicevoxSynthesisOptions UVoicevoxCoreApiObject::MakeDefaultSynthesisOptions()
 {
 	// デフォルト値は最初に処理したSubsystemの値を返す
 	const auto Element = *SubsystemClasses.begin();
@@ -334,7 +334,7 @@ VoicevoxSynthesisOptions UVoicevoxApiObject::MakeDefaultSynthesisOptions()
 /**
  * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
  */
-TArray<FVoicevoxAccentPhrase> UVoicevoxApiObject::SynthesizerCreateAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana)
+TArray<FVoicevoxAccentPhrase> UVoicevoxCoreApiObject::SynthesizerCreateAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -351,7 +351,7 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxApiObject::SynthesizerCreateAccentPhrases
 /**
  * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
  */
-TArray<FVoicevoxAccentPhrase> UVoicevoxApiObject::SynthesizerReplace(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const VoicevoxStyleId StyleId)
+TArray<FVoicevoxAccentPhrase> UVoicevoxCoreApiObject::SynthesizerReplace(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -372,7 +372,7 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxApiObject::SynthesizerReplace(const ERepl
 /**
  * @brief 楽譜から歌唱音声合成用のクエリを作成する。
  */
-FVoicevoxFrameAudioQuery UVoicevoxApiObject::SynthesizerCreateSingFrameAudioQuery(const FVoicevoxScore& Score, const VoicevoxStyleId StyleId)
+FVoicevoxFrameAudioQuery UVoicevoxCoreApiObject::SynthesizerCreateSingFrameAudioQuery(const FVoicevoxScore& Score, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -389,7 +389,7 @@ FVoicevoxFrameAudioQuery UVoicevoxApiObject::SynthesizerCreateSingFrameAudioQuer
 /**
  * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
  */
-TArray<float> UVoicevoxApiObject::SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+TArray<float> UVoicevoxCoreApiObject::SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -406,7 +406,7 @@ TArray<float> UVoicevoxApiObject::SynthesizerCreateSingFrameF0(const FVoicevoxSc
 /**
  * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
  */
-TArray<float> UVoicevoxApiObject::SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+TArray<float> UVoicevoxCoreApiObject::SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -423,7 +423,7 @@ TArray<float> UVoicevoxApiObject::SynthesizerCreateSingFrameVolume(const FVoicev
 /**
  * @brief 歌唱音声合成を行う。
  */
-TArray<uint8> UVoicevoxApiObject::SynthesizerFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+TArray<uint8> UVoicevoxCoreApiObject::SynthesizerFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -441,7 +441,7 @@ TArray<uint8> UVoicevoxApiObject::SynthesizerFrameSynthesis(const FVoicevoxFrame
 /**
  * @brief 与えられたJSONが指定した型として不正であるときエラーを返す。
  */
-VoicevoxResultCode UVoicevoxApiObject::VoicevoxValidate(const EVoicevoxCoreValidateType Type, const FString& Json)
+VoicevoxResultCode UVoicevoxCoreApiObject::VoicevoxValidate(const EVoicevoxCoreValidateType Type, const FString& Json)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -455,7 +455,7 @@ VoicevoxResultCode UVoicevoxApiObject::VoicevoxValidate(const EVoicevoxCoreValid
 /**
  * @brief 与えられた2つのJSONの組み合わせが不正であるときエラーを返す。
  */
-VoicevoxResultCode UVoicevoxApiObject::VoicevoxValidate(const EVoicevoxCoreMultiValidateType Type, const FString& Json, const FString& Json2)
+VoicevoxResultCode UVoicevoxCoreApiObject::VoicevoxValidate(const EVoicevoxCoreMultiValidateType Type, const FString& Json, const FString& Json2)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -473,7 +473,7 @@ VoicevoxResultCode UVoicevoxApiObject::VoicevoxValidate(const EVoicevoxCoreMulti
 /**
  * @brief 話者名や話者IDのリストを取得する
  */
-TArray<FVoicevoxMeta> UVoicevoxApiObject::GetMetaList()
+TArray<FVoicevoxMeta> UVoicevoxCoreApiObject::GetMetaList()
 {
 	TArray<FVoicevoxMeta> MetaList;
 	for (const auto Element : SubsystemClasses)
@@ -491,7 +491,7 @@ TArray<FVoicevoxMeta> UVoicevoxApiObject::GetMetaList()
 /**
  * @brief 指定のVoicevoxVoiceModelFileからメタ情報を取得する
  */
-TArray<FVoicevoxMeta> UVoicevoxApiObject::GetVoiceModelFileMetaList(const FString& VvmFileName)
+TArray<FVoicevoxMeta> UVoicevoxCoreApiObject::GetVoiceModelFileMetaList(const FString& VvmFileName)
 {
 	TArray<FVoicevoxMeta> MetaList;
 	for (const auto Element : SubsystemClasses)
@@ -509,7 +509,7 @@ TArray<FVoicevoxMeta> UVoicevoxApiObject::GetVoiceModelFileMetaList(const FStrin
 /**
  * @brief 全てのVoicevoxVoiceModelFileからメタ情報を取得する
  */
-TArray<FVoicevoxMeta> UVoicevoxApiObject::GetAllVoiceModelFileMetaList(const EGetMetaType Type)
+TArray<FVoicevoxMeta> UVoicevoxCoreApiObject::GetAllVoiceModelFileMetaList(const EGetMetaType Type)
 {
 	TArray<FVoicevoxMeta> MetaList;
 	for (const auto Element : SubsystemClasses)
@@ -527,7 +527,7 @@ TArray<FVoicevoxMeta> UVoicevoxApiObject::GetAllVoiceModelFileMetaList(const EGe
 /**
  * @brief StyleIdをキーとした全てのVoicevoxVoiceModelFile名を格納したTMapを取得
  */
-TMap<int, FString> UVoicevoxApiObject::GetVvmFileNameMapToStyleId()
+TMap<int, FString> UVoicevoxCoreApiObject::GetVvmFileNameMapToStyleId()
 {
 	TMap<int, FString> Map;
 	for (const auto Element : SubsystemClasses)
@@ -546,7 +546,7 @@ TMap<int, FString> UVoicevoxApiObject::GetVvmFileNameMapToStyleId()
 /**
  * @brief VoicevoxUserDictWordを最低限のパラメータで作成する。
  */
-VoicevoxUserDictWord UVoicevoxApiObject::UserDictWordMake(const FString& Surface, const FString& Pronunciation, uintptr_t AccentType)
+VoicevoxUserDictWord UVoicevoxCoreApiObject::UserDictWordMake(const FString& Surface, const FString& Pronunciation, uintptr_t AccentType)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -560,7 +560,7 @@ VoicevoxUserDictWord UVoicevoxApiObject::UserDictWordMake(const FString& Surface
 /**
  * @brief ユーザー辞書を構築する。
  */
-bool UVoicevoxApiObject::UserDictInitialize(const FString& DictPath)
+bool UVoicevoxCoreApiObject::UserDictInitialize(const FString& DictPath)
 {
 	const VoicevoxUserDict* ParentUserDict = nullptr;
 	for (const auto Element : SubsystemClasses)
@@ -584,7 +584,7 @@ bool UVoicevoxApiObject::UserDictInitialize(const FString& DictPath)
 /**
  * @brief ユーザー辞書に単語を追加する。
  */
-TArray<uint8_t> UVoicevoxApiObject::UserDictAddWord(const VoicevoxUserDictWord* Word)
+TArray<uint8_t> UVoicevoxCoreApiObject::UserDictAddWord(const VoicevoxUserDictWord* Word)
 {
 	TArray<uint8_t> UUID;
 	const VoicevoxUserDict* ParentUserDict = nullptr;
@@ -614,7 +614,7 @@ TArray<uint8_t> UVoicevoxApiObject::UserDictAddWord(const VoicevoxUserDictWord* 
  * @param [in] Word 新しい単語のデータ
  * @returns 結果
  */
- bool UVoicevoxApiObject::RewriteUserDictWord(const TArray<uint8_t>& WordUuid, const VoicevoxUserDictWord *Word)
+ bool UVoicevoxCoreApiObject::RewriteUserDictWord(const TArray<uint8_t>& WordUuid, const VoicevoxUserDictWord *Word)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -631,7 +631,7 @@ TArray<uint8_t> UVoicevoxApiObject::UserDictAddWord(const VoicevoxUserDictWord* 
 /**
  * @brief ユーザー辞書から単語を削除する。
  */
-bool UVoicevoxApiObject::DeleteUserDictWord(const TArray<uint8_t>& WordUuid)
+bool UVoicevoxCoreApiObject::DeleteUserDictWord(const TArray<uint8_t>& WordUuid)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -648,7 +648,7 @@ bool UVoicevoxApiObject::DeleteUserDictWord(const TArray<uint8_t>& WordUuid)
 /**
  * @brief ユーザー辞書の単語を取得する。
  */
-TMap<FGuid, FVoicevoxRegisteredUserDictWord> UVoicevoxApiObject::GetUserDictWord()
+TMap<FGuid, FVoicevoxRegisteredUserDictWord> UVoicevoxCoreApiObject::GetUserDictWord()
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -662,7 +662,7 @@ TMap<FGuid, FVoicevoxRegisteredUserDictWord> UVoicevoxApiObject::GetUserDictWord
 /**
  * @brief ユーザー辞書をファイルに保存する。
  */
-bool UVoicevoxApiObject::UserDictSave(const FString& Path)
+bool UVoicevoxCoreApiObject::UserDictSave(const FString& Path)
 {
 	for (const auto Element : SubsystemClasses)
 	{
@@ -676,7 +676,7 @@ bool UVoicevoxApiObject::UserDictSave(const FString& Path)
 /**
  * @brief ユーザー辞書を破棄する。
  */
-void UVoicevoxApiObject::UserDictDelete()
+void UVoicevoxCoreApiObject::UserDictDelete()
 {
 	for (const auto Element : SubsystemClasses)
 	{

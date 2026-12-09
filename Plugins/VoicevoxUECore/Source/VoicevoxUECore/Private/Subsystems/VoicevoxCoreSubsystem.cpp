@@ -5,7 +5,7 @@
  * @author Yuuki Ogino
  */
 #include "Subsystems/VoicevoxCoreSubsystem.h"
-#include "VoicevoxApiObject.h"
+#include "VoicevoxCoreApiObject.h"
 #include "Utilities/VoicevoxUserDictUUIDConverter.h"
 
 //--------------------------------
@@ -19,8 +19,8 @@ void UVoicevoxCoreSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 
-	const UClass* NativeClass = UVoicevoxApiObject::StaticClass();
-	NativeInstance = NewObject<UVoicevoxApiObject>(this, NativeClass);
+	const UClass* NativeClass = UVoicevoxCoreApiObject::StaticClass();
+	NativeInstance = NewObject<UVoicevoxCoreApiObject>(this, NativeClass);
 }
 
 /**

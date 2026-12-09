@@ -9,7 +9,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "VoicevoxApiObject.h"
+#include "VoicevoxCoreApiObject.h"
 #include "VoicevoxUEDefined.h"
 #include "VoicevoxQuery.h"
 #include "VoicevoxSingFrameQuery.h"
@@ -22,7 +22,7 @@
 // class
 //----------------------------------------------------------------
 
-class UVoicevoxApiObject;
+class UVoicevoxCoreApiObject;
 
 /**
  * @class UVoicevoxCoreSubsystem
@@ -37,7 +37,7 @@ class VOICEVOXUECORE_API UVoicevoxCoreSubsystem : public UEngineSubsystem
 	// friend class
 	//----------------------------------------------------------------
 	
-	friend class UVoicevoxApiObject;
+	friend class UVoicevoxCoreApiObject;
 	
 	//----------------------------------------------------------------
 	// Variable
@@ -61,7 +61,7 @@ class VOICEVOXUECORE_API UVoicevoxCoreSubsystem : public UEngineSubsystem
 
 	//! VoicevoxNativeCoreSubsystem管理インスタンス 
 	UPROPERTY()
-	TObjectPtr<UVoicevoxApiObject> NativeInstance;
+	TObjectPtr<UVoicevoxCoreApiObject> NativeInstance;
 
 	//! 初期化済みフラグ
 	UPROPERTY()
