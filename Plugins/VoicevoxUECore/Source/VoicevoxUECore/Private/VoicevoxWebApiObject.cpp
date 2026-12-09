@@ -107,3 +107,15 @@ void UVoicevoxWebApiObject::GetAccentPhrases(const VoicevoxStyleId StyleId, cons
 		Subsystem->GetAccentPhrases(StyleId, Text, bKana, bEnableKatakanaEnglish);
 	}
 }
+
+/**
+ * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
+ */
+void UVoicevoxWebApiObject::ReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const VoicevoxStyleId StyleId)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->ReplaceMora(ReplaceType, AccentPhrases, StyleId);
+	}
+}

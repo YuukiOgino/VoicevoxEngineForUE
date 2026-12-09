@@ -95,6 +95,14 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 */
 	void GetAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true);
 	
+	/**
+	 * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
+	 * @param [in] ReplaceType 実行する再生成APIのタイプ
+	 * @param [in] AccentPhrases AccentPhraseの配列
+	 * @param [in] StyleId スタイルID
+	 */
+	void ReplaceMora(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, VoicevoxStyleId StyleId);
+	
 public:
 
 	//----------------------------------------------------------------

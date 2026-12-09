@@ -169,6 +169,56 @@ void UVoicevoxEngineOssSubsystem::GetAccentPhrases(const VoicevoxStyleId StyleId
 	});
 }
 
+/**
+ * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
+ */
+void UVoicevoxEngineOssSubsystem::ReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase> AccentPhrases, const VoicevoxStyleId StyleId)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	const FString OutputString = FVoicevoxJsonObjectConverter::AccentPhraseConverterToJsonString(AccentPhrases);
+	
+	VoicevoxWebApi Api = VoicevoxWebApi::Mora_Data; 
+	switch (ReplaceType)
+	{
+	case EReplaceType::MoraData:
+		Api = VoicevoxWebApi::Mora_Data; 
+		break;
+	case EReplaceType::PhonemeLength:
+		Api = VoicevoxWebApi::Mora_Length; 
+		break;
+	case EReplaceType::MoraPitch:
+		Api = VoicevoxWebApi::Mora_Pitch; 
+		break;
+	}
+	
+	Send(Api, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				const TArray<FVoicevoxAccentPhrase> AccentPhrasesLis = FVoicevoxJsonObjectConverter::JsonObjectConverterToAccentPhrase(JsonString);
+				ReceiveAccentPhraseDelegate.ExecuteIfBound(AccentPhrasesLis);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+	
+}
+
 //--------------------------------	
 // VOICEVOX Web Error関連
 //--------------------------------
