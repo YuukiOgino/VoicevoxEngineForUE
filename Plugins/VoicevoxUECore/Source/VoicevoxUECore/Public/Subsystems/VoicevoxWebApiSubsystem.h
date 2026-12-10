@@ -20,6 +20,12 @@
 using FResponsesCallback = TFunction<void(const int, const FString&)>;
 
 /**
+ * @typedef FResponsesWavCallback
+ * @brief Wav取得の通信処理完了コールバック関数
+ */
+using FResponsesWavCallback = TFunction<void(const int, TArray<uint8>, const FString&)>;
+
+/**
  * @class UVoicevoxWebApiSubsystem
  * @brief VOICEVOXのWeb APIを実行する基礎Subsystemクラス
  */
@@ -109,6 +115,16 @@ protected:
 	 */
 	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const;
 	
+	/**
+	 * @brief サーバー通信を実施（バイナリデータ取得）
+	 * @param [in]  Api			: API名
+	 * @param [in]  Verb		: HTTP リクエストメソッド
+	 * @param [in]  Query		: クエリパラメータ
+	 * @param [in]  Body		: Body
+	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
+	 */
+	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const;
+	
 public:
 	
 	//--------------------------------
@@ -191,6 +207,18 @@ public:
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
 	virtual void CreateSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) {}
+	
+	//--------------------------------
+	// 音声合成
+	//--------------------------------
+	
+	/**
+	 * @brief AudioQueryを音声データに変換する。
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	virtual void RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) {}
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

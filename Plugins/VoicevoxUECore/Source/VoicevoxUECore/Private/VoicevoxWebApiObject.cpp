@@ -131,3 +131,19 @@ void UVoicevoxWebApiObject::CreateSingFrame(const ESingFrameType Type, const FVo
 		Subsystem->CreateSingFrame(Type, Score, FrameAudioQuery, StyleId);
 	}
 }
+
+//--------------------------------
+// 音声合成
+//--------------------------------
+	
+/**
+ * @brief AudioQueryを音声データに変換する。
+ */
+void UVoicevoxWebApiObject::RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RunSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+	}
+}

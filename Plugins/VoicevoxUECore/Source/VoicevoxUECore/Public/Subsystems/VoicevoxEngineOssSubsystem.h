@@ -19,6 +19,7 @@ DECLARE_DELEGATE_OneParam(ReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery);
 DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
+DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
 
 /**
  * @class UVoicevoxEngineOssSubsystem
@@ -59,6 +60,9 @@ public:
 	
 	//!
 	ReceiveSingFrame ReceiveSingFrameDelegate;
+	
+	//! 
+	ReceiveWav ReceiveWavDelegate;
 	
 protected:
 	
@@ -140,6 +144,18 @@ public:
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
 	VOICEVOXUECORE_API virtual void CreateSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	
+	//--------------------------------
+	// 音声合成
+	//--------------------------------
+	
+	/**
+	 * @brief AudioQueryを音声データに変換する。
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	VOICEVOXUECORE_API virtual void RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
 	
 protected:
 	

@@ -278,6 +278,42 @@ void UVoicevoxEngineOssSubsystem::CreateSingFrame(const ESingFrameType Type, con
 	
 }
 
+/**
+ * @brief AudioQueryを音声データに変換する。
+ */
+void UVoicevoxEngineOssSubsystem::RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak) 
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
+	QueryString.Appendf(TEXT("enable_interrogative_upspeak=%s"), bEnableInterrogativeUpspeak ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	FString OutputString;
+	FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(AudioQuery, OutputString);
+	
+	Send(VoicevoxWebApi::Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+
 //--------------------------------	
 // VOICEVOX Web Error関連
 //--------------------------------
