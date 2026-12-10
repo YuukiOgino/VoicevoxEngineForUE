@@ -159,3 +159,18 @@ void UVoicevoxWebApiObject::RunSynthesisCancellable(const FVoicevoxAudioQuery& A
 		Subsystem->RunSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 	}
 }
+
+/**
+ * @brief 歌唱音声合成を行う。
+ *
+ * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+ * @param [in] StyleId スタイルID
+ */
+void UVoicevoxWebApiObject::RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RunFrameSynthesis(FrameAudioQuery, StyleId);
+	}
+}

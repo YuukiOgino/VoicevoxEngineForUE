@@ -165,6 +165,14 @@ public:
 	 */
 	VOICEVOXUECORE_API virtual void RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
 	
+	/**
+	 * @brief 歌唱音声合成を行う。
+	 *
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID
+	 */
+	VOICEVOXUECORE_API virtual void RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	
 protected:
 	
 	//--------------------------------	

@@ -133,6 +133,14 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 */
 	void RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
 	
+	/**
+	 * @brief 歌唱音声合成を行う。
+	 *
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID
+	 */
+	void RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
+	
 public:
 
 	//----------------------------------------------------------------

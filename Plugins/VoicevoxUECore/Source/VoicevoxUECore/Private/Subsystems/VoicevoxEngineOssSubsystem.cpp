@@ -354,6 +354,40 @@ void UVoicevoxEngineOssSubsystem::RunSynthesisCancellable(const FVoicevoxAudioQu
 	});
 }
 
+/**
+ * @brief 歌唱音声合成を行う。
+ */
+void UVoicevoxEngineOssSubsystem::RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	FString OutputString = FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FrameAudioQuery);
+	
+	Send(VoicevoxWebApi::Frame_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+
 //--------------------------------	
 // VOICEVOX Web Error関連
 //--------------------------------
