@@ -314,6 +314,46 @@ void UVoicevoxEngineOssSubsystem::RunSynthesis(const FVoicevoxAudioQuery& AudioQ
 	});
 }
 
+/**
+ * @brief AudioQueryを音声データに変換する。(キャンセル可能)
+ * @param[in] AudioQuery AudioQuery
+ * @param[in] StyleId スタイルID
+ * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+ */
+void UVoicevoxEngineOssSubsystem::RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
+	QueryString.Appendf(TEXT("enable_interrogative_upspeak=%s"), bEnableInterrogativeUpspeak ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	FString OutputString;
+	FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(AudioQuery, OutputString);
+	
+	Send(VoicevoxWebApi::Cancellable_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				break;
+			}
+			case 422:
+			case 404: // CORE17.1段階では実験機能らしいので404エラーで返ってくる
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+
 //--------------------------------	
 // VOICEVOX Web Error関連
 //--------------------------------

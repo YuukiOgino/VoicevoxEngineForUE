@@ -125,6 +125,14 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 */
 	void RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
 	
+	/**
+	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	void RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak);
+	
 public:
 
 	//----------------------------------------------------------------

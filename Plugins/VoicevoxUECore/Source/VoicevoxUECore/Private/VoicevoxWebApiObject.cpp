@@ -147,3 +147,15 @@ void UVoicevoxWebApiObject::RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, 
 		Subsystem->RunSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 	}
 }
+
+/**
+ * @brief AudioQueryを音声データに変換する。(キャンセル可能)
+ */
+void UVoicevoxWebApiObject::RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RunSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+	}
+}

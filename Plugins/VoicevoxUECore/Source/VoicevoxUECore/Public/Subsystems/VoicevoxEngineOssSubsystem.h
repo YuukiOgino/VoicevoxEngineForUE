@@ -157,6 +157,14 @@ public:
 	 */
 	VOICEVOXUECORE_API virtual void RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
 	
+	/**
+	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	VOICEVOXUECORE_API virtual void RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
+	
 protected:
 	
 	//--------------------------------	

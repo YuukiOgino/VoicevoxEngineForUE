@@ -116,8 +116,8 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
 		}
 		
-		// バリデートエラーの場合はJSONをログに表示
-		if  (Code == 422)
+		// バリデートエラーの場合はJSONをログに表示(実験機能は404で返ってくるので特例処置)
+		if  (Code == 422 || Code == 404)
 		{
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("%s"), *Json);
@@ -132,7 +132,7 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 /**
  * @brief サーバー通信を実施（バイナリデータ取得）
  */
-void UVoicevoxWebApiSubsystem::Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const
+void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const
 {
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
@@ -187,8 +187,8 @@ void UVoicevoxWebApiSubsystem::Send(VoicevoxWebApi Api, const EVoicevoxRequestVe
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
 		}
 			
-		// バリデートエラーの場合はJSONをログに表示
-		if  (Code == 422)
+		// バリデートエラーの場合はJSONをログに表示(実験機能は404で返ってくるので特例処置)
+		if  (Code == 422 || Code == 404)
 		{
 			Json = HttpResponse->GetContentAsString();
 			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
