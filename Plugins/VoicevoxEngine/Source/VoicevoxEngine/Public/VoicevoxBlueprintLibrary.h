@@ -247,6 +247,43 @@ public:
 	static UPARAM(DisplayName="FrameAudioQuery")FVoicevoxFrameAudioQuery GetSingScoreAssetFrameAudioQuery(UVoicevoxSingScore* Score, int32 StyleId);
 	
 	/**
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。(Blueprint公開ノード)
+	 *
+	 * @param [in] Type 取得するパラメータータイプ
+	 * @param [in] Score 楽譜情報
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 *
+	 * @returns フレームごとの基本周波数 or フレームごとの音量
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxSingFrame"))
+	static TArray<float> CreateSingFrame(ESingFrameType Type, FVoicevoxScore Score, FVoicevoxFrameAudioQuery FrameAudioQuery, int32 StyleId);
+
+	/**
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。(Blueprint公開ノード)
+	 *
+	 * @param [in] Type 取得するパラメータータイプ
+	 * @param [in] Score 楽譜情報
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリアセット
+	 *
+	 * @returns フレームごとの基本周波数 or フレームごとの音量
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateFrameQueryAssetToSingFrame"))
+	static TArray<float> CreateFrameQueryAssetSingFrame(ESingFrameType Type, const FVoicevoxScore Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
+	
+	/**
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。(Blueprint公開ノード)
+	 *
+	 * @param [in] Type 取得するパラメータータイプ
+	 * @param [in] Score 楽譜情報アセット
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリアセット
+	 *
+	 * @returns フレームごとの基本周波数 or フレームごとの音量
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrame"))
+	static TArray<float> CreateScoreAndFrameQueryAssetSingFrame(ESingFrameType Type, const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
+	
+	/**
 	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。(Blueprint公開ノード)
 	 *
 	 * @param [in] Score 楽譜情報
@@ -255,7 +292,7 @@ public:
 	 *
 	 * @returns フレームごとの基本周波数
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxSingFrameF0"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxSingFrameF0", DeprecatedFunction, DeprecationMessage = "CreateVoicevoxSingFrameF0は廃止予定です。CreateSingFrameを使用してください。"))
 	static UPARAM(DisplayName="f0")TArray<float> CreateSingFrameF0(FVoicevoxScore Score, FVoicevoxFrameAudioQuery FrameAudioQuery, int32 StyleId);
 
 	/**
@@ -266,7 +303,7 @@ public:
 	 *
 	 * @returns フレームごとの基本周波数
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateFrameQueryAssetToSingFrameF0"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateFrameQueryAssetToSingFrameF0", DeprecatedFunction, DeprecationMessage = "CreateFrameQueryAssetToSingFrameF0は廃止予定です。CreateFrameQueryAssetToSingFrameを使用してください。"))
 	static UPARAM(DisplayName="f0")TArray<float> CreateFrameQueryAssetSingFrameF0(const FVoicevoxScore Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
 	
 	/**
@@ -277,7 +314,7 @@ public:
 	 *
 	 * @returns フレームごとの基本周波数
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameF0"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameF0", DeprecatedFunction, DeprecationMessage = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameF0は廃止予定です。CreateVoicevoxScoreAndFrameQueryAssetToSingFrameを使用してください。"))
 	static UPARAM(DisplayName="f0")TArray<float> CreateScoreAndFrameQueryAssetSingFrameF0(const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
 	
 	/**
@@ -289,7 +326,7 @@ public:
 	 *
 	 * @returns フレームごとの音量
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxSingFrameVolume"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxSingFrameVolume", DeprecatedFunction, DeprecationMessage = "CreateVoicevoxSingFrameVolumeは廃止予定です。CreateSingFrameを使用してください。"))
 	static UPARAM(DisplayName="Volume")TArray<float> CreateSingFrameVolume(FVoicevoxScore Score, FVoicevoxFrameAudioQuery FrameAudioQuery, int32 StyleId);
 
 	/**
@@ -300,7 +337,7 @@ public:
 	 *
 	 * @returns フレームごとの音量
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxFrameQueryAssetToSingFrameVolume"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxFrameQueryAssetToSingFrameVolume", DeprecatedFunction, DeprecationMessage = "CreateVoicevoxFrameQueryAssetToSingFrameVolumeは廃止予定です。CreateFrameQueryAssetToSingFrameを使用してください。"))
 	static UPARAM(DisplayName="Volume")TArray<float> CreateFrameQueryAssetToSingFrameVolume(const FVoicevoxScore Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
 	
 	/**
@@ -311,7 +348,7 @@ public:
 	 *
 	 * @returns フレームごとの音量
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameVolume"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameVolume", DeprecatedFunction, DeprecationMessage = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameVolumeは廃止予定です。CreateVoicevoxScoreAndFrameQueryAssetToSingFrameを使用してください。"))
 	static UPARAM(DisplayName="Volume")TArray<float> CreateScoreAndFrameQueryAssetToSingFrameVolume(const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
 	
 	

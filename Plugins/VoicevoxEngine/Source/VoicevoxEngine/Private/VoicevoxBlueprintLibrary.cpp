@@ -254,6 +254,30 @@ FVoicevoxFrameAudioQuery UVoicevoxBlueprintLibrary::GetSingScoreAssetFrameAudioQ
 }
 
 /**
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。(Blueprint公開ノード)
+ */
+TArray<float> UVoicevoxBlueprintLibrary::CreateSingFrame(const ESingFrameType Type, const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const int32 StyleId)
+{
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(Type, Score, FrameAudioQuery, StyleId);
+}
+
+/**
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。(Blueprint公開ノード)
+ */
+TArray<float> UVoicevoxBlueprintLibrary::CreateFrameQueryAssetSingFrame(const ESingFrameType Type, const FVoicevoxScore Score, const UVoicevoxSingFrameQuery* FrameAudioQuery)
+{
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(Type, Score, *FrameAudioQuery);
+}
+	
+/**
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。(Blueprint公開ノード)
+ */
+TArray<float>  UVoicevoxBlueprintLibrary::CreateScoreAndFrameQueryAssetSingFrame(const ESingFrameType Type, const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery)
+{
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(Type, *Score, *FrameAudioQuery);	
+}
+
+/**
  * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。(Blueprint公開ノード)
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateSingFrameF0(const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const int32 StyleId)
