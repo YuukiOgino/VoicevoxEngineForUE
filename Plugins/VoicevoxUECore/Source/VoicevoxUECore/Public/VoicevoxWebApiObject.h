@@ -103,6 +103,16 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 */
 	void ReplaceMora(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, VoicevoxStyleId StyleId);
 	
+	/**
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+	 *
+	 * @param [in] Type 取得するパラメータータイプ
+	 * @param [in] Score 楽譜情報
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	void CreateSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
+	
 public:
 
 	//----------------------------------------------------------------

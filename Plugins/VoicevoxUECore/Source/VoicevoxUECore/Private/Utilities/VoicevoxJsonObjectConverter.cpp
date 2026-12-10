@@ -196,7 +196,19 @@ TSharedRef<FJsonObject> FVoicevoxJsonObjectConverter::NoteToJsonObject(const FVo
 /**
  * @brief 楽譜情報をJSON(Score型)に変換する
  */
-FString FVoicevoxJsonObjectConverter::ScoreConverterToJsonString(FVoicevoxScore Score)
+FString FVoicevoxJsonObjectConverter::ScoreConverterToJsonString(const FVoicevoxScore& Score)
+{
+	FString OutputString;
+	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
+	FJsonSerializer::Serialize(ScoreConverterToJsonObject(Score), Writer);
+	
+	return OutputString;
+}
+
+/**
+ * @brief 楽譜情報ををJsonObjectへ変換する
+ */
+TSharedRef<FJsonObject> FVoicevoxJsonObjectConverter::ScoreConverterToJsonObject(FVoicevoxScore Score)
 {
 	const TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
 	TArray<TSharedPtr<FJsonValue>> NoteJsonArray;
@@ -208,18 +220,25 @@ FString FVoicevoxJsonObjectConverter::ScoreConverterToJsonString(FVoicevoxScore 
 	
 	Obj->SetArrayField(TEXT("notes"), NoteJsonArray);
 	
-	FString OutputString;
-	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
-	FJsonSerializer::Serialize(Obj, Writer);
-	
-	return OutputString;
+	return Obj;
 }
-
 
 /**
  * @brief フレームごとの音声合成用のクエリをJSON(FrameAudioQuery型)に変換する
  */
-FString FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FVoicevoxFrameAudioQuery FrameAudioQuery)
+FString FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(const FVoicevoxFrameAudioQuery& FrameAudioQuery)
+{
+	FString OutputString;
+	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
+	FJsonSerializer::Serialize(FrameAudioQueryConverterToJsonObject(FrameAudioQuery), Writer);
+		
+	return OutputString;
+}
+
+/**
+ * @brief フレームごとの音声合成用のクエリをJsonObjectへ変換する
+ */
+TSharedRef<FJsonObject> FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonObject(FVoicevoxFrameAudioQuery FrameAudioQuery)
 {
 	const TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
 	
@@ -250,17 +269,11 @@ FString FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FVoic
 	Obj->SetNumberField(TEXT("outputSamplingRate"), FrameAudioQuery.OutputSamplingRate);
 	Obj->SetBoolField(TEXT("outputStereo"), FrameAudioQuery.bOutputStereo);
 	
-	FString OutputString;
-	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
-	FJsonSerializer::Serialize(Obj, Writer);
-		
-	return OutputString;
+	return Obj;
 }
 
 /**
  * @brief JSON(FrameAudioQuery型)をフレームごとの音声合成用のクエリに変換する
- * @param [in] JsonString : JSON(FrameAudioQuery型)
- * @return フレームごとの音声合成用のクエリ
  */
 FVoicevoxFrameAudioQuery FVoicevoxJsonObjectConverter::JsonObjectStringToxFrameAudioQuery(const FString& JsonString)
 {
@@ -313,9 +326,6 @@ FVoicevoxFrameAudioQuery FVoicevoxJsonObjectConverter::JsonObjectStringToxFrameA
 
 /**
  * @brief 音素情報をJSON(FramePhoneme型)に変換する
- * @param [in] FramePhoneme : 音素
- * @param [out] OutJsonString : JSON(FramePhoneme型)
- * @return 出力処理が成功したか
  */
 bool FVoicevoxJsonObjectConverter::FramePhonemeToJsonObject(const FVoicevoxFramePhoneme& FramePhoneme, FString& OutJsonString)
 {
@@ -325,9 +335,20 @@ bool FVoicevoxJsonObjectConverter::FramePhonemeToJsonObject(const FVoicevoxFrame
 }
 
 /**
+ * @brief 音素情報をJSON(SingFrame型)に変換する
+ */
+bool FVoicevoxJsonObjectConverter::SingFrameToJsonObject(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, FString& OutJsonString)
+{
+	const TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+	Obj->SetObjectField(TEXT("score"), ScoreConverterToJsonObject(Score));
+	Obj->SetObjectField(TEXT("frame_audio_query"), FrameAudioQueryConverterToJsonObject(FrameAudioQuery));
+	const auto Writer = TJsonWriterFactory<>::Create(&OutJsonString);
+	FJsonSerializer::Serialize(Obj, Writer);
+	return true;
+}
+
+/**
  * @brief 音素情報をJsonObjectへ変換する
- * @param [in] FramePhoneme : 音素
- * @return FramePhonemeを変換したJsonObject
  */
 TSharedRef<FJsonObject> FVoicevoxJsonObjectConverter::FramePhonemeToJsonObject(const FVoicevoxFramePhoneme& FramePhoneme)
 {

@@ -119,3 +119,15 @@ void UVoicevoxWebApiObject::ReplaceMora(const EReplaceType ReplaceType, const TA
 		Subsystem->ReplaceMora(ReplaceType, AccentPhrases, StyleId);
 	}
 }
+
+/**
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+ */
+void UVoicevoxWebApiObject::CreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->CreateSingFrame(Type, Score, FrameAudioQuery, StyleId);
+	}
+}

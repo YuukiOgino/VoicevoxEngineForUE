@@ -16,7 +16,9 @@ DECLARE_DELEGATE_OneParam(ReceiveValidationError, FHTTPValidationError);
 DECLARE_DELEGATE_OneParam(ReceiveParseKanaError, FParseKanaBadRequestCollapse);
 DECLARE_DELEGATE_OneParam(ReceiveAudioQuery, FVoicevoxAudioQuery);
 DECLARE_DELEGATE_OneParam(ReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery);
-DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase, TArray<FVoicevoxAccentPhrase>);
+DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>);
+DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoicevoxAccentPhrase>);
+DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 
 /**
  * @class UVoicevoxEngineOssSubsystem
@@ -51,6 +53,12 @@ public:
 	
 	//! 
 	ReceiveAccentPhrase ReceiveAccentPhraseDelegate;
+	
+	//! 
+	ReceiveAccentPhraseReplace ReceiveAccentPhraseReplaceDelegate;
+	
+	//!
+	ReceiveSingFrame ReceiveSingFrameDelegate;
 	
 protected:
 	
@@ -122,6 +130,16 @@ public:
 	 * @param [in] StyleId スタイルID
 	 */
 	VOICEVOXUECORE_API virtual void ReplaceMora(EReplaceType ReplaceType, TArray<FVoicevoxAccentPhrase> AccentPhrases, VoicevoxStyleId StyleId) override;
+	
+	/**
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+	 *
+	 * @param [in] Type 取得するパラメータータイプ
+	 * @param [in] Score 楽譜情報
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	VOICEVOXUECORE_API virtual void CreateSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
 	
 protected:
 	

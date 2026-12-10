@@ -61,14 +61,14 @@ public:
 	 * @param [in] Score : 楽譜情報
 	 * @return JSON(Score型)
 	 */
-	static FString ScoreConverterToJsonString(FVoicevoxScore Score);
+	static FString ScoreConverterToJsonString(const FVoicevoxScore& Score);
 	
 	/**
 	 * @brief フレームごとの音声合成用のクエリをJSON(FrameAudioQuery型)に変換する
 	 * @param [in] FrameAudioQuery : フレームごとの音声合成用のクエリ
 	 * @return JSON(FrameAudioQuery型)
 	 */
-	static FString FrameAudioQueryConverterToJsonString(FVoicevoxFrameAudioQuery FrameAudioQuery);
+	static FString FrameAudioQueryConverterToJsonString(const FVoicevoxFrameAudioQuery& FrameAudioQuery);
 	
 	/**
 	 * @brief JSON(FrameAudioQuery型)をフレームごとの音声合成用のクエリに変換する
@@ -84,6 +84,15 @@ public:
 	 * @return 出力処理が成功したか
 	 */
 	static bool FramePhonemeToJsonObject(const FVoicevoxFramePhoneme& FramePhoneme, FString& OutJsonString);
+	
+	/**
+	 * @brief 音素情報をJSON(SingFrame型)に変換する
+	 * @param [in] Score : 楽譜情報
+	 * @param [in] FrameAudioQuery : フレームごとの音声合成用のクエリ
+	 * @param [out] OutJsonString : JSON(SingFrame型)
+	 * @return 出力処理が成功したか
+	 */
+	static bool SingFrameToJsonObject(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, FString& OutJsonString);
 	
 	/**
 	 * @brief VOICEVOXから受信したAccentPhraseの無名配列のJSONを変換する
@@ -142,4 +151,18 @@ private:
 	 * @return FramePhonemeを変換したJsonObject
 	 */
 	static TSharedRef<FJsonObject> FramePhonemeToJsonObject(const FVoicevoxFramePhoneme& FramePhoneme);
+	
+	/**
+	 * @brief 楽譜情報ををJsonObjectへ変換する
+	 * @param [in] Score : 楽譜情報
+	 * @return Scoreを変換したJsonObject
+	 */
+	static TSharedRef<FJsonObject> ScoreConverterToJsonObject(FVoicevoxScore Score);
+	
+	/**
+	 * @brief フレームごとの音声合成用のクエリをJsonObjectへ変換する
+	 * @param [in] FrameAudioQuery : フレームごとの音声合成用のクエリ
+	 * @return FrameAudioQueryeを変換したJsonObject
+	 */
+	static TSharedRef<FJsonObject> FrameAudioQueryConverterToJsonObject(FVoicevoxFrameAudioQuery FrameAudioQuery);
 };

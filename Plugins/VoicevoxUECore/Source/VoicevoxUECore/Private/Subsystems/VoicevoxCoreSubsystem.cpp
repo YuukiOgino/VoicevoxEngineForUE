@@ -293,7 +293,7 @@ TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrame(const ESingFram
  *
  * @returns フレームごとの基本周波数 or フレームごとの音量
  */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrame(ESingFrameType Type, const UVoicevoxSingScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
+TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrame(const ESingFrameType Type, const UVoicevoxSingScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
 {
 	return NativeInstance->SynthesizerCreateSingFrame(Type, Score.Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
 }

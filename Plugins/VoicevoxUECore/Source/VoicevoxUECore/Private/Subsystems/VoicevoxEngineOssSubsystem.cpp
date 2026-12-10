@@ -197,14 +197,73 @@ void UVoicevoxEngineOssSubsystem::ReplaceMora(const EReplaceType ReplaceType, co
 		break;
 	}
 	
-	Send(Api, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const FString& JsonString)
+	Send(Api, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this, ReplaceType](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
 			case 200:
 			{
 				const TArray<FVoicevoxAccentPhrase> AccentPhrasesLis = FVoicevoxJsonObjectConverter::JsonObjectConverterToAccentPhrase(JsonString);
-				ReceiveAccentPhraseDelegate.ExecuteIfBound(AccentPhrasesLis);
+				ReceiveAccentPhraseReplaceDelegate.ExecuteIfBound(ReplaceType, AccentPhrasesLis);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+	
+}
+
+/**
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+ */
+void UVoicevoxEngineOssSubsystem::CreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	FString OutputString;
+	FVoicevoxJsonObjectConverter::SingFrameToJsonObject(Score, FrameAudioQuery, OutputString);
+	
+	VoicevoxWebApi Api = VoicevoxWebApi::Sing_Frame_F0; 
+	switch (Type)
+	{
+	case ESingFrameType::F0:
+		Api = VoicevoxWebApi::Sing_Frame_F0; 
+		break;
+	case ESingFrameType::Volume:
+		Api = VoicevoxWebApi::Sing_Frame_Volume; 
+		break;
+	}
+	
+	Send(Api, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this, Type](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				TArray<float> FrameNumList{};
+				const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
+				if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
+				{
+					if (const TArray<TSharedPtr<FJsonValue>>* JsonArray = nullptr; JsonValue->TryGetArray(JsonArray))
+					{
+						for (const TSharedPtr<FJsonValue>& Element : *JsonArray)
+						{
+							FrameNumList.Add(Element->AsNumber());
+						}
+					}
+				}
+				ReceiveSingFrameDelegate.ExecuteIfBound(Type, FrameNumList);
 				break;
 			}
 			case 422:
