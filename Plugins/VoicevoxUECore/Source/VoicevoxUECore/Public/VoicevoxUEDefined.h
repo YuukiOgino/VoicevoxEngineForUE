@@ -44,6 +44,17 @@ enum class EReplaceType : uint8
 };
 
 /**
+ * @enum ESingFrameType
+ * @brief フレーム毎のパラメーター取得APIを示す列挙体
+ */
+UENUM(BlueprintType)
+enum class ESingFrameType : uint8
+{
+	F0		UMETA(DisplayName = "基本周波数",		ToolTip = "フレーム毎の基本周波数"),
+	Volume	UMETA(DisplayName = "音量",			ToolTip = "フレーム毎の音量")
+};
+
+/**
  * @enum EVoicevoxCoreUserDictWordType
  * @brief ユーザー辞書の単語の種類。
  */

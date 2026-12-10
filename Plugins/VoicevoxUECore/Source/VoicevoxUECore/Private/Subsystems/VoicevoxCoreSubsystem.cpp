@@ -256,51 +256,46 @@ FVoicevoxFrameAudioQuery UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameAudio
 }
 
 /**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+ * 
+ * @param [in] Type 取得するパラメータータイプ
+ * @param [in] Score 楽譜情報
+ * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+ * @param [in] StyleId スタイルID(Typeがsingのみ)
+ *
+ * @returns フレームごとの基本周波数 or フレームごとの音量
  */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) const
+TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) const
 {
-	return NativeInstance->SynthesizerCreateSingFrameF0(Score, FrameAudioQuery, StyleId);
+	return NativeInstance->SynthesizerCreateSingFrame(Type, Score, FrameAudioQuery, StyleId);
 }
 
 /**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+ *
+ * @param [in] Type 取得するパラメータータイプ
+ * @param [in] Score 楽譜情報
+ * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリアセット
+ *
+ * @returns フレームごとの基本周波数 or フレームごとの音量
  */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
+TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
 {
-	return NativeInstance->SynthesizerCreateSingFrameF0(Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
+	return NativeInstance->SynthesizerCreateSingFrame(Type, Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
 }
-
+	
 /**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+ *
+ * @param [in] Type 取得するパラメータータイプ
+ * @param [in] Score 楽譜情報アセット
+ * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリアセット
+ *
+ * @returns フレームごとの基本周波数 or フレームごとの音量
  */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameF0(const UVoicevoxSingScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
+TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrame(ESingFrameType Type, const UVoicevoxSingScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
 {
-	return NativeInstance->SynthesizerCreateSingFrameF0(Score.Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
-}
-
-/**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
- */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) const
-{
-	return NativeInstance->SynthesizerCreateSingFrameVolume(Score, FrameAudioQuery, StyleId);
-}
-
-/**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
- */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
-{
-	return NativeInstance->SynthesizerCreateSingFrameVolume(Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
-}
-
-/**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
- */
-TArray<float> UVoicevoxCoreSubsystem::SynthesizerCreateSingFrameVolume(const UVoicevoxSingScore& Score, const UVoicevoxSingFrameQuery& FrameAudioQuery) const
-{
-	return NativeInstance->SynthesizerCreateSingFrameVolume(Score.Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
+	return NativeInstance->SynthesizerCreateSingFrame(Type, Score.Score, FrameAudioQuery.FrameAudioQuery, FrameAudioQuery.StyleId);
 }
 
 /**

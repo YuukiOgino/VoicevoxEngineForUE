@@ -1181,21 +1181,32 @@ FVoicevoxFrameAudioQuery UVoicevoxNativeCoreSubsystem::SynthesizerCreateSingFram
 	return FrameAudioQuery;
 }
 
+
 /**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
  */
-TArray<float> UVoicevoxNativeCoreSubsystem::SynthesizerCreateSingFrameF0(const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const VoicevoxStyleId StyleId)
+TArray<float> UVoicevoxNativeCoreSubsystem::SynthesizerCreateSingFrame(const ESingFrameType Type, const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
-	TArray<float> F0;
-	F0.Empty();
+	TArray<float> FrameNumList;
+	FrameNumList.Empty();
 	
 	// 初期化が行われていない場合はJSON変換時にクラッシュするため、Empty状態で返却する
-	if (!bIsInit) return F0; 
-	if (!IsValidCoreLibraryHandle()) return F0;
+	if (!bIsInit) return FrameNumList; 
+	if (!IsValidCoreLibraryHandle()) return FrameNumList;
 	
-	const FString FuncName = "voicevox_synthesizer_create_sing_frame_f0"; 
 	using DLL_Function = const VoicevoxResultCode(*)(const VoicevoxSynthesizer*, const char*, const char*, VoicevoxStyleId, char**);
-
+	
+	FString FuncName; 
+	switch (Type)
+	{
+	case ESingFrameType::F0:
+		FuncName = "voicevox_synthesizer_create_sing_frame_f0"; 
+		break;
+	case ESingFrameType::Volume:
+		FuncName = "voicevox_synthesizer_create_sing_frame_volume"; 
+		break;
+	}
+	
 #if PLATFORM_WINDOWS
 	const auto FuncPtr = static_cast<DLL_Function>(FPlatformProcess::GetDllExport(CoreLibraryHandle, *FuncName));
 #elif PLATFORM_MAC
@@ -1227,70 +1238,14 @@ TArray<float> UVoicevoxNativeCoreSubsystem::SynthesizerCreateSingFrameF0(const F
 				{
 					for (const TSharedPtr<FJsonValue>& Element : *JsonArray)
 					{
-						F0.Add(Element->AsNumber());
+						FrameNumList.Add(Element->AsNumber());
 					}
 				}
 			}
 		}
 	}
 	
-	return F0;
-}
-
-/**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
- */
-TArray<float> UVoicevoxNativeCoreSubsystem::SynthesizerCreateSingFrameVolume(const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const VoicevoxStyleId StyleId)
-{
-	TArray<float> Volumes;
-	Volumes.Empty();
-	
-	// 初期化が行われていない場合はJSON変換時にクラッシュするため、Empty状態で返却する
-	if (!bIsInit) return Volumes; 
-	if (!IsValidCoreLibraryHandle()) return Volumes;
-	
-	const FString FuncName = "voicevox_synthesizer_create_sing_frame_volume"; 
-	using DLL_Function = const VoicevoxResultCode(*)(const VoicevoxSynthesizer*, const char*, const char*, VoicevoxStyleId, char**);
-
-#if PLATFORM_WINDOWS
-	const auto FuncPtr = static_cast<DLL_Function>(FPlatformProcess::GetDllExport(CoreLibraryHandle, *FuncName));
-#elif PLATFORM_MAC
-	const auto FuncPtr = (DLL_Function)FPlatformProcess::GetDllExport(CoreLibraryHandle, *FuncName);
-#endif 
-
-	if (!FuncPtr)
-	{
-		ShowDllErrorMessage(FuncName);
-	}
-	else
-	{
-		char* Output = nullptr;
-		const FString OutputScoreJson = FVoicevoxJsonObjectConverter::ScoreConverterToJsonString(Score);
-		const FString OutputFrameJson = FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FrameAudioQuery);
-		
-		if (const VoicevoxResultCode Result = FuncPtr(Synthesizer, TCHAR_TO_UTF8(*OutputScoreJson), TCHAR_TO_UTF8(*OutputFrameJson), StyleId, &Output);
-			Result != VoicevoxResultCode::VOICEVOX_RESULT_OK)
-		{
-			VoicevoxShowErrorResultMessage(FuncName, Result);
-		}
-		else
-		{
-			const FString JsonString = UTF8_TO_TCHAR(Output);
-			const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
-			if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
-			{
-				if (const TArray<TSharedPtr<FJsonValue>>* JsonArray = nullptr; JsonValue->TryGetArray(JsonArray))
-				{
-					for (const TSharedPtr<FJsonValue>& Element : *JsonArray)
-					{
-						Volumes.Add(Element->AsNumber());
-					}
-				}
-			}
-		}
-	}
-	
-	return Volumes;
+	return FrameNumList;
 }
 
 /**

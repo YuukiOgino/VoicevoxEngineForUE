@@ -274,26 +274,16 @@ class UVoicevoxCoreApiObject : public UObject
 	FVoicevoxFrameAudioQuery SynthesizerCreateSingFrameAudioQuery(const FVoicevoxScore& Score, VoicevoxStyleId StyleId);
 
 	/**
-	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
 	 *
+	 * @param [in] Type 取得するパラメータータイプ
 	 * @param [in] Score 楽譜情報
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 *
-	 * @returns フレームごとの基本周波数
+	 * @returns フレームごとの基本周波数 or フレームごとの音量
 	 */
-	TArray<float> SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
-
-	/**
-	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
-	 *
-	 * @param [in] Score 楽譜情報
-	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
-	 * @param [in] StyleId スタイルID(Typeがsingのみ)
-	 *
-	 * @returns フレームごとの音量
-	 */
-	TArray<float> SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
+	TArray<float> SynthesizerCreateSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
 
 	/**
 	 * @brief 歌唱音声合成を行う。

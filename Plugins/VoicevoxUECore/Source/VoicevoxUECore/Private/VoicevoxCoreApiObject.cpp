@@ -386,31 +386,14 @@ FVoicevoxFrameAudioQuery UVoicevoxCoreApiObject::SynthesizerCreateSingFrameAudio
 }
 
 /**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+ * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
  */
-TArray<float> UVoicevoxCoreApiObject::SynthesizerCreateSingFrameF0(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+TArray<float> UVoicevoxCoreApiObject::SynthesizerCreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxNativeCoreSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		if (TArray<float> F0 = Subsystem->SynthesizerCreateSingFrameF0(Score, FrameAudioQuery, StyleId); !F0.IsEmpty())
-		{
-			return F0;
-		}
-	}
-
-	return  TArray<float>();
-}
-
-/**
- * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
- */
-TArray<float> UVoicevoxCoreApiObject::SynthesizerCreateSingFrameVolume(const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
-{
-	for (const auto Element : SubsystemClasses)
-	{
-		const auto Subsystem = static_cast<UVoicevoxNativeCoreSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		if (TArray<float> Volumes = Subsystem->SynthesizerCreateSingFrameVolume(Score, FrameAudioQuery, StyleId); !Volumes.IsEmpty())
+		if (TArray<float> Volumes = Subsystem->SynthesizerCreateSingFrame(Type, Score, FrameAudioQuery, StyleId); !Volumes.IsEmpty())
 		{
 			return Volumes;
 		}

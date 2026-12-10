@@ -258,7 +258,7 @@ FVoicevoxFrameAudioQuery UVoicevoxBlueprintLibrary::GetSingScoreAssetFrameAudioQ
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateSingFrameF0(const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const int32 StyleId)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrameF0(Score, FrameAudioQuery, StyleId);
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(ESingFrameType::F0, Score, FrameAudioQuery, StyleId);
 }
 
 /**
@@ -266,7 +266,7 @@ TArray<float> UVoicevoxBlueprintLibrary::CreateSingFrameF0(const FVoicevoxScore 
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateFrameQueryAssetSingFrameF0(const FVoicevoxScore Score, const UVoicevoxSingFrameQuery* FrameAudioQuery)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrameF0(Score, *FrameAudioQuery);
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(ESingFrameType::F0, Score, *FrameAudioQuery);
 }
 
 /**
@@ -274,7 +274,7 @@ TArray<float> UVoicevoxBlueprintLibrary::CreateFrameQueryAssetSingFrameF0(const 
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateScoreAndFrameQueryAssetSingFrameF0(const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrameF0(*Score, *FrameAudioQuery);	
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(ESingFrameType::F0, *Score, *FrameAudioQuery);	
 }
 
 /**
@@ -282,7 +282,7 @@ TArray<float> UVoicevoxBlueprintLibrary::CreateScoreAndFrameQueryAssetSingFrameF
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateSingFrameVolume(const FVoicevoxScore Score, const FVoicevoxFrameAudioQuery FrameAudioQuery, const int32 StyleId)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrameVolume(Score, FrameAudioQuery, StyleId);
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(ESingFrameType::Volume, Score, FrameAudioQuery, StyleId);
 }
 
 /**
@@ -290,7 +290,7 @@ TArray<float> UVoicevoxBlueprintLibrary::CreateSingFrameVolume(const FVoicevoxSc
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateFrameQueryAssetToSingFrameVolume(const FVoicevoxScore Score, const UVoicevoxSingFrameQuery* FrameAudioQuery)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrameVolume(Score, *FrameAudioQuery);
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(ESingFrameType::Volume, Score, *FrameAudioQuery);
 }
 
 /**
@@ -298,7 +298,7 @@ TArray<float> UVoicevoxBlueprintLibrary::CreateFrameQueryAssetToSingFrameVolume(
  */
 TArray<float> UVoicevoxBlueprintLibrary::CreateScoreAndFrameQueryAssetToSingFrameVolume(const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrameVolume(*Score, *FrameAudioQuery);
+	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerCreateSingFrame(ESingFrameType::Volume, *Score, *FrameAudioQuery);
 }
 
 /**

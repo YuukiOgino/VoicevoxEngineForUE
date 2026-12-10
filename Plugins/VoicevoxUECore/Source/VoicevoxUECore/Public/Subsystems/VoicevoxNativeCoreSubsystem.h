@@ -425,26 +425,16 @@ public:
 	VOICEVOXUECORE_API virtual FVoicevoxFrameAudioQuery SynthesizerCreateSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId) override;
 
 	/**
-	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの基本周波数を生成する。
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
 	 *
+	 * @param [in] Type 取得するパラメータータイプ
 	 * @param [in] Score 楽譜情報
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 *
-	 * @returns フレームごとの基本周波数
+	 * @returns フレームごとの基本周波数 or フレームごとの音量
 	 */
-	VOICEVOXUECORE_API virtual TArray<float> SynthesizerCreateSingFrameF0(FVoicevoxScore Score, FVoicevoxFrameAudioQuery FrameAudioQuery, VoicevoxStyleId StyleId) override;
-
-	/**
-	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとの音量を生成する。
-	 *
-	 * @param [in] Score 楽譜情報
-	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
-	 * @param [in] StyleId スタイルID(Typeがsingのみ)
-	 *
-	 * @returns フレームごとの音量
-	 */
-	VOICEVOXUECORE_API virtual TArray<float> SynthesizerCreateSingFrameVolume(FVoicevoxScore Score, FVoicevoxFrameAudioQuery FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	VOICEVOXUECORE_API virtual TArray<float> SynthesizerCreateSingFrame(ESingFrameType Type, FVoicevoxScore Score, FVoicevoxFrameAudioQuery FrameAudioQuery, VoicevoxStyleId StyleId) override;
 
 	/**
 	 * @brief 歌唱音声合成を行う。
