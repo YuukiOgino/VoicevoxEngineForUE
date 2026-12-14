@@ -31,6 +31,10 @@ void UVoicevoxEngineSubsystem::Deinitialize()
 	WebInstance->Shutdown();
 }
 
+//--------------------------------
+// Subsystem管理インスタンス初期化
+//--------------------------------
+
 /**
  * @brief VoicevoxWebApiSubsystem管理インスタンスの初期化処理実行
  */
@@ -39,7 +43,34 @@ void UVoicevoxEngineSubsystem::WebInitialize() const
 	WebInstance->Init();
 }
 
+//--------------------------------
+// 通信設定関連
+//--------------------------------
 	
+/**
+ * @brief 接続先のURLをセットする
+ */
+void UVoicevoxEngineSubsystem::SetBaseUrl(const FString& NewBaseUrl, const FString& EngineName) const
+{
+	WebInstance->SetBaseUrl(NewBaseUrl, EngineName);
+}
+	
+/**
+ * @brief 使用するVOICEVOX COREバージョンをセットする
+ */
+void UVoicevoxEngineSubsystem::SetCoreVersion(const FString& Version, const FString& EngineName) const
+{
+	WebInstance->SetCoreVersion(Version, EngineName);
+}
+	
+/**
+ * @brief タイムアウト秒数をセットする
+ */
+void UVoicevoxEngineSubsystem::SetTimeOut(const float Secs) const
+{
+	WebInstance->SetTimeOut(Secs);
+}
+
 //--------------------------------
 // クエリ作成
 //--------------------------------
@@ -128,48 +159,73 @@ void UVoicevoxEngineSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQu
 // 通信からのコールバック関数
 //--------------------------------
 
+/**
+ * @brief バリデーションエラー受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveValidationError(FHTTPValidationError Error)
 {
 	ReceiveValidationErrorNative.Broadcast(Error);
 	ReceiveValidationError.Broadcast(Error);
 }
 
+/**
+ * @brief カナ変換エラー受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveParseKanaError(FParseKanaBadRequestCollapse Error)
 {
 	ReceiveParseKanaErrorNative.Broadcast(Error);
 	ReceiveParseKanaError.Broadcast(Error);
 }
 
+/**
+ * @brief AudioQuery受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveAudioQuery(FVoicevoxAudioQuery AudioQuery)
 {
 	ReceiveAudioQueryNative.Broadcast(AudioQuery);
 	ReceiveAudioQuery.Broadcast(AudioQuery);
 }
 
+/**
+ * @brief FrameAudioQuery受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveFrameAudioQuery(FVoicevoxFrameAudioQuery FrameAudioQuery)
 {
 	ReceiveFrameAudioQueryNative.Broadcast(FrameAudioQuery);
 	ReceiveFrameAudioQuery.Broadcast(FrameAudioQuery);
 }
 
+
+/**
+ * @brief AccentPhrase配列受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveAccentPhrase(TArray<FVoicevoxAccentPhrase> AccentPhrase)
 {
 	ReceiveAccentPhraseNative.Broadcast(AccentPhrase);
 	ReceiveAccentPhrase.Broadcast(AccentPhrase);
 }
 
+/**
+ * @brief AccentPhrase配列の再生成受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveAccentPhraseReplace(EReplaceType Type,TArray<FVoicevoxAccentPhrase> AccentPhraseReplace)
 {
 	ReceiveAccentPhraseReplaceNative.Broadcast(Type,AccentPhraseReplace);
 	ReceiveAccentPhraseReplace.Broadcast(Type,AccentPhraseReplace);
 }
 
+/**
+ * @brief フレームごとのパラメーター受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveSingFrame(ESingFrameType Type, TArray<float> SingFrame)
 {
 	ReceiveSingFrameNative.Broadcast(Type,SingFrame);
 	ReceiveSingFrame.Broadcast(Type,SingFrame);
 }
 
+/**
+ * @brief Wavデータ受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
 {
 	ReceiveWavNative.Broadcast(WavData);

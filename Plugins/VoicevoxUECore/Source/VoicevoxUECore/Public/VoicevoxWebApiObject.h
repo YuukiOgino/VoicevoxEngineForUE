@@ -55,6 +55,30 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void Shutdown();
 	
 	//--------------------------------
+	// 通信設定関連
+	//--------------------------------
+	
+	/**
+	 * @brief 接続先のURLをセットする
+	 * @param NewBaseUrl : 接続先のURL
+	 * @param EngineName : 更新するプラグイン名
+	 */
+	void SetBaseUrl(const FString& NewBaseUrl, const FString& EngineName);
+	
+	/**
+	 * @brief 使用するVOICEVOX COREバージョンをセットする
+	 * @param Version : 使用するVOICEVOX COREバージョン（デフォルトは空欄「サーバー側のデフォルト使用」）
+	 * @param EngineName : 更新するプラグイン名
+	 */
+	void SetCoreVersion(const FString& Version, const FString& EngineName);
+	
+	/**
+	 * @brief タイムアウト秒数をセットする
+	 * @param Secs  : タイムアウト秒数（デフォルトは120秒）
+	 */
+	void SetTimeOut(const float Secs);	
+	
+	//--------------------------------
 	// クエリ作成
 	//--------------------------------
 	

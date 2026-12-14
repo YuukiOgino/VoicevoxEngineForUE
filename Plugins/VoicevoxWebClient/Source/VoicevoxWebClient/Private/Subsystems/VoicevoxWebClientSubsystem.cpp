@@ -29,14 +29,13 @@ void UVoicevoxWebClientSubsystem::Deinitialize()
 }
 
 //--------------------------------
-// VOICEVOX CORE Property関連
+// VOICEVOX Engine Property関連
 //--------------------------------
-
-
+	
 /**
- * @brief VOICEVOX COREの名前取得
+ * @brief VOICEVOX Engineの名前取得
  */
-FString UVoicevoxWebClientSubsystem::GetVoicevoxCoreName()
+FString UVoicevoxWebClientSubsystem::GetVoicevoxEngineName()
 {
-	return VOICEVOX_CORE_NAME;
+	return VOICEVOX_ENGINE_NAME;
 }

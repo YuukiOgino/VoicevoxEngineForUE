@@ -177,6 +177,16 @@ public:
 	 */
 	VOICEVOXUECORE_API virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
 	
+	//--------------------------------
+	// VOICEVOX Engine Property関連
+	//--------------------------------
+	
+	/**
+	 * @brief VOICEVOX Engineの名前取得
+	 * @return VOICEVOX Engineの名前取得
+	 */
+	VOICEVOXUECORE_API virtual FString GetVoicevoxEngineName() { return TEXT(""); }
+	
 protected:
 	
 	//--------------------------------	

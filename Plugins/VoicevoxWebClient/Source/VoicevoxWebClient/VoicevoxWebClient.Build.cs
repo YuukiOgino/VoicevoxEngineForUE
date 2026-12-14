@@ -28,6 +28,6 @@ public class VoicevoxWebClient : ModuleRules
 			}
 		);
 		
-		PrivateDefinitions.Add($"VOICEVOX_CORE_NAME=\"WEB CLIENT\"");
+		PrivateDefinitions.Add($"VOICEVOX_ENGINE_NAME=\"VOICEVOX ENGINE\"");
 	}
 }

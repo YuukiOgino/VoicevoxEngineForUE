@@ -156,6 +156,33 @@ public:
 	virtual void Deinitialize() override;
 	
 	//--------------------------------
+	// 通信設定関連
+	//--------------------------------
+	
+	/**
+	 * @brief 接続先のURLをセットする
+	 * @param NewBaseUrl : 接続先のURL
+	 * @param EngineName : 更新するプラグイン名
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetBaseUrl"))
+	void SetBaseUrl(const FString& NewBaseUrl, const FString& EngineName) const;
+	
+	/**
+	 * @brief 使用するVOICEVOX COREバージョンをセットする
+	 * @param Version : 使用するVOICEVOX COREバージョン（デフォルトは空欄「サーバー側のデフォルト使用」）
+	 * @param EngineName : 更新するプラグイン名
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetVoicevoxCoreVersion"))
+	void SetCoreVersion(const FString& Version, const FString& EngineName) const;
+	
+	/**
+	 * @brief タイムアウト秒数をセットする
+	 * @param Secs  : タイムアウト秒数（デフォルトは120秒）
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetTimeOut"))
+	void SetTimeOut(const float Secs) const;	
+	
+	//--------------------------------
 	// クエリ作成
 	//--------------------------------
 	
@@ -254,28 +281,62 @@ public:
 	//--------------------------------
 	// 通信からのコールバック関数
 	//--------------------------------
-	
+
+	/**
+	 * @brief バリデーションエラー受信コールバック関数
+	 * @param Error 
+	 */
 	UFUNCTION()
 	void OnReceiveValidationError(FHTTPValidationError Error);
-	
+
+	/**
+	 * @brief カナ変換エラー受信コールバック関数
+	 * @param Error 
+	 */
 	UFUNCTION()
 	void OnReceiveParseKanaError(FParseKanaBadRequestCollapse Error);
-	
+
+	/**
+	 * @brief AudioQuery受信コールバック関数
+	 * @param AudioQuery 
+	 */
 	UFUNCTION()
 	void OnReceiveAudioQuery(FVoicevoxAudioQuery AudioQuery);
-	
+
+	/**
+	 * @brief FrameAudioQuery受信コールバック関数
+	 * @param FrameAudioQuery 
+	 */
 	UFUNCTION()
 	void OnReceiveFrameAudioQuery(FVoicevoxFrameAudioQuery FrameAudioQuery);
-	
+
+	/**
+	 * @brief AccentPhrase配列受信コールバック関数
+	 * @param AccentPhrase 
+	 */
 	UFUNCTION()
 	void OnReceiveAccentPhrase(TArray<FVoicevoxAccentPhrase> AccentPhrase);
-	
+
+	/**
+	 * @brief AccentPhrase配列の再生成受信コールバック関数
+	 * @param Type 
+	 * @param AccentPhraseReplace 
+	 */
 	UFUNCTION()
 	void OnReceiveAccentPhraseReplace(EReplaceType Type,TArray<FVoicevoxAccentPhrase> AccentPhraseReplace);
-	
+
+	/**
+	 * @brief フレームごとのパラメーター受信コールバック関数
+	 * @param Type 
+	 * @param SingFrame 
+	 */
 	UFUNCTION()
 	void OnReceiveSingFrame(ESingFrameType Type, TArray<float> SingFrame);
-	
+
+	/**
+	 * @brief Wavデータ受信コールバック関数
+	 * @param WavData 
+	 */
 	UFUNCTION()
 	void OnReceiveWav(TArray<uint8> WavData);
 

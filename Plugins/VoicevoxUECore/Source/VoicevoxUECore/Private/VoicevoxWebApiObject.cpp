@@ -80,6 +80,53 @@ void UVoicevoxWebApiObject::AddReferencedObjects(UObject* InThis, FReferenceColl
 }
 
 //--------------------------------
+// 通信設定関連
+//--------------------------------
+	
+/**
+ * @brief 接続先のURLをセットする
+ */
+void UVoicevoxWebApiObject::SetBaseUrl(const FString& NewBaseUrl, const FString& EngineName)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		if (const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element)); 
+			Subsystem->GetVoicevoxEngineName().Equals(EngineName, ESearchCase::CaseSensitive))
+		{
+			Subsystem->SetBaseUrl(NewBaseUrl);
+		}
+	}
+}
+	
+/**
+ * @brief 使用するVOICEVOX COREバージョンをセットする
+ */
+void UVoicevoxWebApiObject::SetCoreVersion(const FString& Version, const FString& EngineName)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		if (const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element)); 
+			Subsystem->GetVoicevoxEngineName().Equals(EngineName, ESearchCase::CaseSensitive))
+		{
+			Subsystem->SetCoreVersion(Version);
+		}
+	}
+}
+	
+/**
+ * @brief タイムアウト秒数をセットする
+ * @param Secs  : タイムアウト秒数（デフォルトは120秒）
+ */
+void UVoicevoxWebApiObject::SetTimeOut(const float Secs)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->SetTimeOut(Secs);
+	}
+}
+
+//--------------------------------
 // クエリ作成
 //--------------------------------
 	

@@ -23,13 +23,11 @@ UCLASS(MinimalAPI)
 class UVoicevoxWebClientSubsystem final : public UVoicevoxEngineOssSubsystem 
 {
 	GENERATED_BODY()
-protected:
 	
 	//----------------------------------------------------------------
 	// Function
 	//----------------------------------------------------------------
 	
-public:
 
 	//----------------------------------------------------------------
 	// Function
@@ -102,14 +100,12 @@ public:
 	virtual void Deinitialize() override;
 	
 	//--------------------------------
-	// VOICEVOX CORE Property関連
+	// VOICEVOX Engine Property関連
 	//--------------------------------
 	
 	/**
-	 * @fn
-	 *  VOICEVOX CORE名取得
-	 * @brief VOICEVOX COREの名前取得
-	 * @return VOICEVOX COREの名前取得
+	 * @brief VOICEVOX Engineの名前取得
+	 * @return VOICEVOX Engineの名前取得
 	 */
-	static FString GetVoicevoxCoreName();
+	VOICEVOXWEBCLIENT_API virtual FString GetVoicevoxEngineName() override;
 };
