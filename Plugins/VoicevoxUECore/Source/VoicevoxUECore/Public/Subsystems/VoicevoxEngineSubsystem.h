@@ -25,7 +25,13 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplace
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveValidationError, FHTTPValidationError, ValidationError);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveParseKanaError, FParseKanaBadRequestCollapse, ParseKanaError);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAudioQuery, FVoicevoxAudioQuery, AudioQuery);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery, FrameAudioQuery);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>, AccentPhrase);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, EReplaceType, Type, TArray<FVoicevoxAccentPhrase>, AccentPhraseReplace);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, TArray<float>, SingFrame);
 
 //----------------------------------------------------------------
 // class
@@ -62,33 +68,65 @@ public:
 	// デリゲート
 	//--------------------------------
 	
+	//--------------
+	// c++
+	//--------------
+	
 	//! バリデーションエラーデリゲート(c++)
-	FReceiveValidationErrorNative ReceiveValidationErrorNativeDelegate;
+	FReceiveValidationErrorNative ReceiveValidationErrorNative;
 	
 	//! 読み仮名パース失敗エラーデリゲート(c++)
-	FReceiveParseKanaErrorNative ReceiveParseKanaErrorNativeDelegate;
+	FReceiveParseKanaErrorNative ReceiveParseKanaErrorNative;
 	
 	//! AudioQuery取得デリゲート(c++)
-	FReceiveAudioQueryNative ReceiveAudioQueryNativeDelegate;
+	FReceiveAudioQueryNative ReceiveAudioQueryNative;
 	
 	//! FrameAudioQuery取得デリゲート(c++)
-	FReceiveFrameAudioQueryNative ReceiveFrameAudioQueryNativeDelegate;
+	FReceiveFrameAudioQueryNative ReceiveFrameAudioQueryNative;
 	
 	//! AccentPhrase取得デリゲート(c++)
-	FReceiveAccentPhraseNative ReceiveAccentPhraseNativeDelegate;
+	FReceiveAccentPhraseNative ReceiveAccentPhraseNative;
 	
 	//! AccentPhrase変換値取得デリゲート(c++)
-	FReceiveAccentPhraseReplaceNative ReceiveAccentPhraseReplaceNativeDelegate;
+	FReceiveAccentPhraseReplaceNative ReceiveAccentPhraseReplaceNative;
 	
 	//! フレームごとのパラメーター取得デリゲート(c++)
-	FReceiveSingFrameNative ReceiveSingFrameNativeDelegate;
+	FReceiveSingFrameNative ReceiveSingFrameNative;
 	
 	//! Wavファイル取得デリゲート(c++)
-	FReceiveWavNative ReceiveWavNativeDelegate;
+	FReceiveWavNative ReceiveWavNative;
+	
+	//--------------
+	// blueprint
+	//--------------
+	
+	//! バリデーションエラーデリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveValidationError ReceiveValidationError;
+	
+	//! 読み仮名パース失敗エラーデリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveParseKanaError ReceiveParseKanaError;
 	
 	//! AudioQuery取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveAudioQuery ReceiveAudioQuery;
+	
+	//! FrameAudioQuery取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveFrameAudioQuery ReceiveFrameAudioQuery;
+	
+	//! AccentPhrase取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveAccentPhrase ReceiveAccentPhrase;
+	
+	//! AccentPhrase変換値取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveAccentPhraseReplace ReceiveAccentPhraseReplace;
+	
+	//! フレームごとのパラメーター取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveSingFrame ReceiveSingFrame;
 	
 	//----------------------------------------------------------------
 	// Function
@@ -127,15 +165,116 @@ public:
 	 * @param[in] Message 音声データに変換するtextデータ
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQuery"))
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQuery"))
 	void RequestAudioQuery(int StyleId, const FString& Message, bool bEnableKatakanaEnglish=true) const;
+	
+	/**
+	 * @brief 音声合成用のクエリをプリセットを用いて作成する
+	 * @param[in] PresetId プリセットID
+	 * @param[in] Message 音声データに変換するtextデータ
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQueryFromPreset"))
+	void RequestAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) const;
+	
+	/**
+	 * @brief 楽譜から歌唱音声合成用のクエリを作成する。
+	 *
+	 * @param [in] Score  楽譜情報
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrameAudioQuery"))
+	void RequestSingFrameAudioQuery(const FVoicevoxScore& Score, int StyleId) const;
+	
+	//--------------------------------
+	// クエリ編集
+	//--------------------------------
+	
+	/**
+	 * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
+	 * @param [in] StyleId スタイルID
+	 * @param [in] Text 音声データに変換する日本語テキスト
+	 * @param [in] bKana AquesTalk形式のkanaとしてテキストを解釈する
+	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAccentPhrases"))	
+	void RequestAccentPhrases(int StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true);
+	
+	/**
+	 * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
+	 * @param [in] ReplaceType 実行する再生成APIのタイプ
+	 * @param [in] AccentPhrases AccentPhraseの配列
+	 * @param [in] StyleId スタイルID
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestReplaceMora"))
+	void RequestReplaceMora(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, int StyleId);
+	
+	/**
+	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
+	 *
+	 * @param [in] Type 取得するパラメータータイプ
+	 * @param [in] Score 楽譜情報
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID(Typeがsingのみ)
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrame"))	
+	void RequestSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId);
+	
+	//--------------------------------
+	// 音声合成
+	//--------------------------------
+	
+	/**
+	 * @brief AudioQueryを音声データに変換する。
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesis"))	
+	void RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak);
+	
+	/**
+	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "RequestSynthesisCancellable"))	
+	void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak);
+	
+	/**
+	 * @brief 歌唱音声合成を行う。
+	 *
+	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
+	 * @param [in] StyleId スタイルID
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestFrameSynthesis"))	
+	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId);
 	
 	//--------------------------------
 	// 通信からのコールバック関数
 	//--------------------------------
 	
 	UFUNCTION()
+	void OnReceiveValidationError(FHTTPValidationError Error);
+	
+	UFUNCTION()
+	void OnReceiveParseKanaError(FParseKanaBadRequestCollapse Error);
+	
+	UFUNCTION()
 	void OnReceiveAudioQuery(FVoicevoxAudioQuery AudioQuery);
+	
+	UFUNCTION()
+	void OnReceiveFrameAudioQuery(FVoicevoxFrameAudioQuery FrameAudioQuery);
+	
+	UFUNCTION()
+	void OnReceiveAccentPhrase(TArray<FVoicevoxAccentPhrase> AccentPhrase);
+	
+	UFUNCTION()
+	void OnReceiveAccentPhraseReplace(EReplaceType Type,TArray<FVoicevoxAccentPhrase> AccentPhraseReplace);
+	
+	UFUNCTION()
+	void OnReceiveSingFrame(ESingFrameType Type, TArray<float> SingFrame);
 	
 	UFUNCTION()
 	void OnReceiveWav(TArray<uint8> WavData);

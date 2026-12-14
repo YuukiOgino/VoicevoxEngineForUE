@@ -108,7 +108,7 @@ public:
 	 * @param[in] Message 音声データに変換するtextデータ
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	VOICEVOXUECORE_API virtual void GetAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
+	VOICEVOXUECORE_API virtual void RequestAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
 	
 	/**
 	 * @brief 楽譜から歌唱音声合成用のクエリを作成する。
@@ -116,7 +116,7 @@ public:
 	 * @param [in] Score  楽譜情報
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
-	VOICEVOXUECORE_API virtual void GetSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId) override;
+	VOICEVOXUECORE_API virtual void RequestSingFrameAudioQuery(FVoicevoxScore Score, VoicevoxStyleId StyleId) override;
 	
 	//--------------------------------
 	// クエリ編集
@@ -129,7 +129,7 @@ public:
 	 * @param [in] bKana AquesTalk形式のkanaとしてテキストを解釈する
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	VOICEVOXUECORE_API virtual void GetAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true) override;
+	VOICEVOXUECORE_API virtual void RequestAccentPhrases(VoicevoxStyleId StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true) override;
 	
 	/**
 	 * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
@@ -137,7 +137,7 @@ public:
 	 * @param [in] AccentPhrases AccentPhraseの配列
 	 * @param [in] StyleId スタイルID
 	 */
-	VOICEVOXUECORE_API virtual void ReplaceMora(EReplaceType ReplaceType, TArray<FVoicevoxAccentPhrase> AccentPhrases, VoicevoxStyleId StyleId) override;
+	VOICEVOXUECORE_API virtual void RequestReplaceMora(EReplaceType ReplaceType, TArray<FVoicevoxAccentPhrase> AccentPhrases, VoicevoxStyleId StyleId) override;
 	
 	/**
 	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
@@ -147,7 +147,7 @@ public:
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
-	VOICEVOXUECORE_API virtual void CreateSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	VOICEVOXUECORE_API virtual void RequestSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
 	
 	//--------------------------------
 	// 音声合成
@@ -159,7 +159,7 @@ public:
 	 * @param[in] StyleId スタイルID
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	VOICEVOXUECORE_API virtual void RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
+	VOICEVOXUECORE_API virtual void RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
 	
 	/**
 	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)
@@ -167,7 +167,7 @@ public:
 	 * @param[in] StyleId スタイルID
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	VOICEVOXUECORE_API virtual void RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
+	VOICEVOXUECORE_API virtual void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
 	
 	/**
 	 * @brief 歌唱音声合成を行う。
@@ -175,7 +175,7 @@ public:
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID
 	 */
-	VOICEVOXUECORE_API virtual void RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	VOICEVOXUECORE_API virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
 	
 protected:
 	

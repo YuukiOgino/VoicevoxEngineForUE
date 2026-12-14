@@ -32,8 +32,14 @@ void UVoicevoxWebApiObject::Init()
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
+		Subsystem->ReceiveValidationErrorDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveValidationError);
+		Subsystem->ReceiveParseKanaErrorDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveParseKanaError);
 		Subsystem->ReceiveAudioQueryDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAudioQuery);
+		Subsystem->ReceiveFrameAudioQueryDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveFrameAudioQuery);
+		Subsystem->ReceiveAccentPhraseDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAccentPhrase);
+		Subsystem->ReceiveAccentPhraseReplaceDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAccentPhraseReplace);
+		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
+		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
 	}
 }
 
@@ -48,8 +54,14 @@ void UVoicevoxWebApiObject::Shutdown()
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->ReceiveWavDelegate.Unbind();
+		Subsystem->ReceiveValidationErrorDelegate.Unbind();
+		Subsystem->ReceiveParseKanaErrorDelegate.Unbind();
 		Subsystem->ReceiveAudioQueryDelegate.Unbind();
+		Subsystem->ReceiveFrameAudioQueryDelegate.Unbind();
+		Subsystem->ReceiveAccentPhraseDelegate.Unbind();
+		Subsystem->ReceiveAccentPhraseReplaceDelegate.Unbind();
+		Subsystem->ReceiveSingFrameDelegate.Unbind();
+		Subsystem->ReceiveWavDelegate.Unbind();
 	}
 }
 
@@ -86,24 +98,24 @@ void UVoicevoxWebApiObject::RequestAudioQuery(const VoicevoxStyleId StyleId, con
 /**
  * @brief 音声合成用のクエリをプリセットを用いて作成する
  */
-void UVoicevoxWebApiObject::GetAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
+void UVoicevoxWebApiObject::RequestAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->GetAudioQueryFromPreset(PresetId, Message, bEnableKatakanaEnglish);
+		Subsystem->RequestAudioQueryFromPreset(PresetId, Message, bEnableKatakanaEnglish);
 	}
 }
 
 /**
  * @brief 楽譜から歌唱音声合成用のクエリを作成する。
  */
-void UVoicevoxWebApiObject::GetSingFrameAudioQuery(const FVoicevoxScore& Score, const VoicevoxStyleId StyleId)
+void UVoicevoxWebApiObject::RequestSingFrameAudioQuery(const FVoicevoxScore& Score, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->GetSingFrameAudioQuery(Score, StyleId);
+		Subsystem->RequestSingFrameAudioQuery(Score, StyleId);
 	}
 }
 
@@ -114,36 +126,36 @@ void UVoicevoxWebApiObject::GetSingFrameAudioQuery(const FVoicevoxScore& Score, 
 /**
  * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。 
  */
-void UVoicevoxWebApiObject::GetAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
+void UVoicevoxWebApiObject::RequestAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->GetAccentPhrases(StyleId, Text, bKana, bEnableKatakanaEnglish);
+		Subsystem->RequestAccentPhrases(StyleId, Text, bKana, bEnableKatakanaEnglish);
 	}
 }
 
 /**
  * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
  */
-void UVoicevoxWebApiObject::ReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const VoicevoxStyleId StyleId)
+void UVoicevoxWebApiObject::RequestReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->ReplaceMora(ReplaceType, AccentPhrases, StyleId);
+		Subsystem->RequestReplaceMora(ReplaceType, AccentPhrases, StyleId);
 	}
 }
 
 /**
  * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
  */
-void UVoicevoxWebApiObject::CreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+void UVoicevoxWebApiObject::RequestSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->CreateSingFrame(Type, Score, FrameAudioQuery, StyleId);
+		Subsystem->RequestSingFrame(Type, Score, FrameAudioQuery, StyleId);
 	}
 }
 
@@ -154,24 +166,24 @@ void UVoicevoxWebApiObject::CreateSingFrame(const ESingFrameType Type, const FVo
 /**
  * @brief AudioQueryを音声データに変換する。
  */
-void UVoicevoxWebApiObject::RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
+void UVoicevoxWebApiObject::RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->RunSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+		Subsystem->RequestSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 	}
 }
 
 /**
  * @brief AudioQueryを音声データに変換する。(キャンセル可能)
  */
-void UVoicevoxWebApiObject::RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
+void UVoicevoxWebApiObject::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->RunSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+		Subsystem->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 	}
 }
 
@@ -181,11 +193,11 @@ void UVoicevoxWebApiObject::RunSynthesisCancellable(const FVoicevoxAudioQuery& A
  * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
  * @param [in] StyleId スタイルID
  */
-void UVoicevoxWebApiObject::RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
+void UVoicevoxWebApiObject::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->RunFrameSynthesis(FrameAudioQuery, StyleId);
+		Subsystem->RequestFrameSynthesis(FrameAudioQuery, StyleId);
 	}
 }

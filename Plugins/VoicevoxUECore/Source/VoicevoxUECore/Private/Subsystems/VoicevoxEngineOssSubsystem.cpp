@@ -52,7 +52,7 @@ void UVoicevoxEngineOssSubsystem::RequestAudioQuery(const VoicevoxStyleId StyleI
 /**
  * @brief 音声合成用のクエリをプリセットを用いて作成する
  */
-void UVoicevoxEngineOssSubsystem::GetAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
+void UVoicevoxEngineOssSubsystem::RequestAudioQueryFromPreset(const int PresetId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Message));
@@ -91,7 +91,7 @@ void UVoicevoxEngineOssSubsystem::GetAudioQueryFromPreset(const int PresetId, co
  * @param [in] Score  楽譜情報
  * @param [in] StyleId スタイルID(Typeがsingのみ)
  */
-void UVoicevoxEngineOssSubsystem::GetSingFrameAudioQuery(const FVoicevoxScore Score, const VoicevoxStyleId StyleId)
+void UVoicevoxEngineOssSubsystem::RequestSingFrameAudioQuery(const FVoicevoxScore Score, const VoicevoxStyleId StyleId)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
@@ -130,7 +130,7 @@ void UVoicevoxEngineOssSubsystem::GetSingFrameAudioQuery(const FVoicevoxScore Sc
 /**
  * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
  */
-void UVoicevoxEngineOssSubsystem::GetAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
+void UVoicevoxEngineOssSubsystem::RequestAccentPhrases(const VoicevoxStyleId StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Text));
@@ -171,7 +171,7 @@ void UVoicevoxEngineOssSubsystem::GetAccentPhrases(const VoicevoxStyleId StyleId
 /**
  * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
  */
-void UVoicevoxEngineOssSubsystem::ReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase> AccentPhrases, const VoicevoxStyleId StyleId)
+void UVoicevoxEngineOssSubsystem::RequestReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase> AccentPhrases, const VoicevoxStyleId StyleId)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
@@ -221,7 +221,7 @@ void UVoicevoxEngineOssSubsystem::ReplaceMora(const EReplaceType ReplaceType, co
 /**
  * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
  */
-void UVoicevoxEngineOssSubsystem::CreateSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
+void UVoicevoxEngineOssSubsystem::RequestSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
@@ -280,7 +280,7 @@ void UVoicevoxEngineOssSubsystem::CreateSingFrame(const ESingFrameType Type, con
 /**
  * @brief AudioQueryを音声データに変換する。
  */
-void UVoicevoxEngineOssSubsystem::RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak) 
+void UVoicevoxEngineOssSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak) 
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
@@ -319,7 +319,7 @@ void UVoicevoxEngineOssSubsystem::RunSynthesis(const FVoicevoxAudioQuery& AudioQ
  * @param[in] StyleId スタイルID
  * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
  */
-void UVoicevoxEngineOssSubsystem::RunSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
+void UVoicevoxEngineOssSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
@@ -356,7 +356,7 @@ void UVoicevoxEngineOssSubsystem::RunSynthesisCancellable(const FVoicevoxAudioQu
 /**
  * @brief 歌唱音声合成を行う。
  */
-void UVoicevoxEngineOssSubsystem::RunFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
+void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
