@@ -28,7 +28,7 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	// friend class
 	//----------------------------------------------------------------
 	
-	friend class UVoicevoxCoreSubsystem;
+	friend class UVoicevoxEngineSubsystem;
 
 	//----------------------------------------------------------------
 	// Variable

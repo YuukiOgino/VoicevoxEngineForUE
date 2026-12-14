@@ -21,9 +21,6 @@ void UVoicevoxCoreSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 
 	const UClass* NativeClass = UVoicevoxCoreApiObject::StaticClass();
 	NativeInstance = NewObject<UVoicevoxCoreApiObject>(this, NativeClass);
-	
-	const UClass* WebClass = UVoicevoxWebApiObject::StaticClass();
-	WebInstance = NewObject<UVoicevoxWebApiObject>(this, WebClass);
 }
 
 /**
@@ -34,7 +31,6 @@ void UVoicevoxCoreSubsystem::Deinitialize()
 	Super::Deinitialize();
 
 	NativeInstance->Shutdown();
-	WebInstance->Shutdown();
 }
 
 //--------------------------------
@@ -47,14 +43,6 @@ void UVoicevoxCoreSubsystem::Deinitialize()
 void UVoicevoxCoreSubsystem::NativeInitialize() const
 {
 	NativeInstance->Init();
-}
-
-/**
- * @brief VoicevoxWebApiSubsystem管理インスタンスの初期化処理実行
- */
-void UVoicevoxCoreSubsystem::WebInitialize() const
-{
-	WebInstance->Init();
 }
 
 //----------------------------------------------------------------

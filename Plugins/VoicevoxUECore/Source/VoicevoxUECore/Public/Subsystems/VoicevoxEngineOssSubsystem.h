@@ -12,6 +12,10 @@
 #include "VoicevoxWebApiSubsystem.h"
 #include "VoicevoxEngineOssSubsystem.generated.h"
 
+//----------------------------------------------------------------
+// DELEGATE
+//----------------------------------------------------------------
+
 DECLARE_DELEGATE_OneParam(ReceiveValidationError, FHTTPValidationError);
 DECLARE_DELEGATE_OneParam(ReceiveParseKanaError, FParseKanaBadRequestCollapse);
 DECLARE_DELEGATE_OneParam(ReceiveAudioQuery, FVoicevoxAudioQuery);
@@ -46,22 +50,22 @@ public:
 	//! 読み仮名パース失敗エラーデリゲート
 	ReceiveParseKanaError ReceiveParseKanaErrorDelegate;
 	
-	//!
+	//! AudioQuery取得デリゲート
 	ReceiveAudioQuery ReceiveAudioQueryDelegate;
 	
-	//!
+	//! FrameAudioQuery取得デリゲート
 	ReceiveFrameAudioQuery ReceiveFrameAudioQueryDelegate;
 	
-	//! 
+	//! AccentPhrase取得デリゲート
 	ReceiveAccentPhrase ReceiveAccentPhraseDelegate;
 	
-	//! 
+	//! AccentPhrase変換値取得デリゲート
 	ReceiveAccentPhraseReplace ReceiveAccentPhraseReplaceDelegate;
 	
-	//!
+	//! フレームごとのパラメーター取得デリゲート
 	ReceiveSingFrame ReceiveSingFrameDelegate;
 	
-	//! 
+	//! Wavファイル取得デリゲート
 	ReceiveWav ReceiveWavDelegate;
 	
 protected:

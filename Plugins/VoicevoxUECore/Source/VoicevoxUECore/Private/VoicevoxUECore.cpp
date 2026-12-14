@@ -10,6 +10,7 @@
 #include "Engine/Engine.h"
 #include "Misc/CoreDelegates.h"
 #include "Subsystems/VoicevoxCoreSubsystem.h"
+#include "Subsystems/VoicevoxEngineSubsystem.h"
 
 #define LOCTEXT_NAMESPACE "FVoicevoxUECoreModule"
 
@@ -21,7 +22,7 @@ void FVoicevoxUECoreModule::StartupModule()
     FCoreDelegates::OnAllModuleLoadingPhasesComplete.AddLambda([]
     {
 		GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->NativeInitialize();
-    	GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->WebInitialize();
+    	GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>()->WebInitialize();
     });
 }
 
