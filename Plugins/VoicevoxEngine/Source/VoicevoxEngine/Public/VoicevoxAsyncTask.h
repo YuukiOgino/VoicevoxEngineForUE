@@ -365,3 +365,87 @@ public:
 	 */
 	virtual void BeginDestroy() override;
 };
+
+//------------------------------------------------------------------------
+// UVoicevoxWepApiSynthesisTask
+//------------------------------------------------------------------------
+
+/**
+ * @class UVoicevoxWepApiSynthesisTask
+ * @brief BlueprintでVOICEVOX CORE APIのvoicevox_synthesizer_frame_synthesisを実行後、再生用のUSwondWaveを生成させるLatentノードクラス
+ */
+UCLASS()
+class VOICEVOXENGINE_API UVoicevoxWepApiSynthesisTask : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+	
+public:
+
+	//! 処理成功時のデリゲート
+	UPROPERTY(BlueprintAssignable)
+	FVoicevoxCoreAsyncTaskTextToSpeechDelegate OnSuccess;
+
+	//! 処理失敗時のデリゲート
+	UPROPERTY(BlueprintAssignable)
+	FVoicevoxCoreAsyncTaskDelegate OnFail;
+	
+	/**
+	 * @brief WebAPIで音声合成を行う(Blueprint公開ノード)
+	 * @param[in] WorldContextObject
+	 * @param[in] StyleId							スタイルID
+	 * @param[in] AudioQuery						AudioQuery構造体
+	 * @param[in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxWepApiSynthesisTask* RequestSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak);
+	
+	/**
+	 * @brief WebAPIで歌唱音声合成を行う(Blueprint公開ノード)
+	 * @param [in] WorldContextObject
+	 * @param [in] StyleId							スタイルID
+	 * @param [in] FrameAudioQuery					FrameAudioQuery構造体
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestFrameSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxWepApiSynthesisTask* RequestFrameSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxFrameAudioQuery FrameAudioQuery);
+	
+	/**
+	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
+	 * @param [in] WorldContextObject
+	 * @param[in] AudioQuery AudioQuery
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisCancellable", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject", DeprecatedFunction, DeprecationMessage = "C APIに対応してないため非推奨"))	
+	static UVoicevoxWepApiSynthesisTask* RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak);
+	
+	//! リクエスト種類
+	int32 RequestType = 0;
+	
+	//! スタイルID
+	int32 StyleId = 0;
+	
+	//! AudioQuery
+	FVoicevoxAudioQuery AudioQuery;
+	
+	//! 疑問文の調整を有効
+	bool bEnableInterrogativeUpspeak = true;
+	
+	//! FrameAudioQuery
+	FVoicevoxFrameAudioQuery FrameAudioQuery;
+	
+	//! 受信成功ハンドル
+	FDelegateHandle OnCompleteHandle;
+	
+	//! 受信失敗ハンドル
+	FDelegateHandle OnFailureHandle;
+	
+	/**
+	 * @brief デリゲートがバインドされた後、アクションをトリガーするために呼び出される
+	 */	
+	virtual void Activate() override;
+
+	/**
+	 * @brief BeginDestroy
+	 */
+	virtual void BeginDestroy() override;
+};

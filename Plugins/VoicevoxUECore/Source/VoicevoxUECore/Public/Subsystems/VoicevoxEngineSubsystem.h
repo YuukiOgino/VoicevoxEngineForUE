@@ -257,7 +257,6 @@ public:
 	 * @param[in] StyleId スタイルID
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesis"))	
 	void RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak);
 	
 	/**
@@ -266,7 +265,6 @@ public:
 	 * @param[in] StyleId スタイルID
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "RequestSynthesisCancellable"))	
 	void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak);
 	
 	/**
@@ -275,7 +273,6 @@ public:
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestFrameSynthesis"))	
 	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId);
 	
 	//--------------------------------

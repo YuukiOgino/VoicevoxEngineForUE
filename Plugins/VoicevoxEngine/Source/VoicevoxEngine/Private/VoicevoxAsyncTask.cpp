@@ -10,6 +10,7 @@
 #include "VoicevoxBlueprintLibrary.h"
 #include "Engine/Engine.h"
 #include "Subsystems/VoicevoxCoreSubsystem.h"
+#include "Subsystems/VoicevoxEngineSubsystem.h"
 
 //------------------------------------------------------------------------
 // UVoicevoxInitializeAsyncTask
@@ -356,5 +357,107 @@ void UVoicevoxFrameSynthesisAsyncTask::Activate()
 void UVoicevoxFrameSynthesisAsyncTask::BeginDestroy()
 {
 	Task.Wait();
+	Super::BeginDestroy();
+}
+
+//------------------------------------------------------------------------
+// UVoicevoxWepApiSynthesisTask
+//------------------------------------------------------------------------
+
+/**
+ * @brief WebAPIで音声合成を行う(Blueprint公開ノード)
+ */
+UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesis(UObject* WorldContextObject, const int32 StyleId, const FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak)
+{
+	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	Task->RequestType = 0;
+	Task->StyleId = StyleId;
+	Task->AudioQuery = AudioQuery;
+	Task->bEnableInterrogativeUpspeak = bEnableInterrogativeUpspeak;
+	Task->RegisterWithGameInstance(WorldContextObject);
+	return Task;
+}
+
+/**
+ * @brief WebAPIで歌唱音声合成を行う(Blueprint公開ノード)
+ */
+UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestFrameSynthesis(UObject* WorldContextObject, const int32 StyleId, const FVoicevoxFrameAudioQuery FrameAudioQuery)
+{
+	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	Task->RequestType = 1;
+	Task->StyleId = StyleId;
+	Task->FrameAudioQuery = FrameAudioQuery;
+	Task->RegisterWithGameInstance(WorldContextObject);
+	return Task;
+}
+
+/**
+ * @brief AudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
+ */
+UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak)
+{
+	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	Task->RequestType = 2;
+	Task->StyleId = StyleId;
+	Task->AudioQuery = AudioQuery;
+	Task->bEnableInterrogativeUpspeak = bEnableInterrogativeUpspeak;
+	Task->RegisterWithGameInstance(WorldContextObject);
+	return Task;
+}
+
+/**
+ * @brief デリゲートがバインドされた後、アクションをトリガーするために呼び出される
+ */	
+void UVoicevoxWepApiSynthesisTask::Activate()
+{
+	if (!GEngine || StyleId == 0)
+	{
+		OnFail.Broadcast();
+		SetReadyToDestroy();
+		return;
+	}
+	
+	UVoicevoxEngineSubsystem* Subsystem = GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>();
+	OnCompleteHandle = Subsystem->ReceiveWavNative.AddLambda([this](const TArray<uint8>& Binary)
+	{
+		USoundWave* SoundWave= UVoicevoxBlueprintLibrary::CreateSoundWave(Binary);
+		OnSuccess.Broadcast(SoundWave);
+		SetReadyToDestroy();
+	});
+	OnFailureHandle = Subsystem->ReceiveValidationErrorNative.AddLambda([this](FHTTPValidationError Error)
+	{
+		OnFail.Broadcast();
+		SetReadyToDestroy();
+	});
+	if (RequestType == 0)
+	{
+		Subsystem->RequestSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+	}
+	else if (RequestType == 1)
+	{
+		Subsystem->RequestFrameSynthesis(FrameAudioQuery, StyleId);
+	}
+	else if (RequestType == 2)
+	{
+		Subsystem->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+	}
+}
+
+/**
+ * @brief BeginDestroy
+ */
+void UVoicevoxWepApiSynthesisTask::BeginDestroy()
+{
+	if (!GEngine)
+	{
+		if (OnCompleteHandle.IsValid())
+		{
+			GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>()->ReceiveWavNative.Remove(OnCompleteHandle);
+		}
+		if (OnFailureHandle.IsValid())
+		{
+			GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>()->ReceiveValidationErrorNative.Remove(OnFailureHandle);
+		}
+	}
 	Super::BeginDestroy();
 }
