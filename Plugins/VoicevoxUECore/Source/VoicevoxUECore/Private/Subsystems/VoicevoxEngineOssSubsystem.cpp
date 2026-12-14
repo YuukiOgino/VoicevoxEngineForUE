@@ -16,9 +16,8 @@
 /**
  * @brief 音声合成用のクエリを作成する
  */
-void UVoicevoxEngineOssSubsystem::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bEnableKatakanaEnglish)
+void UVoicevoxEngineOssSubsystem::RequestAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
-
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("text=%s&"), *FPlatformHttp::UrlEncode(Message));
 	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);

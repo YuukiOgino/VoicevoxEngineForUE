@@ -7,6 +7,7 @@
 
 #include "VoicevoxWebApiObject.h"
 #include "Subsystems/VoicevoxEngineOssSubsystem.h"
+#include "Subsystems/VoicevoxEngineSubsystem.h"
 
 //----------------------------------------------------------------
 // Function
@@ -27,6 +28,13 @@ void UVoicevoxWebApiObject::Init()
 #endif
 	const UClass* BaseType = UVoicevoxEngineOssSubsystem::StaticClass();
 	GetDerivedClasses(BaseType, SubsystemClasses, true);
+	
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
+		Subsystem->ReceiveAudioQueryDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAudioQuery);
+	}
 }
 
 /**
@@ -36,6 +44,13 @@ void UVoicevoxWebApiObject::Shutdown()
 {
 	VoicevoxSubsystemCollection.Deinitialize();
 	SubsystemClasses.Empty();
+	
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->ReceiveWavDelegate.Unbind();
+		Subsystem->ReceiveAudioQueryDelegate.Unbind();
+	}
 }
 
 /**
@@ -59,12 +74,12 @@ void UVoicevoxWebApiObject::AddReferencedObjects(UObject* InThis, FReferenceColl
 /**
  * @brief AudioQuery を取得する。
  */
-void UVoicevoxWebApiObject::GetAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bEnableKatakanaEnglish)
+void UVoicevoxWebApiObject::RequestAudioQuery(const VoicevoxStyleId StyleId, const FString& Message, const bool bEnableKatakanaEnglish)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->GetAudioQuery(StyleId, Message, bEnableKatakanaEnglish);
+		Subsystem->RequestAudioQuery(StyleId, Message, bEnableKatakanaEnglish);
 	}
 }
 	

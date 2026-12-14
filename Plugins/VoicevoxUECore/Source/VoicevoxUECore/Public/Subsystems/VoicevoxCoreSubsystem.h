@@ -67,7 +67,7 @@ class VOICEVOXUECORE_API UVoicevoxCoreSubsystem : public UEngineSubsystem
 	//! 初期化済みフラグ
 	UPROPERTY()
 	bool bIsInitialized = false;
-
+	
 	//----------------------------------------------------------------
 	// Function
 	//----------------------------------------------------------------

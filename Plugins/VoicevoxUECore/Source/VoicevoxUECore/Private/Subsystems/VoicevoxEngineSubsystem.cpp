@@ -38,3 +38,27 @@ void UVoicevoxEngineSubsystem::WebInitialize() const
 {
 	WebInstance->Init();
 }
+
+	
+//--------------------------------
+// クエリ作成
+//--------------------------------
+	
+/**
+ * @brief 音声合成用のクエリを作成する
+ */
+void UVoicevoxEngineSubsystem::RequestAudioQuery(const int StyleId, const FString& Message, const bool bEnableKatakanaEnglish) const
+{
+	WebInstance->RequestAudioQuery(StyleId, Message, bEnableKatakanaEnglish);
+}
+
+void UVoicevoxEngineSubsystem::OnReceiveAudioQuery(FVoicevoxAudioQuery AudioQuery)
+{
+	ReceiveAudioQueryNativeDelegate.Broadcast(AudioQuery);
+	ReceiveAudioQuery.Broadcast(AudioQuery);
+}
+
+void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
+{
+	ReceiveWavNativeDelegate.Broadcast(WavData);
+}

@@ -100,7 +100,7 @@ public:
 	 * @param[in] Message 音声データに変換するtextデータ
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	VOICEVOXUECORE_API virtual void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
+	VOICEVOXUECORE_API virtual void RequestAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bEnableKatakanaEnglish=true) override;
 	
 	/**
 	 * @brief 音声合成用のクエリをプリセットを用いて作成する

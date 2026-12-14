@@ -64,7 +64,7 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 * @param[in] Message 音声データに変換するtextデータ
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	void GetAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bEnableKatakanaEnglish=true);
+	void RequestAudioQuery(VoicevoxStyleId StyleId, const FString& Message, bool bEnableKatakanaEnglish=true);
 	
 	/**
 	 * @brief 音声合成用のクエリをプリセットを用いて作成する
