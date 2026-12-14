@@ -75,7 +75,7 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 	}
 	else
 	{
-		// 以下二つはクエリパラメータ前にUUIDを付ける必要があるので、フォーマットを少し買える（UUIDはBodyに含める）
+		// 以下二つはクエリパラメータ前にUUIDを付ける必要があるので、フォーマットを変更（UUIDはQueryに含める）
 		if (Api == VoicevoxWebApi::User_Dict_Word_Put || Api == VoicevoxWebApi::User_Dict_Word_Delete)
 		{
 			const FString UrlAndQuery = FString::Printf(TEXT("%s%s"), *Url , *Query);
