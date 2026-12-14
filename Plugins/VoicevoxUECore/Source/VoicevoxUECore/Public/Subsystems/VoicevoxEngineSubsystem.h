@@ -292,6 +292,35 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDict"))
 	void RequestUserDict() const;
 	
+	/**
+	 * @brief ユーザー辞書に単語を追加する。
+	 *
+	 * @param [in] Word 追加する単語
+	 */
+	 void UserDictAddWord(const FVoicevoxCoreUserDictWord& Word) const;
+	
+	/**
+	 * @brief ユーザー辞書の単語を更新する。
+	 *
+	 * @param [in] WordUuid 更新する単語のUUID
+	 * @param [in] Word 新しい単語のデータ
+	 */
+	void UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) const;
+
+	/**
+	 * @brief ユーザー辞書から単語を削除する。
+	 *
+	 * @param [in] WordUuid 削除する単語のUUID
+	 */
+	void UserDictRemoveWord(const TArray<uint8_t>& WordUuid) const;
+	
+	/**
+	 * @brief ユーザー辞書をインポートする。
+	 * @param [in] UserDict ユーザー辞書
+	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
+	 */
+	void UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const;
+	
 	//--------------------------------
 	// 通信からのコールバック関数
 	//--------------------------------

@@ -244,6 +244,35 @@ public:
 	 * @brief ユーザー辞書に登録されている単語の一覧を取得する。
 	 */
 	virtual void RequestUserDict() {}
+	
+	/**
+	 * @brief ユーザー辞書に単語を追加する。
+	 *
+	 * @param [in] Word 追加する単語
+	 */
+	virtual void UserDictAddWord(const FVoicevoxCoreUserDictWord Word) {}
+	
+	/**
+	 * @brief ユーザー辞書の単語を更新する。
+	 *
+	 * @param [in] WordUuid 更新する単語のUUID
+	 * @param [in] Word 新しい単語のデータ
+	 */
+	virtual void UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) {}
+
+	/**
+	 * @brief ユーザー辞書から単語を削除する。
+	 *
+	 * @param [in] WordUuid 削除する単語のUUID
+	 */
+	virtual void UserDictRemoveWord(const TArray<uint8_t>& WordUuid) {}
+	
+	/**
+	 * @brief ユーザー辞書をインポートする。
+	 * @param [in] UserDict ユーザー辞書
+	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
+	 */
+	virtual void  UserDictImport(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) {}
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

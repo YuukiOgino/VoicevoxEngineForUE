@@ -356,7 +356,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisCancellable(const FVoicevoxAud
 /**
  * @brief 歌唱音声合成を行う。
  */
-void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
+void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
@@ -410,6 +410,129 @@ void UVoicevoxEngineOssSubsystem::RequestUserDict()
 				break;
 		}
 	});
+}
+
+/**
+ * @brief ユーザー辞書に単語を追加する。
+ */
+void UVoicevoxEngineOssSubsystem::UserDictAddWord(const FVoicevoxCoreUserDictWord Word) 
+{
+	static const TCHAR* Names[] = {
+		TEXT("PROPER_NOUN"),
+		TEXT("COMMON_NOUN"),
+		TEXT("VERB"),
+		TEXT("ADJECTIVE"),
+		TEXT("SUFFIX"),
+	};
+	
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("surface=%s&"), *FPlatformHttp::UrlEncode(Word.Surface));
+	QueryString.Appendf(TEXT("pronunciation=%s&"), *FPlatformHttp::UrlEncode(Word.Pronunciation));
+	QueryString.Appendf(TEXT("accent_type=%d&"), Word.AccentType);
+	const int32 Index = static_cast<int32>(Word.WordType);
+	QueryString.Appendf(TEXT("word_type=%s&"), Names[Index]);
+	QueryString.Appendf(TEXT("priority=%d"), Word.Priority);
+	
+	Send(VoicevoxWebApi::User_Dict_Word, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				const TMap<FGuid, FVoicevoxRegisteredUserDictWord> Map = FVoicevoxJsonObjectConverter::JsonObjectConverterToRegisteredUserDictWord(JsonString);
+				ReceiveUserDictDelegate.ExecuteIfBound(Map);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+	
+/**
+ * @brief ユーザー辞書の単語を更新する。
+ */
+void UVoicevoxEngineOssSubsystem::UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) 
+{
+	static const TCHAR* Names[] = {
+		TEXT("PROPER_NOUN"),
+		TEXT("COMMON_NOUN"),
+		TEXT("VERB"),
+		TEXT("ADJECTIVE"),
+		TEXT("SUFFIX"),
+	};
+
+	const FUTF8ToTCHAR Converted(reinterpret_cast<const ANSICHAR*>(WordUuid.GetData()), WordUuid.Num());
+	const FString Result = FString(Converted.Length(), Converted.Get());
+	
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("/%s?"), *FPlatformHttp::UrlEncode(Result));
+	QueryString.Appendf(TEXT("surface=%s&"), *FPlatformHttp::UrlEncode(Word.Surface));
+	QueryString.Appendf(TEXT("pronunciation=%s&"), *FPlatformHttp::UrlEncode(Word.Pronunciation));
+	QueryString.Appendf(TEXT("accent_type=%d&"), Word.AccentType);
+	const int32 Index = static_cast<int32>(Word.WordType);
+	QueryString.Appendf(TEXT("word_type=%s&"), Names[Index]);
+	QueryString.Appendf(TEXT("priority=%d"), Word.Priority);
+	
+	Send(VoicevoxWebApi::User_Dict_Word_Put, EVoicevoxRequestVerb::PUT, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 204:
+			{
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+
+/**
+ * @brief ユーザー辞書から単語を削除する。
+ */
+void UVoicevoxEngineOssSubsystem::UserDictRemoveWord(const TArray<uint8_t>& WordUuid) 
+{
+	const FUTF8ToTCHAR Converted(reinterpret_cast<const ANSICHAR*>(WordUuid.GetData()), WordUuid.Num());
+	const FString Result = FString(Converted.Length(), Converted.Get());
+	
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("/%s"), *FPlatformHttp::UrlEncode(Result));
+	Send(VoicevoxWebApi::User_Dict_Word_Delete, EVoicevoxRequestVerb::DELETE, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 204:
+			{
+				
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+	
+/**
+ * @brief ユーザー辞書をインポートする。
+ */
+void UVoicevoxEngineOssSubsystem::UserDictImport(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride)
+{
 }
 
 //--------------------------------	

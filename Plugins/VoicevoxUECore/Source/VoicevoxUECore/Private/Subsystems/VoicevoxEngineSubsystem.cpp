@@ -167,6 +167,38 @@ void UVoicevoxEngineSubsystem::RequestUserDict() const
 	WebInstance->RequestUserDict();
 }
 
+/**
+ * @brief ユーザー辞書に単語を追加する。
+ */
+void UVoicevoxEngineSubsystem::UserDictAddWord(const FVoicevoxCoreUserDictWord& Word) const
+{
+	WebInstance->UserDictAddWord(Word);
+}
+	
+/**
+ * @brief ユーザー辞書の単語を更新する。
+ */
+void UVoicevoxEngineSubsystem::UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) const
+{
+	WebInstance->UserDictUpdateWord(WordUuid, Word);
+}
+
+/**
+ * @brief ユーザー辞書から単語を削除する。
+ */
+void UVoicevoxEngineSubsystem::UserDictRemoveWord(const TArray<uint8_t>& WordUuid) const
+{
+	WebInstance->UserDictRemoveWord(WordUuid);
+}
+	
+/**
+ * @brief ユーザー辞書をインポートする。
+ */
+void UVoicevoxEngineSubsystem::UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const
+{
+	WebInstance->UserDictImport(UserDict, bOverride);
+}
+
 //--------------------------------
 // 通信からのコールバック関数
 //--------------------------------

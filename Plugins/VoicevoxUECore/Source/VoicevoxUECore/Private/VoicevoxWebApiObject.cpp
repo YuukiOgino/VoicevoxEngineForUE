@@ -266,3 +266,53 @@ void UVoicevoxWebApiObject::RequestUserDict()
 		Subsystem->RequestUserDict();
 	}
 }
+
+/**
+ * @brief ユーザー辞書に単語を追加する。
+ */
+void UVoicevoxWebApiObject::UserDictAddWord(const FVoicevoxCoreUserDictWord& Word)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->UserDictAddWord(Word);
+	}
+}
+	
+/**
+ * @brief ユーザー辞書の単語を更新する。
+ */
+void UVoicevoxWebApiObject::UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord& Word)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->UserDictUpdateWord(WordUuid, Word);
+	}
+}
+
+/**
+ * @brief ユーザー辞書から単語を削除する。
+ */
+void UVoicevoxWebApiObject::UserDictRemoveWord(const TArray<uint8_t>& WordUuid)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->UserDictRemoveWord(WordUuid);
+	}
+}
+	
+/**
+ * @brief ユーザー辞書をインポートする。
+ * @param [in] UserDict ユーザー辞書
+ * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
+ */
+void UVoicevoxWebApiObject::UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->UserDictImport(UserDict, bOverride);
+	}
+}
