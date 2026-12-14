@@ -165,6 +165,15 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 */
 	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
 	
+	//--------------------------------
+	// ユーザー辞書
+	//--------------------------------
+	
+	/**
+	 * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+	 */
+	void RequestUserDict();
+	
 public:
 
 	//----------------------------------------------------------------

@@ -40,6 +40,7 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceiveAccentPhraseReplaceDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAccentPhraseReplace);
 		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
 		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
+		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
 	}
 }
 
@@ -62,6 +63,7 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveAccentPhraseReplaceDelegate.Unbind();
 		Subsystem->ReceiveSingFrameDelegate.Unbind();
 		Subsystem->ReceiveWavDelegate.Unbind();
+		Subsystem->ReceiveUserDictDelegate.Unbind();
 	}
 }
 
@@ -246,5 +248,21 @@ void UVoicevoxWebApiObject::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->RequestFrameSynthesis(FrameAudioQuery, StyleId);
+	}
+}
+
+//--------------------------------
+// ユーザー辞書
+//--------------------------------
+	
+/**
+ * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+ */
+void UVoicevoxWebApiObject::RequestUserDict()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestUserDict();
 	}
 }

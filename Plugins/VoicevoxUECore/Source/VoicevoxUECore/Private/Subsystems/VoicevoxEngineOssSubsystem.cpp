@@ -364,8 +364,8 @@ void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudi
 	{
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
 	}
-	
-	FString OutputString = FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FrameAudioQuery);
+
+	const FString OutputString = FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FrameAudioQuery);
 	
 	Send(VoicevoxWebApi::Frame_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
@@ -379,6 +379,31 @@ void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudi
 			case 422:
 			{
 				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
+}
+
+//--------------------------------
+// ユーザー辞書
+//--------------------------------
+	
+/**
+ * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+ */
+void UVoicevoxEngineOssSubsystem::RequestUserDict()
+{
+	Send(VoicevoxWebApi::User_Dict, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				const TMap<FGuid, FVoicevoxRegisteredUserDictWord> Map = FVoicevoxJsonObjectConverter::JsonObjectConverterToRegisteredUserDictWord(JsonString);
+				ReceiveUserDictDelegate.ExecuteIfBound(Map);
 				break;
 			}
 			default:

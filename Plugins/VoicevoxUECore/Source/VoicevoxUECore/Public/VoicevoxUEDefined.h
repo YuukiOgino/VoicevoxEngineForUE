@@ -560,6 +560,20 @@ struct FVoicevoxRegisteredUserDictWord
 };
 
 /**
+ * @struct FVoicevoxReceiveUserDict
+ * @brief ユーザー辞書に登録済み単語一覧。
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxReceiveUserDict
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! ユーザー辞書に登録されている単語の一覧
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="VOICEVOX Engine")
+	TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict;
+};
+
+/**
  * @struct FValidationError
  * @brief バリデーションエラーの構造体
  */

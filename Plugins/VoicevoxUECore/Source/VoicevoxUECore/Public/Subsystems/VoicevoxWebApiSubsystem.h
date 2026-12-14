@@ -235,6 +235,15 @@ public:
 	 * @param [in] StyleId スタイルID
 	 */
 	virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) {}
+	
+	//--------------------------------
+	// ユーザー辞書
+	//--------------------------------
+	
+	/**
+	 * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+	 */
+	virtual void RequestUserDict() {}
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

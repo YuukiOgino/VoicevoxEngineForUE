@@ -24,6 +24,7 @@ DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
+DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 
 /**
  * @class UVoicevoxEngineOssSubsystem
@@ -67,6 +68,8 @@ public:
 	
 	//! Wavファイル取得デリゲート
 	ReceiveWav ReceiveWavDelegate;
+	
+	ReceiveUserDict ReceiveUserDictDelegate;
 	
 protected:
 	
@@ -176,6 +179,15 @@ public:
 	 * @param [in] StyleId スタイルID
 	 */
 	VOICEVOXUECORE_API virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	
+	//--------------------------------
+	// ユーザー辞書
+	//--------------------------------
+	
+	/**
+	 * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+	 */
+	VOICEVOXUECORE_API virtual void RequestUserDict() override;
 	
 	//--------------------------------
 	// VOICEVOX Engine Property関連

@@ -106,7 +106,7 @@ void UVoicevoxEngineSubsystem::RequestSingFrameAudioQuery(const FVoicevoxScore& 
 /**
  * @brief 日本語テキストから、AccentPhrase (アクセント句)の配列を生成する。
  */
-void UVoicevoxEngineSubsystem::RequestAccentPhrases(const int StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish)
+void UVoicevoxEngineSubsystem::RequestAccentPhrases(const int StyleId, const FString& Text, const bool bKana, const bool bEnableKatakanaEnglish) const
 {
 	WebInstance->RequestAccentPhrases(StyleId, Text, bKana, bEnableKatakanaEnglish);
 }
@@ -114,7 +114,7 @@ void UVoicevoxEngineSubsystem::RequestAccentPhrases(const int StyleId, const FSt
 /**
  * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
  */
-void UVoicevoxEngineSubsystem::RequestReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const int StyleId)
+void UVoicevoxEngineSubsystem::RequestReplaceMora(const EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, const int StyleId) const
 {
 	WebInstance->RequestReplaceMora(ReplaceType, AccentPhrases, StyleId);
 }
@@ -122,7 +122,7 @@ void UVoicevoxEngineSubsystem::RequestReplaceMora(const EReplaceType ReplaceType
 /**
  * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
  */
-void UVoicevoxEngineSubsystem::RequestSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const int StyleId)
+void UVoicevoxEngineSubsystem::RequestSingFrame(const ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, const int StyleId) const
 {
 	WebInstance->RequestSingFrame(Type, Score, FrameAudioQuery, StyleId);
 }
@@ -134,7 +134,7 @@ void UVoicevoxEngineSubsystem::RequestSingFrame(const ESingFrameType Type, const
 /**
  * @brief AudioQueryを音声データに変換する。
  */
-void UVoicevoxEngineSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, const int StyleId, const bool bEnableInterrogativeUpspeak)
+void UVoicevoxEngineSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, const int StyleId, const bool bEnableInterrogativeUpspeak) const
 {
 	WebInstance->RequestSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 }
@@ -142,7 +142,7 @@ void UVoicevoxEngineSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& Audio
 /**
  * @brief AudioQueryを音声データに変換する。(キャンセル可能)
  */
-void UVoicevoxEngineSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const int StyleId, const bool bEnableInterrogativeUpspeak)
+void UVoicevoxEngineSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const int StyleId, const bool bEnableInterrogativeUpspeak) const
 {
 	WebInstance->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 }
@@ -150,9 +150,21 @@ void UVoicevoxEngineSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQ
 /**
  * @brief 歌唱音声合成を行う。
  */
-void UVoicevoxEngineSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, const int StyleId)
+void UVoicevoxEngineSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, const int StyleId) const
 {
 	WebInstance->RequestFrameSynthesis(FrameAudioQuery, StyleId);
+}
+
+//--------------------------------
+// ユーザー辞書
+//--------------------------------
+	
+/**
+ * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+ */
+void UVoicevoxEngineSubsystem::RequestUserDict() const
+{
+	WebInstance->RequestUserDict();
 }
 
 //--------------------------------
@@ -229,4 +241,13 @@ void UVoicevoxEngineSubsystem::OnReceiveSingFrame(ESingFrameType Type, TArray<fl
 void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
 {
 	ReceiveWavNative.Broadcast(WavData);
+}
+
+void UVoicevoxEngineSubsystem::OnReceiveUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> Dict)
+{
+	ReceiveUserDictNative.Broadcast(Dict);
+	
+	FVoicevoxReceiveUserDict UserDict;
+	UserDict.UserDict = Dict;
+	ReceiveUserDict.Broadcast(UserDict);
 }

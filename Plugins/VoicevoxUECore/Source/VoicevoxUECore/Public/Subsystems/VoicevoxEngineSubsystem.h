@@ -24,6 +24,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhraseNative,TArray<FVoicevoxA
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveValidationError, FHTTPValidationError, ValidationError);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveParseKanaError, FParseKanaBadRequestCollapse, ParseKanaError);
@@ -32,6 +33,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveFrameAudioQuery, FVoicevoxFr
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>, AccentPhrase);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, EReplaceType, Type, TArray<FVoicevoxAccentPhrase>, AccentPhraseReplace);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, TArray<float>, SingFrame);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUserDict, UserDict);
 
 //----------------------------------------------------------------
 // class
@@ -96,6 +98,8 @@ public:
 	//! Wavファイル取得デリゲート(c++)
 	FReceiveWavNative ReceiveWavNative;
 	
+	FReceiveUserDictNative ReceiveUserDictNative;
+	
 	//--------------
 	// blueprint
 	//--------------
@@ -127,6 +131,9 @@ public:
 	//! フレームごとのパラメーター取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveSingFrame ReceiveSingFrame;
+	
+	UPROPERTY(BlueprintAssignable)
+	FReceiveUserDict ReceiveUserDict;
 	
 	//----------------------------------------------------------------
 	// Function
@@ -225,7 +232,7 @@ public:
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
 	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAccentPhrases"))	
-	void RequestAccentPhrases(int StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true);
+	void RequestAccentPhrases(int StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true) const;
 	
 	/**
 	 * @brief AccentPhraseの配列の指定パラメータを、特定の声で生成しなおす。
@@ -234,7 +241,7 @@ public:
 	 * @param [in] StyleId スタイルID
 	 */
 	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestReplaceMora"))
-	void RequestReplaceMora(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, int StyleId);
+	void RequestReplaceMora(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, int StyleId) const;
 	
 	/**
 	 * @brief 楽譜と歌唱音声合成用のクエリから、フレームごとのパラメーターを生成する。
@@ -245,7 +252,7 @@ public:
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
 	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrame"))	
-	void RequestSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId);
+	void RequestSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId) const;
 	
 	//--------------------------------
 	// 音声合成
@@ -257,7 +264,7 @@ public:
 	 * @param[in] StyleId スタイルID
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	void RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak);
+	void RequestSynthesis(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak) const;
 	
 	/**
 	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)
@@ -265,7 +272,7 @@ public:
 	 * @param[in] StyleId スタイルID
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak);
+	void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak) const;
 	
 	/**
 	 * @brief 歌唱音声合成を行う。
@@ -273,7 +280,17 @@ public:
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID
 	 */
-	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId);
+	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId) const;
+	
+	//--------------------------------
+	// ユーザー辞書
+	//--------------------------------
+	
+	/**
+	 * @brief ユーザー辞書に登録されている単語の一覧を取得する。
+	 */
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDict"))
+	void RequestUserDict() const;
 	
 	//--------------------------------
 	// 通信からのコールバック関数
@@ -336,5 +353,8 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveWav(TArray<uint8> WavData);
+	
+	UFUNCTION()
+	void OnReceiveUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> Dict);
 
 };
