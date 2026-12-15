@@ -221,7 +221,7 @@ public:
 	 * @param [in] UserDict ユーザー辞書
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
-	VOICEVOXUECORE_API virtual void  RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) override;
+	VOICEVOXUECORE_API virtual void RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) override;
 	
 	//--------------------------------
 	// VOICEVOX Engine Property関連

@@ -531,7 +531,7 @@ void UVoicevoxEngineOssSubsystem::RequestImportUserDict(TMap<FGuid, FVoicevoxReg
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("override=%s"), bOverride ? TEXT("true") : TEXT("false"));
 	const FString OutputJson = FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonString(UserDict);
-	Send(VoicevoxWebApi::Import_User_Dict, EVoicevoxRequestVerb::PUT, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
+	Send(VoicevoxWebApi::Import_User_Dict, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{

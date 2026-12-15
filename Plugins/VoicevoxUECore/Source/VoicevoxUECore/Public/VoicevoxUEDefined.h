@@ -500,63 +500,63 @@ struct FVoicevoxRegisteredUserDictWord
 	
 	//! 表層形
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Surface;
+	FString surface;
 	
 	//! 優先度
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	int Priority = 0;
+	int priority = 0;
 	
 	//! 文脈ID
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	int Context_ID = 0;
+	int context_ID = 0;
 	
 	//! 品詞
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Part_Of_Speech;
+	FString part_of_speech;
 	
 	//! 品詞細分類1
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Part_Of_Speech_Detail_1;
+	FString part_of_speech_detail_1;
 	
 	//! 品詞細分類2
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Part_Of_Speech_Detail_2;
+	FString part_of_speech_detail_2;
 
 	//! 品詞細分類3
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Part_Of_Speech_Detail_3;
+	FString part_of_speech_detail_3;
 	
 	//! 活用型
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Inflectional_Type;
+	FString inflectional_type;
 	
 	//! 活用形
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Inflectional_Form;
+	FString inflectional_form;
 	
 	//! 原形
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Stem;
+	FString stem;
 	
 	//! 読み
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Yomi;
+	FString yomi;
 	
 	//! 発音
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Pronunciation;
+	FString pronunciation;
 	
 	//! アクセント型
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	int Accent_Type = 0;
+	int accent_type = 0;
 	
 	//! モーラ数
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	int Mora_Count = 0;
+	int mora_count = 0;
 	
 	//! アクセント結合規則
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
-	FString Accent_Associative_Rule;
+	FString accent_associative_rule;
 };
 
 /**
