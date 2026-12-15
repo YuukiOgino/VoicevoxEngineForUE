@@ -244,7 +244,7 @@ UVoicevoxAudioQueryToSpeechAsyncTask* UVoicevoxAudioQueryToSpeechAsyncTask::Voic
 	UVoicevoxAudioQueryToSpeechAsyncTask* Task = NewObject<UVoicevoxAudioQueryToSpeechAsyncTask>();
 	if (VoicevoxQuery == nullptr)
 	{
-		Task->StyleId = 0;
+		Task->StyleId = -1;
 		return nullptr;
 	}
 	Task->StyleId = VoicevoxQuery->StyleId;
@@ -259,7 +259,7 @@ UVoicevoxAudioQueryToSpeechAsyncTask* UVoicevoxAudioQueryToSpeechAsyncTask::Voic
  */	
 void UVoicevoxAudioQueryToSpeechAsyncTask::Activate()
 {
-	if (StyleId == 0)
+	if (StyleId < 0)
 	{
 		OnFail.Broadcast();
 		SetReadyToDestroy();
@@ -326,7 +326,7 @@ UVoicevoxFrameSynthesisAsyncTask* UVoicevoxFrameSynthesisAsyncTask::VoicevoxSing
  */	
 void UVoicevoxFrameSynthesisAsyncTask::Activate()
 {
-	if (StyleId == 0)
+	if (StyleId < 0)
 	{
 		OnFail.Broadcast();
 		SetReadyToDestroy();
