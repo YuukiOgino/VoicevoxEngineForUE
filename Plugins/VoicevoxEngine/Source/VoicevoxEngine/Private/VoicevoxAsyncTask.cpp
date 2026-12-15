@@ -260,7 +260,7 @@ UVoicevoxAudioQueryToSpeechAsyncTask* UVoicevoxAudioQueryToSpeechAsyncTask::Voic
  */	
 void UVoicevoxAudioQueryToSpeechAsyncTask::Activate()
 {
-	if (StyleId == 0)
+	if (StyleId < 0)
 	{
 		OnFail.Broadcast();
 		SetReadyToDestroy();
@@ -327,7 +327,7 @@ UVoicevoxFrameSynthesisAsyncTask* UVoicevoxFrameSynthesisAsyncTask::VoicevoxSing
  */	
 void UVoicevoxFrameSynthesisAsyncTask::Activate()
 {
-	if (StyleId == 0)
+	if (StyleId < 0)
 	{
 		OnFail.Broadcast();
 		SetReadyToDestroy();
@@ -406,11 +406,28 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisCanc
 }
 
 /**
+ * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
+ */
+UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, 
+	const int BaseSpeaker, const int TargetSpeaker, const float MorphRate, const bool bEnableInterrogativeUpspeak)
+{
+	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	Task->RequestType = 3;
+	Task->StyleId = BaseSpeaker;
+	Task->TargetSpeaker= TargetSpeaker;
+	Task->MorphRate= MorphRate;
+	Task->AudioQuery = AudioQuery;
+	Task->bEnableInterrogativeUpspeak = bEnableInterrogativeUpspeak;
+	Task->RegisterWithGameInstance(WorldContextObject);
+	return Task;
+}
+
+/**
  * @brief デリゲートがバインドされた後、アクションをトリガーするために呼び出される
  */	
 void UVoicevoxWepApiSynthesisTask::Activate()
 {
-	if (!GEngine || StyleId == 0)
+	if (!GEngine || StyleId < 0)
 	{
 		OnFail.Broadcast();
 		SetReadyToDestroy();
@@ -429,6 +446,12 @@ void UVoicevoxWepApiSynthesisTask::Activate()
 		OnFail.Broadcast();
 		SetReadyToDestroy();
 	});
+	OnHttpErrorHandle = Subsystem->ReceiveHttpStatusErrorNative.AddLambda([this](const int HttpStatusCode)
+	{
+		OnFail.Broadcast();
+		SetReadyToDestroy();
+	});
+	
 	if (RequestType == 0)
 	{
 		Subsystem->RequestSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
@@ -440,6 +463,10 @@ void UVoicevoxWepApiSynthesisTask::Activate()
 	else if (RequestType == 2)
 	{
 		Subsystem->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+	}
+	else if (RequestType == 3)
+	{
+		Subsystem->RequestSynthesisMorphing(AudioQuery, StyleId, TargetSpeaker, MorphRate, bEnableInterrogativeUpspeak);
 	}
 }
 
@@ -457,6 +484,10 @@ void UVoicevoxWepApiSynthesisTask::BeginDestroy()
 		if (OnFailureHandle.IsValid())
 		{
 			GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>()->ReceiveValidationErrorNative.Remove(OnFailureHandle);
+		}
+		if (OnHttpErrorHandle.IsValid())
+		{
+			GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>()->ReceiveHttpStatusErrorNative.Remove(OnHttpErrorHandle);
 		}
 	}
 	Super::BeginDestroy();

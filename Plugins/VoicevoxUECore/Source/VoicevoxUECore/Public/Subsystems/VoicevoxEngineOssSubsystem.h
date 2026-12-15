@@ -18,12 +18,14 @@
 
 DECLARE_DELEGATE_OneParam(ReceiveValidationError, FHTTPValidationError);
 DECLARE_DELEGATE_OneParam(ReceiveParseKanaError, FParseKanaBadRequestCollapse);
+DECLARE_DELEGATE_OneParam(ReceiveHttpStatusError, int);
 DECLARE_DELEGATE_OneParam(ReceiveAudioQuery, FVoicevoxAudioQuery);
 DECLARE_DELEGATE_OneParam(ReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery);
 DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
+DECLARE_DELEGATE_OneParam(ReceiveMorphableTarget, FMorphableTarget);
 DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_DELEGATE_OneParam(ReceiveUserDictWord, FGuid);
 
@@ -52,6 +54,9 @@ public:
 	//! 読み仮名パース失敗エラーデリゲート
 	ReceiveParseKanaError ReceiveParseKanaErrorDelegate;
 	
+	//! HTTPステータスエラーデリゲート
+	ReceiveHttpStatusError ReceiveHttpStatusErrorDelegate;
+	
 	//! AudioQuery取得デリゲート
 	ReceiveAudioQuery ReceiveAudioQueryDelegate;
 	
@@ -69,6 +74,9 @@ public:
 	
 	//! Wavファイル取得デリゲート
 	ReceiveWav ReceiveWavDelegate;
+	
+	//! 
+	ReceiveMorphableTarget ReceiveMorphableTargetDelegate;
 	
 	//! ユーザー辞書登録一覧取得デリゲート
 	ReceiveUserDict ReceiveUserDictDelegate;
@@ -184,6 +192,23 @@ public:
 	 * @param [in] StyleId スタイルID
 	 */
 	VOICEVOXUECORE_API virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
+	
+	/**
+	 * @brief 指定されたベーススタイルに対してエンジン内の各キャラクターがモーフィング機能を利用可能か取得
+	 * @param [in] StyleIds ベーススタイルIDのリスト
+	 */
+	VOICEVOXUECORE_API virtual void RequestMorphableTargets(TArray<int> StyleIds) override;
+	
+	/**
+	 * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得
+	 * @param [in] AudioQuery : AudioQuery
+	 * @param [in] BaseSpeaker :  基本のStyleID
+	 * @param [in] TargetSpeaker : モーフィングのStyleID
+	 * @param [in] MorphRate :モーフィングの割合
+	 * @param [in] bEnableInterrogativeUpspeak : 疑問文の調整を有効にする
+	 */
+	VOICEVOXUECORE_API virtual void RequestSynthesisMorphing(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId BaseSpeaker, 
+		VoicevoxStyleId TargetSpeaker, float MorphRate, bool bEnableInterrogativeUpspeak) override;
 	
 	//--------------------------------
 	// その他

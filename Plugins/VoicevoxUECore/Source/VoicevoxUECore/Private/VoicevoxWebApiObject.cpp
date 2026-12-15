@@ -34,12 +34,14 @@ void UVoicevoxWebApiObject::Init()
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->ReceiveValidationErrorDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveValidationError);
 		Subsystem->ReceiveParseKanaErrorDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveParseKanaError);
+		Subsystem->ReceiveHttpStatusErrorDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveHttpStatusError);
 		Subsystem->ReceiveAudioQueryDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAudioQuery);
 		Subsystem->ReceiveFrameAudioQueryDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveFrameAudioQuery);
 		Subsystem->ReceiveAccentPhraseDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAccentPhrase);
 		Subsystem->ReceiveAccentPhraseReplaceDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAccentPhraseReplace);
 		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
 		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
+		Subsystem->ReceiveMorphableTargetDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveMorphableTarget);
 		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
 		Subsystem->ReceiveUserDictWordDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDictWord);
 	}
@@ -58,12 +60,14 @@ void UVoicevoxWebApiObject::Shutdown()
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->ReceiveValidationErrorDelegate.Unbind();
 		Subsystem->ReceiveParseKanaErrorDelegate.Unbind();
+		Subsystem->ReceiveHttpStatusErrorDelegate.Unbind();
 		Subsystem->ReceiveAudioQueryDelegate.Unbind();
 		Subsystem->ReceiveFrameAudioQueryDelegate.Unbind();
 		Subsystem->ReceiveAccentPhraseDelegate.Unbind();
 		Subsystem->ReceiveAccentPhraseReplaceDelegate.Unbind();
 		Subsystem->ReceiveSingFrameDelegate.Unbind();
 		Subsystem->ReceiveWavDelegate.Unbind();
+		Subsystem->ReceiveMorphableTargetDelegate.Unbind();
 		Subsystem->ReceiveUserDictDelegate.Unbind();
 		Subsystem->ReceiveUserDictWordDelegate.Unbind();
 	}
@@ -250,6 +254,31 @@ void UVoicevoxWebApiObject::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->RequestFrameSynthesis(FrameAudioQuery, StyleId);
+	}
+}
+
+/**
+ * @brief 指定されたベーススタイルに対してエンジン内の各キャラクターがモーフィング機能を利用可能か取得
+ */
+void UVoicevoxWebApiObject::RequestMorphableTargets(const TArray<int>& StyleIds)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestMorphableTargets(StyleIds);
+	}
+}
+
+/**
+ * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得
+ */
+void UVoicevoxWebApiObject::RequestSynthesisMorphing(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId BaseSpeaker,
+	const VoicevoxStyleId TargetSpeaker, const float MorphRate, const bool bEnableInterrogativeUpspeak)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestSynthesisMorphing(AudioQuery, BaseSpeaker, TargetSpeaker, MorphRate, bEnableInterrogativeUpspeak);
 	}
 }
 

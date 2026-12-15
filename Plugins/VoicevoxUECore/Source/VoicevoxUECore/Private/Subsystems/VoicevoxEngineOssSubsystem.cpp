@@ -44,7 +44,10 @@ void UVoicevoxEngineOssSubsystem::RequestAudioQuery(const VoicevoxStyleId StyleI
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -80,16 +83,16 @@ void UVoicevoxEngineOssSubsystem::RequestAudioQueryFromPreset(const int PresetId
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
 
 /**
  * @brief 楽譜から歌唱音声合成用のクエリを作成する。
- *
- * @param [in] Score  楽譜情報
- * @param [in] StyleId スタイルID(Typeがsingのみ)
  */
 void UVoicevoxEngineOssSubsystem::RequestSingFrameAudioQuery(const FVoicevoxScore Score, const VoicevoxStyleId StyleId)
 {
@@ -118,7 +121,10 @@ void UVoicevoxEngineOssSubsystem::RequestSingFrameAudioQuery(const FVoicevoxScor
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -163,7 +169,10 @@ void UVoicevoxEngineOssSubsystem::RequestAccentPhrases(const VoicevoxStyleId Sty
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -212,7 +221,10 @@ void UVoicevoxEngineOssSubsystem::RequestReplaceMora(const EReplaceType ReplaceT
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 	
@@ -271,7 +283,10 @@ void UVoicevoxEngineOssSubsystem::RequestSingFrame(const ESingFrameType Type, co
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 	
@@ -308,16 +323,16 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& Au
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
 
 /**
  * @brief AudioQueryを音声データに変換する。(キャンセル可能)
- * @param[in] AudioQuery AudioQuery
- * @param[in] StyleId スタイルID
- * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
  */
 void UVoicevoxEngineOssSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
 {
@@ -348,7 +363,10 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisCancellable(const FVoicevoxAud
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -382,9 +400,102 @@ void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudi
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
+}
+
+/**
+ * @brief 指定されたベーススタイルに対してエンジン内の各キャラクターがモーフィング機能を利用可能か取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestMorphableTargets(TArray<int> StyleIds)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT(""));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("core_version=%s"), *CoreVersion);
+	}
+	
+	// JSON値配列を作成
+	TArray<TSharedPtr<FJsonValue>> JsonArray;
+
+	for (const auto& StyleId: StyleIds)
+	{
+		JsonArray.Add(MakeShared<FJsonValueNumber>(StyleId));
+	}
+
+	// 配列を書き出し
+	FString OutputString;
+	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
+	FJsonSerializer::Serialize(JsonArray, Writer);
+
+	Send(VoicevoxWebApi::Morphable_Targets, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveMorphableTargetDelegate.ExecuteIfBound(FVoicevoxJsonObjectConverter::JsonObjectConverterToMorphableTarget(JsonString));
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});
+}
+
+/**
+ * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId BaseSpeaker,
+	const VoicevoxStyleId TargetSpeaker, const float MorphRate, const bool bEnableInterrogativeUpspeak)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("base_speaker=%d&"), BaseSpeaker);
+	QueryString.Appendf(TEXT("target_speaker=%d&"), TargetSpeaker);
+	QueryString.Appendf(TEXT("morph_rate=%f&"), MorphRate);
+	QueryString.Appendf(TEXT("enable_interrogative_upspeak=%s"), bEnableInterrogativeUpspeak ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	FString OutputString;
+	FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(AudioQuery, OutputString);
+	
+	Send(VoicevoxWebApi::Synthesis_Morphing, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
 }
 
 //--------------------------------
@@ -419,7 +530,10 @@ void UVoicevoxEngineOssSubsystem::RequestUserDict()
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -461,7 +575,10 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWord(const FVoicevoxCoreUserDic
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -503,7 +620,10 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordPut(const FGuid& WordUuid, 
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -530,7 +650,10 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordDelete(const FGuid& WordUui
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }
@@ -557,7 +680,10 @@ void UVoicevoxEngineOssSubsystem::RequestImportUserDict(const TMap<FGuid, FVoice
 				break;
 			}
 			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
 				break;
+			}
 		}
 	});
 }

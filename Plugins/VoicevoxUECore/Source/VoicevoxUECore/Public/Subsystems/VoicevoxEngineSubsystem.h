@@ -18,23 +18,27 @@
 
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveValidationErrorNative, FHTTPValidationError);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveParseKanaErrorNative, FParseKanaBadRequestCollapse);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveHttpStatusErrorNative, int);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveAudioQueryNative, FVoicevoxAudioQuery);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveFrameAudioQueryNative, FVoicevoxFrameAudioQuery);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhraseNative,TArray<FVoicevoxAccentPhrase>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTargetNative, FMorphableTarget);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWordNative, FGuid);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveValidationError, FHTTPValidationError, ValidationError);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveParseKanaError, FParseKanaBadRequestCollapse, ParseKanaError);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveHttpStatusError, int, HttpStatus);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAudioQuery, FVoicevoxAudioQuery, AudioQuery);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery, FrameAudioQuery);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>, AccentPhrase);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, EReplaceType, Type, TArray<FVoicevoxAccentPhrase>, AccentPhraseReplace);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, TArray<float>, SingFrame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUserDict, UserDict);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTarget, FMorphableTarget, MorphableTarget);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWord, FGuid, UUID);
 
 //----------------------------------------------------------------
@@ -82,6 +86,9 @@ public:
 	//! 読み仮名パース失敗エラーデリゲート(c++)
 	FReceiveParseKanaErrorNative ReceiveParseKanaErrorNative;
 	
+	//! HTTPステータスエラーデリゲート
+	FReceiveHttpStatusErrorNative ReceiveHttpStatusErrorNative;
+	
 	//! AudioQuery取得デリゲート(c++)
 	FReceiveAudioQueryNative ReceiveAudioQueryNative;
 	
@@ -100,6 +107,9 @@ public:
 	//! Wavファイル取得デリゲート(c++)
 	FReceiveWavNative ReceiveWavNative;
 	
+	//! 
+	FReceiveMorphableTargetNative ReceiveMorphableTargetNative;
+	
 	//! ユーザー辞書登録一覧取得デリゲート(c++)
 	FReceiveUserDictNative ReceiveUserDictNative;
 	
@@ -117,6 +127,10 @@ public:
 	//! 読み仮名パース失敗エラーデリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveParseKanaError ReceiveParseKanaError;
+	
+	//! HTTPステータスエラーデリゲート
+	UPROPERTY(BlueprintAssignable)
+	FReceiveHttpStatusError ReceiveHttpStatusError;
 	
 	//! AudioQuery取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -137,6 +151,10 @@ public:
 	//! フレームごとのパラメーター取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveSingFrame ReceiveSingFrame;
+	
+	//! 
+	UPROPERTY(BlueprintAssignable)
+	FReceiveMorphableTarget ReceiveMorphableTarget;
 	
 	//! ユーザー辞書登録一覧取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -293,6 +311,24 @@ public:
 	 */
 	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId) const;
 	
+	/**
+	 * @brief 指定されたベーススタイルに対してエンジン内の各キャラクターがモーフィング機能を利用可能か取得
+	 * @param [in] StyleIds ベーススタイルIDのリスト
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestMorphableTargets"))	
+	void RequestMorphableTargets(const TArray<int>& StyleIds) const;	
+	
+	/**
+	 * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得
+	 * @param [in] AudioQuery : AudioQuery
+	 * @param [in] BaseSpeaker :  基本のStyleID
+	 * @param [in] TargetSpeaker : モーフィングのStyleID
+	 * @param [in] MorphRate :モーフィングの割合
+	 * @param [in] bEnableInterrogativeUpspeak : 疑問文の調整を有効にする
+	 */
+	void RequestSynthesisMorphing(const FVoicevoxAudioQuery& AudioQuery, int BaseSpeaker, 
+		int TargetSpeaker, float MorphRate, bool bEnableInterrogativeUpspeak) const;
+	
 	//--------------------------------
 	// その他
 	//--------------------------------
@@ -381,6 +417,13 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveParseKanaError(FParseKanaBadRequestCollapse Error);
+	
+	/**
+	 * @brief HTTPステータスエラー受信コールバック関数
+	 * @param HttpStatusCode
+	 */
+	UFUNCTION()
+	void OnReceiveHttpStatusError(int HttpStatusCode);
 
 	/**
 	 * @brief AudioQuery受信コールバック関数
@@ -425,6 +468,13 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveWav(TArray<uint8> WavData);
+
+	/**
+	 * @brief
+	 * @param MorphableTarget 
+	 */
+	UFUNCTION()
+	void OnReceiveMorphableTarget(FMorphableTarget MorphableTarget);
 	
 	/**
 	 * @brief ユーザー辞書登録一覧受信コールバック関数

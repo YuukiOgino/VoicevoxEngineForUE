@@ -614,6 +614,34 @@ struct FValidationError
 };
 
 /**
+ * @struct FMorphableTarget
+ * @brief モーフィング可能情報の構造体
+ */
+USTRUCT(BlueprintType)
+struct FAdditionalProperties
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! 指定したキャラクターに対してモーフィングの可否
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TMap<int, bool> Is_MorphableCollapse;
+};
+
+/**
+ * @struct FMorphableTarget
+ * @brief モーフィング可能情報の構造体
+ */
+USTRUCT(BlueprintType)
+struct FMorphableTarget
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! モーフィング相手としての情報。
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FAdditionalProperties> AdditionalProperties;
+};
+
+/**
  * @struct FHTTPValidationError
  * @brief バリデーションエラー一覧の構造体
  */

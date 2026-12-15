@@ -116,6 +116,13 @@ public:
 	static FString RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict);
 	
 	/**
+	 * @brief VOICEVOXから受信したモーフィング相手としての情報のJSONを変換する
+	 * @param [in] JsonString : モーフィング相手としての情報のJSON
+	 * @retun FMorphableTarget
+	 */
+	static FMorphableTarget JsonObjectConverterToMorphableTarget(const FString& JsonString);
+	
+	/**
 	 * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
 	 * @param [in] JsonString : ValidationErrorのJSON
 	 * @retun ValidationError

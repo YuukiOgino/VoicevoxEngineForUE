@@ -447,6 +447,22 @@ FString FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonStrin
 }
 
 /**
+ * @brief VOICEVOXから受信したモーフィング相手としての情報のJSONを変換する
+ * @param [in] JsonString : モーフィング相手としての情報のJSON
+ * @retun FMorphableTarget
+ */
+FMorphableTarget FVoicevoxJsonObjectConverter::JsonObjectConverterToMorphableTarget(const FString& JsonString)
+{
+	FMorphableTarget MorphableTarget{};
+	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
+	if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
+	{
+	}
+	
+	return MorphableTarget;
+}
+
+/**
  * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
  */
 FHTTPValidationError FVoicevoxJsonObjectConverter::JsonObjectConverterToValidationError(const FString& JsonString)

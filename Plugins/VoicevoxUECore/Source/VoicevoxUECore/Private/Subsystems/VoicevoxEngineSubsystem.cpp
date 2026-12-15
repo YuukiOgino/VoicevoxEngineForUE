@@ -157,6 +157,23 @@ void UVoicevoxEngineSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQu
 	WebInstance->RequestFrameSynthesis(FrameAudioQuery, StyleId);
 }
 
+/**
+ * @brief 指定されたベーススタイルに対してエンジン内の各キャラクターがモーフィング機能を利用可能か取得
+ */
+void UVoicevoxEngineSubsystem::RequestMorphableTargets(const TArray<int>& StyleIds) const
+{
+	WebInstance->RequestMorphableTargets(StyleIds);
+}
+
+/**
+ * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得
+ */
+void UVoicevoxEngineSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuery& AudioQuery, const int BaseSpeaker,
+	const int TargetSpeaker, const float MorphRate, const bool bEnableInterrogativeUpspeak) const
+{
+	WebInstance->RequestSynthesisMorphing(AudioQuery, BaseSpeaker, TargetSpeaker, MorphRate, bEnableInterrogativeUpspeak);
+}
+
 //--------------------------------
 // その他
 //--------------------------------
@@ -256,6 +273,15 @@ void UVoicevoxEngineSubsystem::OnReceiveParseKanaError(FParseKanaBadRequestColla
 }
 
 /**
+ * @brief HTTPステータスエラー受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveHttpStatusError(int HttpStatusCode)
+{
+	ReceiveHttpStatusErrorNative.Broadcast(HttpStatusCode);
+	ReceiveHttpStatusError.Broadcast(HttpStatusCode);
+}
+
+/**
  * @brief AudioQuery受信コールバック関数
  */
 void UVoicevoxEngineSubsystem::OnReceiveAudioQuery(FVoicevoxAudioQuery AudioQuery)
@@ -307,6 +333,15 @@ void UVoicevoxEngineSubsystem::OnReceiveSingFrame(ESingFrameType Type, TArray<fl
 void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
 {
 	ReceiveWavNative.Broadcast(WavData);
+}
+
+/**
+ * @brief
+ */
+void UVoicevoxEngineSubsystem::OnReceiveMorphableTarget(FMorphableTarget MorphableTarget)
+{
+	ReceiveMorphableTargetNative.Broadcast(MorphableTarget);
+	ReceiveMorphableTarget.Broadcast(MorphableTarget);
 }
 
 /**

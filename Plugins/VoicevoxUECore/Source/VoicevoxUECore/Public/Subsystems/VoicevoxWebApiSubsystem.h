@@ -241,6 +241,22 @@ public:
 	 * @param [in] StyleId スタイルID
 	 */
 	virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) {}
+
+	/**
+	 * @brief 指定されたベーススタイルに対してエンジン内の各キャラクターがモーフィング機能を利用可能か取得
+	 * @param [in] StyleIds ベーススタイルIDのリスト
+	 */
+	virtual void RequestMorphableTargets(TArray<int> StyleIds) {}
+
+	/**
+	 * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得
+	 * @param [in] AudioQuery : AudioQuery
+	 * @param [in] BaseSpeaker :  基本のStyleID
+	 * @param [in] TargetSpeaker : モーフィングのStyleID
+	 * @param [in] MorphRate :モーフィングの割合
+	 * @param [in] bEnableInterrogativeUpspeak : 疑問文の調整を有効にする
+	 */
+	virtual void RequestSynthesisMorphing(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId BaseSpeaker, VoicevoxStyleId TargetSpeaker, float MorphRate, bool bEnableInterrogativeUpspeak) {}
 	
 	//--------------------------------
 	// その他

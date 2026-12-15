@@ -391,10 +391,10 @@ public:
 	
 	/**
 	 * @brief WebAPIで音声合成を行う(Blueprint公開ノード)
-	 * @param[in] WorldContextObject
-	 * @param[in] StyleId							スタイルID
-	 * @param[in] AudioQuery						AudioQuery構造体
-	 * @param[in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
+	 * @param [in] WorldContextObject
+	 * @param [in] StyleId							スタイルID
+	 * @param [in] AudioQuery						AudioQuery構造体
+	 * @param [in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
 	 */
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxWepApiSynthesisTask* RequestSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak);
@@ -411,12 +411,25 @@ public:
 	/**
 	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
-	 * @param[in] AudioQuery AudioQuery
-	 * @param[in] StyleId スタイルID
-	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 * @param [in] AudioQuery AudioQuery
+	 * @param [in] StyleId スタイルID
+	 * @param [in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
 	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisCancellable", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject", DeprecatedFunction, DeprecationMessage = "C APIに対応してないため非推奨"))	
 	static UVoicevoxWepApiSynthesisTask* RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak);
+	
+	/**
+	 * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
+	 * @param [in] WorldContextObject
+	 * @param [in] AudioQuery : AudioQuery
+	 * @param [in] BaseSpeaker :  基本のStyleID
+	 * @param [in] TargetSpeaker : モーフィングのStyleID
+	 * @param [in] MorphRate :モーフィングの割合
+	 * @param [in] bEnableInterrogativeUpspeak : 疑問文の調整を有効にする
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisMorphing", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxWepApiSynthesisTask* RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int BaseSpeaker, 
+		int TargetSpeaker, float MorphRate, bool bEnableInterrogativeUpspeak);
 	
 	//! リクエスト種類
 	int32 RequestType = 0;
@@ -426,6 +439,12 @@ public:
 	
 	//! AudioQuery
 	FVoicevoxAudioQuery AudioQuery;
+	
+	//! モーフィングのStyleID
+	int TargetSpeaker;
+	
+	//! モーフィングの割合
+	float MorphRate;
 	
 	//! 疑問文の調整を有効
 	bool bEnableInterrogativeUpspeak = true;
@@ -438,6 +457,9 @@ public:
 	
 	//! 受信失敗ハンドル
 	FDelegateHandle OnFailureHandle;
+	
+	//! HTTPステータスエラーハンドル
+	FDelegateHandle OnHttpErrorHandle;
 	
 	/**
 	 * @brief デリゲートがバインドされた後、アクションをトリガーするために呼び出される
