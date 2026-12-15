@@ -73,7 +73,7 @@ public:
 	//! ユーザー辞書登録一覧取得デリゲート
 	ReceiveUserDict ReceiveUserDictDelegate;
 	
-	//! 
+	//! ユーザー辞書登録完了デリゲート
 	ReceiveUserDictWord ReceiveUserDictWordDelegate;
 	
 protected:

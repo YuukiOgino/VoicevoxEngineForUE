@@ -100,10 +100,10 @@ public:
 	//! Wavファイル取得デリゲート(c++)
 	FReceiveWavNative ReceiveWavNative;
 	
-	//! 
+	//! ユーザー辞書登録一覧取得デリゲート(c++)
 	FReceiveUserDictNative ReceiveUserDictNative;
 	
-	//! 
+	//! ユーザー辞書登録完了デリゲート(c++)
 	FReceiveUserDictWordNative ReceiveUserDictWordNative;
 	
 	//--------------
@@ -138,11 +138,11 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FReceiveSingFrame ReceiveSingFrame;
 	
-	//! 
+	//! ユーザー辞書登録一覧取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveUserDict ReceiveUserDict;
 	
-	//! 
+	//! ユーザー辞書登録完了デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveUserDictWord ReceiveUserDictWord;
 	
