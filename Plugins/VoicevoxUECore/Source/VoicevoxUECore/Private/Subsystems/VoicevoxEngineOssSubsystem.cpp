@@ -469,7 +469,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordPut(const FGuid& WordUuid, 
 	
 	const FString UUID = WordUuid.ToString(EGuidFormats::DigitsWithHyphensLower);
 	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("/%s?"), *FPlatformHttp::UrlEncode(UUID));
+	QueryString.Appendf(TEXT("%s?"), *FPlatformHttp::UrlEncode(UUID));
 	QueryString.Appendf(TEXT("surface=%s&"), *FPlatformHttp::UrlEncode(Word.Surface));
 	QueryString.Appendf(TEXT("pronunciation=%s&"), *FPlatformHttp::UrlEncode(Word.Pronunciation));
 	QueryString.Appendf(TEXT("accent_type=%d&"), Word.AccentType);
@@ -503,7 +503,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordDelete(const FGuid& WordUui
 {
 	const FString UUID = WordUuid.ToString(EGuidFormats::DigitsWithHyphensLower);
 	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("/%s"), *UUID);
+	QueryString.Appendf(TEXT("%s"), *UUID);
 	Send(VoicevoxWebApi::User_Dict_Word_Delete, EVoicevoxRequestVerb::DELETE, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
