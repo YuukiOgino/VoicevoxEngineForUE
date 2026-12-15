@@ -17,7 +17,7 @@
  * @classs UVoicevoxUserDictWord
  * @brief Voicevoxのユーザー辞書を保存するためのクラス
  */
-UCLASS()
+UCLASS(HideCategories=Object, BlueprintType, EditInlineNew)
 class VOICEVOXUECORE_API UVoicevoxUserDictWord : public UObject
 {
 	GENERATED_BODY()
