@@ -300,7 +300,7 @@ public:
 	/**
 	 * @brief ポータルページを返す。
 	 */
-	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestPortalPage"))	
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestPortalPage"))	
 	void RequestPortalPage() const;		
 	
 	//--------------------------------
@@ -343,7 +343,7 @@ public:
 	 * @param [in] UserDict ユーザー辞書
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
-	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestImportUserDict"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestImportUserDict"))
 	void RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const;
 	
 	//--------------------------------
@@ -353,8 +353,16 @@ public:
 	/**
 	 * @brief 設定ページを取得する。
 	 */
-	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSetting"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSetting"))
 	void RequestSetting() const;
+	
+	/**
+	 * @brief 設定を更新する。
+	 * @param [in] Mode : CORSの許可モード
+	 * @param [in] AllowOrigin : 許可するオリジンを指定。スペースで区切ることで複数指定可。
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSettingPost"))	
+	void RequestSettingPost(EVoicevoxCorsPolicyMode Mode, const FString& AllowOrigin) const;	
 	
 	//--------------------------------
 	// 通信からのコールバック関数

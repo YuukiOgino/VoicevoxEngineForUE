@@ -538,7 +538,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordDelete(const FGuid& WordUui
 /**
  * @brief ユーザー辞書をインポートする。
  */
-void UVoicevoxEngineOssSubsystem::RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride)
+void UVoicevoxEngineOssSubsystem::RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride)
 {
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("override=%s"), bOverride ? TEXT("true") : TEXT("false"));
@@ -572,6 +572,33 @@ void UVoicevoxEngineOssSubsystem::RequestImportUserDict(TMap<FGuid, FVoicevoxReg
 void UVoicevoxEngineOssSubsystem::RequestSetting()
 {
 	LaunchURL(VoicevoxWebApi::Setting_Get);
+}
+
+/**
+ * @brief 設定を更新する。
+ */
+void UVoicevoxEngineOssSubsystem::RequestSettingPost(const EVoicevoxCorsPolicyMode Mode, const FString AllowOrigin)
+{
+	FStringBuilderBase BodyString;
+	BodyString.Appendf(TEXT("cors_policy_mode=%s"), Mode == EVoicevoxCorsPolicyMode::All ? TEXT("all") : TEXT("localapps"));
+	BodyString.Appendf(TEXT("&allow_origin=%s"), *AllowOrigin);
+	Send(VoicevoxWebApi::Setting_Post, EVoicevoxRequestVerb::POST, TEXT(""), BodyString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 204:
+			{
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
 }
 
 //--------------------------------	

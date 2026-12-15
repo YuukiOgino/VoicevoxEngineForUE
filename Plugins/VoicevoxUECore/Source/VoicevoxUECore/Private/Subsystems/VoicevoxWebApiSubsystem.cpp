@@ -91,7 +91,15 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 	// Bodyがあれば含める
 	if (!Body.IsEmpty())
 	{
-		Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+		if (Api == VoicevoxWebApi::Setting_Post)
+		{
+			Request->SetHeader(TEXT("Content-Type"), TEXT("application/x-www-form-urlencoded"));
+		}
+		else
+		{
+			Request->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+		}
+		
 		Request->SetContentAsString(Body);
 	}
 	

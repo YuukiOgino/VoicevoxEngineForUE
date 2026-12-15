@@ -119,6 +119,17 @@ enum class EVoicevoxRequestVerb : uint8
 	DELETE,
 };
 
+/**
+ * @enum EVoicevoxCorsPolicyMode
+ * @brief CORSの許可モード設定Enum
+ */
+UENUM(BlueprintType)
+enum class EVoicevoxCorsPolicyMode : uint8
+{
+	All,
+	Localapps
+};
+
 //------------------------------------------------------------------------
 // struct
 //------------------------------------------------------------------------

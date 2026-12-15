@@ -241,6 +241,13 @@ public:
 	 */
 	VOICEVOXUECORE_API virtual void RequestSetting() override;
 	
+	/**
+	 * @brief 設定を更新する。
+	 * @param [in] Mode : CORSの許可モード
+	 * @param [in] AllowOrigin : 許可するオリジンを指定。スペースで区切ることで複数指定可。
+	 */
+	VOICEVOXUECORE_API virtual void RequestSettingPost(EVoicevoxCorsPolicyMode Mode, FString AllowOrigin) override;
+	
 	//--------------------------------
 	// VOICEVOX Engine Property関連
 	//--------------------------------

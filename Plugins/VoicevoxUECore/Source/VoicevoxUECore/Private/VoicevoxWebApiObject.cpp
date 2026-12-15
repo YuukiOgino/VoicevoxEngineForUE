@@ -350,3 +350,15 @@ void UVoicevoxWebApiObject::RequestSetting()
 		Subsystem->RequestSetting();
 	}
 }
+
+/**
+ * @brief 設定を更新する。
+ */
+void UVoicevoxWebApiObject::RequestSettingPost(const EVoicevoxCorsPolicyMode Mode, const FString& AllowOrigin)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestSettingPost(Mode, AllowOrigin);
+	}
+}

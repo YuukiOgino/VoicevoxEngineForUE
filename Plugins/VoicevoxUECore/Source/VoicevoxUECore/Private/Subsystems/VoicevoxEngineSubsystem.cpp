@@ -225,6 +225,14 @@ void UVoicevoxEngineSubsystem::RequestSetting() const
 	WebInstance->RequestSetting();
 }
 
+/**
+ * @brief 設定を更新する。
+ */
+void UVoicevoxEngineSubsystem::RequestSettingPost(EVoicevoxCorsPolicyMode Mode, const FString& AllowOrigin) const
+{
+	WebInstance->RequestSettingPost(Mode, AllowOrigin);
+}
+
 //--------------------------------
 // 通信からのコールバック関数
 //--------------------------------

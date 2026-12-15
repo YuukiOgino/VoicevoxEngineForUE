@@ -298,6 +298,13 @@ public:
 	 */
 	virtual void RequestSetting() {}
 	
+	/**
+	 * @brief 設定を更新する。
+	 * @param [in] Mode : CORSの許可モード
+	 * @param [in] AllowOrigin : 許可するオリジンを指定。スペースで区切ることで複数指定可。
+	 */
+	virtual void RequestSettingPost(EVoicevoxCorsPolicyMode Mode, FString AllowOrigin) {}
+	
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);
