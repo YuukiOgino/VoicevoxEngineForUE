@@ -41,6 +41,7 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
 		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
 		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
+		Subsystem->ReceiveUserDictWordDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDictWord);
 	}
 }
 
@@ -64,6 +65,7 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveSingFrameDelegate.Unbind();
 		Subsystem->ReceiveWavDelegate.Unbind();
 		Subsystem->ReceiveUserDictDelegate.Unbind();
+		Subsystem->ReceiveUserDictWordDelegate.Unbind();
 	}
 }
 
@@ -270,36 +272,36 @@ void UVoicevoxWebApiObject::RequestUserDict()
 /**
  * @brief ユーザー辞書に単語を追加する。
  */
-void UVoicevoxWebApiObject::UserDictAddWord(const FVoicevoxCoreUserDictWord& Word)
+void UVoicevoxWebApiObject::RequestUserDictWord(const FVoicevoxCoreUserDictWord& Word)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->UserDictAddWord(Word);
+		Subsystem->RequestUserDictWord(Word);
 	}
 }
 	
 /**
  * @brief ユーザー辞書の単語を更新する。
  */
-void UVoicevoxWebApiObject::UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord& Word)
+void UVoicevoxWebApiObject::RequestUserDictWordPut(const FGuid& WordUuid, const FVoicevoxCoreUserDictWord& Word)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->UserDictUpdateWord(WordUuid, Word);
+		Subsystem->RequestUserDictWordPut(WordUuid, Word);
 	}
 }
 
 /**
  * @brief ユーザー辞書から単語を削除する。
  */
-void UVoicevoxWebApiObject::UserDictRemoveWord(const TArray<uint8_t>& WordUuid)
+void UVoicevoxWebApiObject::RequestUserDictWordDelete(const FGuid& WordUuid)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->UserDictRemoveWord(WordUuid);
+		Subsystem->RequestUserDictWordDelete(WordUuid);
 	}
 }
 	
@@ -308,11 +310,11 @@ void UVoicevoxWebApiObject::UserDictRemoveWord(const TArray<uint8_t>& WordUuid)
  * @param [in] UserDict ユーザー辞書
  * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
  */
-void UVoicevoxWebApiObject::UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride)
+void UVoicevoxWebApiObject::RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->UserDictImport(UserDict, bOverride);
+		Subsystem->RequestImportUserDict(UserDict, bOverride);
 	}
 }

@@ -425,6 +425,24 @@ TMap<FGuid, FVoicevoxRegisteredUserDictWord> FVoicevoxJsonObjectConverter::JsonO
 	return Result;
 }
 
+FString FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict)
+{
+	FString OutputString;
+	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
+	const TSharedRef<FJsonObject> Obj = MakeShared<FJsonObject>();
+	TArray<TSharedPtr<FJsonValue>> NoteJsonArray;
+	
+	for (const TPair<FGuid, FVoicevoxRegisteredUserDictWord>& Pair : UserDict)
+	{
+		TSharedPtr<FJsonObject> EntryObj = FJsonObjectConverter::UStructToJsonObject( Pair.Value);
+		Obj->SetObjectField(Pair.Key.ToString(EGuidFormats::DigitsWithHyphensLower), EntryObj);
+	}
+	
+	FJsonSerializer::Serialize(Obj, Writer);
+	
+	return OutputString;
+}
+
 /**
  * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
  */

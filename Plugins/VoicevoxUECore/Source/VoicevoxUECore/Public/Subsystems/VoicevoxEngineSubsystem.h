@@ -25,6 +25,7 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplace
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWordNative, FGuid);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveValidationError, FHTTPValidationError, ValidationError);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveParseKanaError, FParseKanaBadRequestCollapse, ParseKanaError);
@@ -34,6 +35,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhrase,TArray<FVoicevo
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, EReplaceType, Type, TArray<FVoicevoxAccentPhrase>, AccentPhraseReplace);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, TArray<float>, SingFrame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUserDict, UserDict);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWord, FGuid, UUID);
 
 //----------------------------------------------------------------
 // class
@@ -98,7 +100,11 @@ public:
 	//! Wavファイル取得デリゲート(c++)
 	FReceiveWavNative ReceiveWavNative;
 	
+	//! 
 	FReceiveUserDictNative ReceiveUserDictNative;
+	
+	//! 
+	FReceiveUserDictWordNative ReceiveUserDictWordNative;
 	
 	//--------------
 	// blueprint
@@ -132,8 +138,13 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FReceiveSingFrame ReceiveSingFrame;
 	
+	//! 
 	UPROPERTY(BlueprintAssignable)
 	FReceiveUserDict ReceiveUserDict;
+	
+	//! 
+	UPROPERTY(BlueprintAssignable)
+	FReceiveUserDictWord ReceiveUserDictWord;
 	
 	//----------------------------------------------------------------
 	// Function
@@ -171,7 +182,7 @@ public:
 	 * @param NewBaseUrl : 接続先のURL
 	 * @param EngineName : 更新するプラグイン名
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetBaseUrl"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetBaseUrl"))
 	void SetBaseUrl(const FString& NewBaseUrl, const FString& EngineName) const;
 	
 	/**
@@ -179,14 +190,14 @@ public:
 	 * @param Version : 使用するVOICEVOX COREバージョン（デフォルトは空欄「サーバー側のデフォルト使用」）
 	 * @param EngineName : 更新するプラグイン名
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetVoicevoxCoreVersion"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetVoicevoxCoreVersion"))
 	void SetCoreVersion(const FString& Version, const FString& EngineName) const;
 	
 	/**
 	 * @brief タイムアウト秒数をセットする
 	 * @param Secs  : タイムアウト秒数（デフォルトは120秒）
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetTimeOut"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSetTimeOut"))
 	void SetTimeOut(const float Secs) const;	
 	
 	//--------------------------------
@@ -199,7 +210,7 @@ public:
 	 * @param[in] Message 音声データに変換するtextデータ
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQuery"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQuery"))
 	void RequestAudioQuery(int StyleId, const FString& Message, bool bEnableKatakanaEnglish=true) const;
 	
 	/**
@@ -208,7 +219,7 @@ public:
 	 * @param[in] Message 音声データに変換するtextデータ
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQueryFromPreset"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAudioQueryFromPreset"))
 	void RequestAudioQueryFromPreset(int PresetId, const FString& Message, bool bEnableKatakanaEnglish=true) const;
 	
 	/**
@@ -217,7 +228,7 @@ public:
 	 * @param [in] Score  楽譜情報
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrameAudioQuery"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrameAudioQuery"))
 	void RequestSingFrameAudioQuery(const FVoicevoxScore& Score, int StyleId) const;
 	
 	//--------------------------------
@@ -231,7 +242,7 @@ public:
 	 * @param [in] bKana AquesTalk形式のkanaとしてテキストを解釈する
 	 * @param[in] bEnableKatakanaEnglish 辞書に登録されていない英単語を自然にカタカナ読みするか。 
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAccentPhrases"))	
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAccentPhrases"))	
 	void RequestAccentPhrases(int StyleId, const FString& Text, bool bKana, bool bEnableKatakanaEnglish=true) const;
 	
 	/**
@@ -240,7 +251,7 @@ public:
 	 * @param [in] AccentPhrases AccentPhraseの配列
 	 * @param [in] StyleId スタイルID
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestReplaceMora"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestReplaceMora"))
 	void RequestReplaceMora(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, int StyleId) const;
 	
 	/**
@@ -251,7 +262,7 @@ public:
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
 	 * @param [in] StyleId スタイルID(Typeがsingのみ)
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrame"))	
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingFrame"))	
 	void RequestSingFrame(ESingFrameType Type, const FVoicevoxScore& Score, const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId) const;
 	
 	//--------------------------------
@@ -289,7 +300,7 @@ public:
 	/**
 	 * @brief ユーザー辞書に登録されている単語の一覧を取得する。
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDict"))
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDict"))
 	void RequestUserDict() const;
 	
 	/**
@@ -297,7 +308,8 @@ public:
 	 *
 	 * @param [in] Word 追加する単語
 	 */
-	 void UserDictAddWord(const FVoicevoxCoreUserDictWord& Word) const;
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDictWord"))
+	void RequestUserDictWord(const FVoicevoxCoreUserDictWord& Word) const;
 	
 	/**
 	 * @brief ユーザー辞書の単語を更新する。
@@ -305,21 +317,24 @@ public:
 	 * @param [in] WordUuid 更新する単語のUUID
 	 * @param [in] Word 新しい単語のデータ
 	 */
-	void UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) const;
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDictWordPut"))
+	void RequestUserDictWordPut(const FGuid& WordUuid, const FVoicevoxCoreUserDictWord& Word) const;
 
 	/**
 	 * @brief ユーザー辞書から単語を削除する。
 	 *
 	 * @param [in] WordUuid 削除する単語のUUID
 	 */
-	void UserDictRemoveWord(const TArray<uint8_t>& WordUuid) const;
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUserDictWordDelete"))
+	void RequestUserDictWordDelete(const FGuid& WordUuid) const;
 	
 	/**
 	 * @brief ユーザー辞書をインポートする。
 	 * @param [in] UserDict ユーザー辞書
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
-	void UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const;
+	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestImportUserDict"))
+	void RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const;
 	
 	//--------------------------------
 	// 通信からのコールバック関数
@@ -383,7 +398,18 @@ public:
 	UFUNCTION()
 	void OnReceiveWav(TArray<uint8> WavData);
 	
+	/**
+	 * @brief ユーザー辞書登録一覧受信コールバック関数
+	 * @param Dict 
+	 */
 	UFUNCTION()
 	void OnReceiveUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> Dict);
+	
+	/**
+	 * @brief ユーザー辞書登録一覧受信コールバック関数
+	 * @param UUID 
+	 */
+	UFUNCTION()
+	void OnReceiveUserDictWord(FGuid UUID);
 
 };

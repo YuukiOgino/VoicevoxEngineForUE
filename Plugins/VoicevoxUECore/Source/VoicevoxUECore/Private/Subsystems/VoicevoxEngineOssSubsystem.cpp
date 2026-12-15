@@ -415,7 +415,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDict()
 /**
  * @brief ユーザー辞書に単語を追加する。
  */
-void UVoicevoxEngineOssSubsystem::UserDictAddWord(const FVoicevoxCoreUserDictWord Word) 
+void UVoicevoxEngineOssSubsystem::RequestUserDictWord(const FVoicevoxCoreUserDictWord Word) 
 {
 	static const TCHAR* Names[] = {
 		TEXT("PROPER_NOUN"),
@@ -439,8 +439,8 @@ void UVoicevoxEngineOssSubsystem::UserDictAddWord(const FVoicevoxCoreUserDictWor
 		{
 			case 200:
 			{
-				const TMap<FGuid, FVoicevoxRegisteredUserDictWord> Map = FVoicevoxJsonObjectConverter::JsonObjectConverterToRegisteredUserDictWord(JsonString);
-				ReceiveUserDictDelegate.ExecuteIfBound(Map);
+				const FString UUID = JsonString.Replace(TEXT("\""), TEXT(""));
+				ReceiveUserDictWordDelegate.ExecuteIfBound(FGuid(UUID));
 				break;
 			}
 			case 422:
@@ -457,7 +457,7 @@ void UVoicevoxEngineOssSubsystem::UserDictAddWord(const FVoicevoxCoreUserDictWor
 /**
  * @brief ユーザー辞書の単語を更新する。
  */
-void UVoicevoxEngineOssSubsystem::UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) 
+void UVoicevoxEngineOssSubsystem::RequestUserDictWordPut(const FGuid& WordUuid, const FVoicevoxCoreUserDictWord Word) 
 {
 	static const TCHAR* Names[] = {
 		TEXT("PROPER_NOUN"),
@@ -466,12 +466,10 @@ void UVoicevoxEngineOssSubsystem::UserDictUpdateWord(const TArray<uint8_t>& Word
 		TEXT("ADJECTIVE"),
 		TEXT("SUFFIX"),
 	};
-
-	const FUTF8ToTCHAR Converted(reinterpret_cast<const ANSICHAR*>(WordUuid.GetData()), WordUuid.Num());
-	const FString Result = FString(Converted.Length(), Converted.Get());
 	
+	const FString UUID = WordUuid.ToString(EGuidFormats::DigitsWithHyphensLower);
 	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("/%s?"), *FPlatformHttp::UrlEncode(Result));
+	QueryString.Appendf(TEXT("/%s?"), *FPlatformHttp::UrlEncode(UUID));
 	QueryString.Appendf(TEXT("surface=%s&"), *FPlatformHttp::UrlEncode(Word.Surface));
 	QueryString.Appendf(TEXT("pronunciation=%s&"), *FPlatformHttp::UrlEncode(Word.Pronunciation));
 	QueryString.Appendf(TEXT("accent_type=%d&"), Word.AccentType);
@@ -501,20 +499,17 @@ void UVoicevoxEngineOssSubsystem::UserDictUpdateWord(const TArray<uint8_t>& Word
 /**
  * @brief ユーザー辞書から単語を削除する。
  */
-void UVoicevoxEngineOssSubsystem::UserDictRemoveWord(const TArray<uint8_t>& WordUuid) 
+void UVoicevoxEngineOssSubsystem::RequestUserDictWordDelete(const FGuid& WordUuid) 
 {
-	const FUTF8ToTCHAR Converted(reinterpret_cast<const ANSICHAR*>(WordUuid.GetData()), WordUuid.Num());
-	const FString Result = FString(Converted.Length(), Converted.Get());
-	
+	const FString UUID = WordUuid.ToString(EGuidFormats::DigitsWithHyphensLower);
 	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("/%s"), *FPlatformHttp::UrlEncode(Result));
+	QueryString.Appendf(TEXT("/%s"), *UUID);
 	Send(VoicevoxWebApi::User_Dict_Word_Delete, EVoicevoxRequestVerb::DELETE, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
 			case 204:
 			{
-				
 				break;
 			}
 			case 422:
@@ -531,8 +526,28 @@ void UVoicevoxEngineOssSubsystem::UserDictRemoveWord(const TArray<uint8_t>& Word
 /**
  * @brief ユーザー辞書をインポートする。
  */
-void UVoicevoxEngineOssSubsystem::UserDictImport(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride)
+void UVoicevoxEngineOssSubsystem::RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride)
 {
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("override=%s"), bOverride ? TEXT("true") : TEXT("false"));
+	const FString OutputJson = FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonString(UserDict);
+	Send(VoicevoxWebApi::Import_User_Dict, EVoicevoxRequestVerb::PUT, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 204:
+			{
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+				break;
+		}
+	});
 }
 
 //--------------------------------	

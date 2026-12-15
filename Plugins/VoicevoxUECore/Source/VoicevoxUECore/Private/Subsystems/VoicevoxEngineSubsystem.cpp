@@ -6,6 +6,8 @@
  */
 #include "Subsystems/VoicevoxEngineSubsystem.h"
 
+#include "Utilities/VoicevoxUserDictUUIDConverter.h"
+
 //--------------------------------
 // override
 //--------------------------------
@@ -170,33 +172,33 @@ void UVoicevoxEngineSubsystem::RequestUserDict() const
 /**
  * @brief ユーザー辞書に単語を追加する。
  */
-void UVoicevoxEngineSubsystem::UserDictAddWord(const FVoicevoxCoreUserDictWord& Word) const
+void UVoicevoxEngineSubsystem::RequestUserDictWord(const FVoicevoxCoreUserDictWord& Word) const
 {
-	WebInstance->UserDictAddWord(Word);
+	WebInstance->RequestUserDictWord(Word);
 }
 	
 /**
  * @brief ユーザー辞書の単語を更新する。
  */
-void UVoicevoxEngineSubsystem::UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) const
+void UVoicevoxEngineSubsystem::RequestUserDictWordPut(const FGuid& WordUuid, const FVoicevoxCoreUserDictWord& Word) const
 {
-	WebInstance->UserDictUpdateWord(WordUuid, Word);
+	WebInstance->RequestUserDictWordPut(WordUuid, Word);
 }
 
 /**
  * @brief ユーザー辞書から単語を削除する。
  */
-void UVoicevoxEngineSubsystem::UserDictRemoveWord(const TArray<uint8_t>& WordUuid) const
+void UVoicevoxEngineSubsystem::RequestUserDictWordDelete(const FGuid& WordUuid) const
 {
-	WebInstance->UserDictRemoveWord(WordUuid);
+	WebInstance->RequestUserDictWordDelete(WordUuid);
 }
 	
 /**
  * @brief ユーザー辞書をインポートする。
  */
-void UVoicevoxEngineSubsystem::UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const
+void UVoicevoxEngineSubsystem::RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const
 {
-	WebInstance->UserDictImport(UserDict, bOverride);
+	WebInstance->RequestImportUserDict(UserDict, bOverride);
 }
 
 //--------------------------------
@@ -275,6 +277,9 @@ void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
 	ReceiveWavNative.Broadcast(WavData);
 }
 
+/**
+ * @brief ユーザー辞書登録一覧受信コールバック関数
+ */
 void UVoicevoxEngineSubsystem::OnReceiveUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> Dict)
 {
 	ReceiveUserDictNative.Broadcast(Dict);
@@ -282,4 +287,13 @@ void UVoicevoxEngineSubsystem::OnReceiveUserDict(TMap<FGuid, FVoicevoxRegistered
 	FVoicevoxReceiveUserDict UserDict;
 	UserDict.UserDict = Dict;
 	ReceiveUserDict.Broadcast(UserDict);
+}
+
+/**
+ * @brief ユーザー辞書登録一覧受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveUserDictWord(FGuid UUID)
+{
+	ReceiveUserDictWordNative.Broadcast(UUID);
+	ReceiveUserDictWord.Broadcast(UUID);
 }

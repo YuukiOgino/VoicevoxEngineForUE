@@ -108,6 +108,8 @@ public:
 	 */
 	static TMap<FGuid, FVoicevoxRegisteredUserDictWord> JsonObjectConverterToRegisteredUserDictWord(const FString& JsonString);
 	
+	static FString RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict);
+	
 	/**
 	 * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
 	 * @param [in] JsonString : ValidationErrorのJSON

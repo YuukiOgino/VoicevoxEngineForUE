@@ -179,7 +179,7 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 *
 	 * @param [in] Word 追加する単語
 	 */
-	void UserDictAddWord(const FVoicevoxCoreUserDictWord& Word);
+	void RequestUserDictWord(const FVoicevoxCoreUserDictWord& Word);
 	
 	/**
 	 * @brief ユーザー辞書の単語を更新する。
@@ -187,21 +187,21 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 * @param [in] WordUuid 更新する単語のUUID
 	 * @param [in] Word 新しい単語のデータ
 	 */
-	void UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord& Word);
+	void RequestUserDictWordPut(const FGuid& WordUuid, const FVoicevoxCoreUserDictWord& Word);
 
 	/**
 	 * @brief ユーザー辞書から単語を削除する。
 	 *
 	 * @param [in] WordUuid 削除する単語のUUID
 	 */
-	void UserDictRemoveWord(const TArray<uint8_t>& WordUuid);
+	void RequestUserDictWordDelete(const FGuid& WordUuid);
 	
 	/**
 	 * @brief ユーザー辞書をインポートする。
 	 * @param [in] UserDict ユーザー辞書
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
-	void UserDictImport(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride);
+	void RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride);
 	
 public:
 

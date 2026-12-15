@@ -25,6 +25,7 @@ DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoic
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
 DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
+DECLARE_DELEGATE_OneParam(ReceiveUserDictWord, FGuid);
 
 /**
  * @class UVoicevoxEngineOssSubsystem
@@ -69,7 +70,11 @@ public:
 	//! Wavファイル取得デリゲート
 	ReceiveWav ReceiveWavDelegate;
 	
+	//! ユーザー辞書登録一覧取得デリゲート
 	ReceiveUserDict ReceiveUserDictDelegate;
+	
+	//! 
+	ReceiveUserDictWord ReceiveUserDictWordDelegate;
 	
 protected:
 	
@@ -194,7 +199,7 @@ public:
 	 *
 	 * @param [in] Word 追加する単語
 	 */
-	VOICEVOXUECORE_API virtual void UserDictAddWord(const FVoicevoxCoreUserDictWord Word) override;
+	VOICEVOXUECORE_API virtual void RequestUserDictWord(const FVoicevoxCoreUserDictWord Word) override;
 	
 	/**
 	 * @brief ユーザー辞書の単語を更新する。
@@ -202,21 +207,21 @@ public:
 	 * @param [in] WordUuid 更新する単語のUUID
 	 * @param [in] Word 新しい単語のデータ
 	 */
-	VOICEVOXUECORE_API virtual void UserDictUpdateWord(const TArray<uint8_t>& WordUuid, const FVoicevoxCoreUserDictWord Word) override;
+	VOICEVOXUECORE_API virtual void RequestUserDictWordPut(const FGuid& WordUuid, const FVoicevoxCoreUserDictWord Word) override;
 
 	/**
 	 * @brief ユーザー辞書から単語を削除する。
 	 *
 	 * @param [in] WordUuid 削除する単語のUUID
 	 */
-	VOICEVOXUECORE_API virtual void UserDictRemoveWord(const TArray<uint8_t>& WordUuid) override;
+	VOICEVOXUECORE_API virtual void RequestUserDictWordDelete(const FGuid& WordUuid) override;
 	
 	/**
 	 * @brief ユーザー辞書をインポートする。
 	 * @param [in] UserDict ユーザー辞書
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
-	VOICEVOXUECORE_API virtual void  UserDictImport(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) override;
+	VOICEVOXUECORE_API virtual void  RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) override;
 	
 	//--------------------------------
 	// VOICEVOX Engine Property関連
