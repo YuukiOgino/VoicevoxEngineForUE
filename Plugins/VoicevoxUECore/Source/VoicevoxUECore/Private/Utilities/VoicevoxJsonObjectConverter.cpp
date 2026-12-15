@@ -425,7 +425,10 @@ TMap<FGuid, FVoicevoxRegisteredUserDictWord> FVoicevoxJsonObjectConverter::JsonO
 	return Result;
 }
 
-FString FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict)
+/**
+ * @brief RegisteredUserDictWordの連想配列をJSON文字列に変換する
+ */
+FString FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict)
 {
 	FString OutputString;
 	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);

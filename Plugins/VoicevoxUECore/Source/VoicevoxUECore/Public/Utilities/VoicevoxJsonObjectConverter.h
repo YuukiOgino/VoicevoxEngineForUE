@@ -108,7 +108,12 @@ public:
 	 */
 	static TMap<FGuid, FVoicevoxRegisteredUserDictWord> JsonObjectConverterToRegisteredUserDictWord(const FString& JsonString);
 	
-	static FString RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict);
+	/**
+	 * @brief RegisteredUserDictWordの連想配列をJSON文字列に変換する
+	 * @param [in] UserDict : RegisteredUserDictWordの連想配列
+	 * @retun ユーザ辞書に登録した単語データのJSON文字列
+	 */
+	static FString RegisteredUserDictWordConverterToJsonString(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict);
 	
 	/**
 	 * @brief VOICEVOXから受信したValidationErrorのJSONを変換する

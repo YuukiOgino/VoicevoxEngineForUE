@@ -69,7 +69,7 @@ public:
 	FString GetVvmFileName(VoicevoxStyleId StyleId) const;
 
 	/**
-	 * @brief ubsystemが保持しているメタ情報を取得する
+	 * @brief Subsystemが保持しているメタ情報を取得する
 	 * @return meta list
 	 */
 	TArray<FVoicevoxMeta> GetMetaList();
