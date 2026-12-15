@@ -166,6 +166,15 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId);
 	
 	//--------------------------------
+	// その他
+	//--------------------------------
+
+	/**
+	 * @brief ポータルページを返す。
+	 */
+	void RequestPortalPage();	
+	
+	//--------------------------------
 	// ユーザー辞書
 	//--------------------------------
 	
@@ -202,6 +211,15 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
 	void RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride);
+	
+	//--------------------------------
+	// 設定
+	//--------------------------------
+	
+	/**
+	 * @brief 設定ページを取得する。
+	 */
+	void RequestSetting();
 	
 public:
 

@@ -388,6 +388,18 @@ void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudi
 }
 
 //--------------------------------
+// その他
+//--------------------------------
+
+/**
+ * @brief ポータルページを返す。
+ */
+void UVoicevoxEngineOssSubsystem::RequestPortalPage()
+{
+	LaunchURL(VoicevoxWebApi::Get_Portal_Page);
+}
+
+//--------------------------------
 // ユーザー辞書
 //--------------------------------
 	
@@ -548,6 +560,18 @@ void UVoicevoxEngineOssSubsystem::RequestImportUserDict(TMap<FGuid, FVoicevoxReg
 				break;
 		}
 	});
+}
+
+//--------------------------------
+// 設定
+//--------------------------------
+	
+/**
+ * @brief 設定ページを取得する。
+ */
+void UVoicevoxEngineOssSubsystem::RequestSetting()
+{
+	LaunchURL(VoicevoxWebApi::Setting_Get);
 }
 
 //--------------------------------	

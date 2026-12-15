@@ -125,6 +125,12 @@ protected:
 	 */
 	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const;
 	
+	/**
+	 * @brief HTTPページ表示
+	 * @param [in]  Api			: API名
+	 */
+	void LaunchURL(VoicevoxWebApi Api) const;
+	
 public:
 	
 	//--------------------------------
@@ -237,6 +243,15 @@ public:
 	virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) {}
 	
 	//--------------------------------
+	// その他
+	//--------------------------------
+
+	/**
+	 * @brief ポータルページを返す。
+	 */
+	virtual void RequestPortalPage() {}
+	
+	//--------------------------------
 	// ユーザー辞書
 	//--------------------------------
 	
@@ -273,6 +288,16 @@ public:
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
 	virtual void RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) {}
+	
+	//--------------------------------
+	// 設定
+	//--------------------------------
+	
+	/**
+	 * @brief 設定ページを取得する。
+	 */
+	virtual void RequestSetting() {}
+	
 };
 
 DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);

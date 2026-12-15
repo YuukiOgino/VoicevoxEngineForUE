@@ -204,3 +204,18 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 	
 	Request->ProcessRequest();
 }
+
+/**
+ * @brief HTTPページ表示
+ */
+void UVoicevoxWebApiSubsystem::LaunchURL(const VoicevoxWebApi Api) const
+{
+	const FString ApiName = *ApiNameMap.Find(Api);
+	if (ApiName.IsEmpty())
+	{
+		return;
+	}
+	
+	const FString Url = FString::Printf(TEXT("%s%s"), *BaseUrl, *ApiName);
+	FPlatformProcess::LaunchURL(*Url, nullptr, nullptr);
+}

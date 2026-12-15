@@ -158,6 +158,18 @@ void UVoicevoxEngineSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQu
 }
 
 //--------------------------------
+// その他
+//--------------------------------
+
+/**
+ * @brief ポータルページを返す。
+ */
+void UVoicevoxEngineSubsystem::RequestPortalPage() const
+{
+	WebInstance->RequestPortalPage();
+}
+
+//--------------------------------
 // ユーザー辞書
 //--------------------------------
 	
@@ -199,6 +211,18 @@ void UVoicevoxEngineSubsystem::RequestUserDictWordDelete(const FGuid& WordUuid) 
 void UVoicevoxEngineSubsystem::RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const
 {
 	WebInstance->RequestImportUserDict(UserDict, bOverride);
+}
+
+//--------------------------------
+// 設定
+//--------------------------------
+	
+/**
+ * @brief 設定ページを取得する。
+ */
+void UVoicevoxEngineSubsystem::RequestSetting() const
+{
+	WebInstance->RequestSetting();
 }
 
 //--------------------------------

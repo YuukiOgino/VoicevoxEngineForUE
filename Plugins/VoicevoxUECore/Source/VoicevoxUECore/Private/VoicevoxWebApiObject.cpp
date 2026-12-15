@@ -254,6 +254,22 @@ void UVoicevoxWebApiObject::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery
 }
 
 //--------------------------------
+// その他
+//--------------------------------
+
+/**
+ * @brief ポータルページを返す。
+ */
+void UVoicevoxWebApiObject::RequestPortalPage()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestPortalPage();
+	}
+}
+
+//--------------------------------
 // ユーザー辞書
 //--------------------------------
 	
@@ -316,5 +332,21 @@ void UVoicevoxWebApiObject::RequestImportUserDict(const TMap<FGuid, FVoicevoxReg
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->RequestImportUserDict(UserDict, bOverride);
+	}
+}
+
+//--------------------------------
+// 設定
+//--------------------------------
+	
+/**
+ * @brief 設定ページを取得する。
+ */
+void UVoicevoxWebApiObject::RequestSetting()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestSetting();
 	}
 }

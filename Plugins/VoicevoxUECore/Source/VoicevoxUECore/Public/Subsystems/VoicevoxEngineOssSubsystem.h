@@ -186,6 +186,15 @@ public:
 	VOICEVOXUECORE_API virtual void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId) override;
 	
 	//--------------------------------
+	// その他
+	//--------------------------------
+
+	/**
+	 * @brief ポータルページを返す。
+	 */
+	VOICEVOXUECORE_API virtual void RequestPortalPage() override;
+	
+	//--------------------------------
 	// ユーザー辞書
 	//--------------------------------
 	
@@ -222,6 +231,15 @@ public:
 	 * @param [in] bOverride 重複したエントリがあった場合、上書きするかどうか
 	 */
 	VOICEVOXUECORE_API virtual void RequestImportUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict, const bool bOverride) override;
+	
+	//--------------------------------
+	// 設定
+	//--------------------------------
+	
+	/**
+	 * @brief 設定ページを取得する。
+	 */
+	VOICEVOXUECORE_API virtual void RequestSetting() override;
 	
 	//--------------------------------
 	// VOICEVOX Engine Property関連

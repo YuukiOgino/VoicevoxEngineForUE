@@ -294,6 +294,16 @@ public:
 	void RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, int StyleId) const;
 	
 	//--------------------------------
+	// その他
+	//--------------------------------
+
+	/**
+	 * @brief ポータルページを返す。
+	 */
+	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestPortalPage"))	
+	void RequestPortalPage() const;		
+	
+	//--------------------------------
 	// ユーザー辞書
 	//--------------------------------
 	
@@ -335,6 +345,16 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestImportUserDict"))
 	void RequestImportUserDict(const TMap<FGuid, FVoicevoxRegisteredUserDictWord>& UserDict, const bool bOverride) const;
+	
+	//--------------------------------
+	// 設定
+	//--------------------------------
+	
+	/**
+	 * @brief 設定ページを取得する。
+	 */
+	UFUNCTION(BlueprintCallable,BlueprintPure = false,  Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSetting"))
+	void RequestSetting() const;
 	
 	//--------------------------------
 	// 通信からのコールバック関数
@@ -411,5 +431,4 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveUserDictWord(FGuid UUID);
-
 };
