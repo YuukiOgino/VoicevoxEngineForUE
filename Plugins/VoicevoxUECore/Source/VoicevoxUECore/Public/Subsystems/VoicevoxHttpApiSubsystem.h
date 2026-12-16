@@ -45,7 +45,7 @@ class UVoicevoxHttpApiSubsystem : public USubsystem
 	float TimeoutSecs = 120.f;
 	
 	//! API名のMap
-	const TMap<VoicevoxWebApi, FString> ApiNameMap;
+	const TMap<EVoicevoxHttpApi, FString> ApiNameMap;
 
 protected:
 	
@@ -61,9 +61,9 @@ protected:
 	 * @param Overrides 
 	 * @return API名をまとめたMap
 	 */
-	static TMap<VoicevoxWebApi, FString> CreateMap(const TMap<VoicevoxWebApi, FString>& Overrides)
+	static TMap<EVoicevoxHttpApi, FString> CreateMap(const TMap<EVoicevoxHttpApi, FString>& Overrides)
 	{
-		TMap<VoicevoxWebApi, FString> Result = {};
+		TMap<EVoicevoxHttpApi, FString> Result = {};
 
 		for (const auto& Pair : Overrides)
 		{
@@ -81,7 +81,7 @@ protected:
 	 * @brief コンストラクタ
 	 * @param Overrides 
 	 */
-	explicit UVoicevoxHttpApiSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides) : ApiNameMap(CreateMap(Overrides)) {}
+	explicit UVoicevoxHttpApiSubsystem(const TMap<EVoicevoxHttpApi, FString>& Overrides) : ApiNameMap(CreateMap(Overrides)) {}
 	
 public:
 	
@@ -103,7 +103,7 @@ protected:
 	 * @param [in]  Query		: クエリパラメータ
 	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
 	 */
-	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FResponsesCallback& Callback) const;
+	void Send(EVoicevoxHttpApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FResponsesCallback& Callback) const;
 	
 	/**
 	 * @brief サーバー通信を実施
@@ -113,7 +113,7 @@ protected:
 	 * @param [in]  Body		: Body
 	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
 	 */
-	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const;
+	void Send(EVoicevoxHttpApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const;
 	
 	/**
 	 * @brief サーバー通信を実施（バイナリデータ取得）
@@ -123,13 +123,13 @@ protected:
 	 * @param [in]  Body		: Body
 	 * @param [in]  Callback	: 通信終了後に実行されるコールバック
 	 */
-	void Send(VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const;
+	void Send(EVoicevoxHttpApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const;
 	
 	/**
 	 * @brief HTTPページ表示
 	 * @param [in]  Api			: API名
 	 */
-	void LaunchURL(VoicevoxWebApi Api) const;
+	void LaunchURL(EVoicevoxHttpApi Api) const;
 	
 	/**
 	 * @brief 受信時に取得したエラーメッセージを表示

@@ -97,7 +97,7 @@ protected:
 	/**
 	 * @brief コンストラクタ
 	 */
-	explicit UVoicevoxEngineOssSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides):UVoicevoxHttpApiSubsystem(Overrides){}
+	explicit UVoicevoxEngineOssSubsystem(const TMap<EVoicevoxHttpApi, FString>& Overrides):UVoicevoxHttpApiSubsystem(Overrides){}
 	
 public:
 	

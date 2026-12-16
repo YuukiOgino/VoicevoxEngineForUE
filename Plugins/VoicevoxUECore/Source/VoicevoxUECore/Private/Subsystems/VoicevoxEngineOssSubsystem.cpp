@@ -27,7 +27,7 @@ void UVoicevoxEngineOssSubsystem::RequestAudioQuery(const VoicevoxStyleId StyleI
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
 	}
 	
-	Send(VoicevoxWebApi::Audio_Query, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Audio_Query, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -66,7 +66,7 @@ void UVoicevoxEngineOssSubsystem::RequestAudioQueryFromPreset(const int PresetId
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
 	}
 	
-	Send(VoicevoxWebApi::Audio_Query_From_Preset, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Audio_Query_From_Preset, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -104,7 +104,7 @@ void UVoicevoxEngineOssSubsystem::RequestSingFrameAudioQuery(const FVoicevoxScor
 	}
 	const FString OutputJson = FVoicevoxJsonObjectConverter::ScoreConverterToJsonString(Score);
 	
-	Send(VoicevoxWebApi::Sing_Frame_Audio_Query, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Sing_Frame_Audio_Query, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -148,7 +148,7 @@ void UVoicevoxEngineOssSubsystem::RequestAccentPhrases(const VoicevoxStyleId Sty
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
 	}
 	
-	Send(VoicevoxWebApi::Accent_Phrases, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Accent_Phrases, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -191,17 +191,17 @@ void UVoicevoxEngineOssSubsystem::RequestReplaceMora(const EReplaceType ReplaceT
 	
 	const FString OutputString = FVoicevoxJsonObjectConverter::AccentPhraseConverterToJsonString(AccentPhrases);
 	
-	VoicevoxWebApi Api = VoicevoxWebApi::Mora_Data; 
+	EVoicevoxHttpApi Api = EVoicevoxHttpApi::Mora_Data; 
 	switch (ReplaceType)
 	{
 	case EReplaceType::MoraData:
-		Api = VoicevoxWebApi::Mora_Data; 
+		Api = EVoicevoxHttpApi::Mora_Data; 
 		break;
 	case EReplaceType::PhonemeLength:
-		Api = VoicevoxWebApi::Mora_Length; 
+		Api = EVoicevoxHttpApi::Mora_Length; 
 		break;
 	case EReplaceType::MoraPitch:
-		Api = VoicevoxWebApi::Mora_Pitch; 
+		Api = EVoicevoxHttpApi::Mora_Pitch; 
 		break;
 	}
 	
@@ -245,14 +245,14 @@ void UVoicevoxEngineOssSubsystem::RequestSingFrame(const ESingFrameType Type, co
 	FString OutputString;
 	FVoicevoxJsonObjectConverter::SingFrameToJsonObject(Score, FrameAudioQuery, OutputString);
 	
-	VoicevoxWebApi Api = VoicevoxWebApi::Sing_Frame_F0; 
+	EVoicevoxHttpApi Api = EVoicevoxHttpApi::Sing_Frame_F0; 
 	switch (Type)
 	{
 	case ESingFrameType::F0:
-		Api = VoicevoxWebApi::Sing_Frame_F0; 
+		Api = EVoicevoxHttpApi::Sing_Frame_F0; 
 		break;
 	case ESingFrameType::Volume:
-		Api = VoicevoxWebApi::Sing_Frame_Volume; 
+		Api = EVoicevoxHttpApi::Sing_Frame_Volume; 
 		break;
 	}
 	
@@ -308,7 +308,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& Au
 	FString OutputString;
 	FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQuery, OutputString);
 	
-	Send(VoicevoxWebApi::Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -347,7 +347,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisCancellable(const FVoicevoxAud
 	FString OutputString;
 	FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQuery, OutputString);
 	
-	Send(VoicevoxWebApi::Cancellable_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Cancellable_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -387,7 +387,7 @@ void UVoicevoxEngineOssSubsystem::RequestMultiSynthesis(const TArray<FVoicevoxAu
 	FString OutputString;
 	FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQueryList, OutputString);
 	
-	Send(VoicevoxWebApi::Multi_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Multi_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -429,7 +429,7 @@ void UVoicevoxEngineOssSubsystem::RequestStreamingSynthesis(const FVoicevoxAudio
 	FString OutputString;
 	FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQuery, OutputString);
 	
-	Send(VoicevoxWebApi::Streaming_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Streaming_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -466,7 +466,7 @@ void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudi
 
 	const FString OutputString = FVoicevoxJsonObjectConverter::FrameAudioQueryConverterToJsonString(FrameAudioQuery);
 	
-	Send(VoicevoxWebApi::Frame_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Frame_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -514,7 +514,7 @@ void UVoicevoxEngineOssSubsystem::RequestMorphableTargets(TArray<int> StyleIds)
 	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
 	FJsonSerializer::Serialize(JsonArray, Writer);
 
-	Send(VoicevoxWebApi::Morphable_Targets, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Morphable_Targets, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -556,7 +556,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 	FString OutputString;
 	FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQuery, OutputString);
 	
-	Send(VoicevoxWebApi::Synthesis_Morphing, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Synthesis_Morphing, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -588,7 +588,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
  */
 void UVoicevoxEngineOssSubsystem::RequestPortalPage()
 {
-	LaunchURL(VoicevoxWebApi::Get_Portal_Page);
+	LaunchURL(EVoicevoxHttpApi::Get_Portal_Page);
 }
 
 //--------------------------------
@@ -600,7 +600,7 @@ void UVoicevoxEngineOssSubsystem::RequestPortalPage()
  */
 void UVoicevoxEngineOssSubsystem::RequestUserDict()
 {
-	Send(VoicevoxWebApi::User_Dict, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::User_Dict, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -640,7 +640,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWord(const FVoicevoxCoreUserDic
 	QueryString.Appendf(TEXT("word_type=%s&"), Names[Index]);
 	QueryString.Appendf(TEXT("priority=%d"), Word.Priority);
 	
-	Send(VoicevoxWebApi::User_Dict_Word, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::User_Dict_Word, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -687,7 +687,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordPut(const FGuid& WordUuid, 
 	QueryString.Appendf(TEXT("word_type=%s&"), Names[Index]);
 	QueryString.Appendf(TEXT("priority=%d"), Word.Priority);
 	
-	Send(VoicevoxWebApi::User_Dict_Word_Put, EVoicevoxRequestVerb::PUT, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::User_Dict_Word_Put, EVoicevoxRequestVerb::PUT, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -717,7 +717,7 @@ void UVoicevoxEngineOssSubsystem::RequestUserDictWordDelete(const FGuid& WordUui
 	const FString UUID = WordUuid.ToString(EGuidFormats::DigitsWithHyphensLower);
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("%s"), *UUID);
-	Send(VoicevoxWebApi::User_Dict_Word_Delete, EVoicevoxRequestVerb::DELETE, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::User_Dict_Word_Delete, EVoicevoxRequestVerb::DELETE, QueryString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -747,7 +747,7 @@ void UVoicevoxEngineOssSubsystem::RequestImportUserDict(const TMap<FGuid, FVoice
 	FStringBuilderBase QueryString;
 	QueryString.Appendf(TEXT("override=%s"), bOverride ? TEXT("true") : TEXT("false"));
 	const FString OutputJson = FVoicevoxJsonObjectConverter::RegisteredUserDictWordConverterToJsonString(UserDict);
-	Send(VoicevoxWebApi::Import_User_Dict, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Import_User_Dict, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputJson, [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{
@@ -778,7 +778,7 @@ void UVoicevoxEngineOssSubsystem::RequestImportUserDict(const TMap<FGuid, FVoice
  */
 void UVoicevoxEngineOssSubsystem::RequestSetting()
 {
-	LaunchURL(VoicevoxWebApi::Setting_Get);
+	LaunchURL(EVoicevoxHttpApi::Setting_Get);
 }
 
 /**
@@ -789,7 +789,7 @@ void UVoicevoxEngineOssSubsystem::RequestSettingPost(const EVoicevoxCorsPolicyMo
 	FStringBuilderBase BodyString;
 	BodyString.Appendf(TEXT("cors_policy_mode=%s"), Mode == EVoicevoxCorsPolicyMode::All ? TEXT("all") : TEXT("localapps"));
 	BodyString.Appendf(TEXT("&allow_origin=%s"), *AllowOrigin);
-	Send(VoicevoxWebApi::Setting_Post, EVoicevoxRequestVerb::POST, TEXT(""), BodyString.ToString(), [this](const int Code, const FString& JsonString)
+	Send(EVoicevoxHttpApi::Setting_Post, EVoicevoxRequestVerb::POST, TEXT(""), BodyString.ToString(), [this](const int Code, const FString& JsonString)
 	{
 		switch (Code)
 		{

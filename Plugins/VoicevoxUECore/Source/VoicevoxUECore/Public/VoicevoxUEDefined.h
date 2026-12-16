@@ -107,6 +107,95 @@ enum class EGetMetaType : uint8
 };
 
 /**
+ * @enum EVoicevoxHttpApi
+ * @brief VOICEVOX ENGINE HTTP APIのEnum
+ */
+UENUM()
+enum class EVoicevoxHttpApi : uint8
+{
+	//! 音声合成用のクエリを作成する
+    Audio_Query,
+	//! 音声合成用のクエリの初期値を取得
+    Audio_Query_From_Preset,
+	//! 歌唱音声合成用のクエリを作成する
+    Sing_Frame_Audio_Query,
+	//! テキストからアクセント句を取得
+    Accent_Phrases,
+	//! アクセント句から音素の長さと音高を取得
+    Mora_Data,
+	//! アクセント句から音素の長さを取得
+    Mora_Length,
+	//! アクセント句から音高を取得
+    Mora_Pitch,
+	//! 楽譜・歌唱音声合成用のクエリからフレームごとの基本周波数を取得
+    Sing_Frame_F0,
+	//! 楽譜・歌唱音声合成用のクエリからフレームごとの音量を取得
+    Sing_Frame_Volume,
+	//! 音声合成する
+    Synthesis,
+	//! 音声合成する（キャンセル可能）
+    Cancellable_Synthesis,
+	//! 複数まとめて音声合成する
+    Multi_Synthesis,
+	//! ストリーミングで音声合成する
+    Streaming_Synthesis,
+	//! 歌唱音声合成
+    Frame_Synthesis,
+	//! 指定したスタイルに対してエンジン内のキャラクターがモーフィングが可能か判定する
+    Morphable_Targets,
+	//! 2種類のスタイルでモーフィングした音声を合成する
+    Synthesis_Morphing,
+	//! base64エンコードされた複数のwavデータを一つに結合する
+    Connect_Waves,
+	//! テキストがAquesTalk 風記法に従っているか判定する
+	Validate_Kana,
+	//! 指定されたスタイルを初期化
+	Initialize_Speaker,
+	//! 指定されたスタイルが初期化されているか
+	Is_Initialized_Speaker,
+	//! 対応デバイスの一覧を取得
+	Supported_Devices,
+	//! エンジンが保持しているプリセットの設定を取得
+	Presets,
+	//! 新しいプリセットを追加
+	Add_Preset,
+	//! 既存のプリセットを更新
+	Update_Preset,
+	//! 既存のプリセットを削除
+	Delete_Preset,
+	//! 喋れるキャラクターの情報の一覧を取得
+	Speakers,
+	//! UUID で指定された喋れるキャラクターの情報を取得
+	Speaker_Info,
+	//! 歌えるキャラクターの情報の一覧を取得
+	Singers,
+	//! UUID で指定された歌えるキャラクターの情報を取得
+	Singer_Info,
+	//! エンジンのバージョンを取得
+	Version,
+	//! 利用可能なコアのバージョン一覧を取得
+	Core_Versions,
+	//! エンジンマニフェストを取得
+	Engine_Manifest,
+	//! ポータルページを取得
+	Get_Portal_Page,
+	//! ユーザー辞書に登録されている単語の一覧を取得
+	User_Dict,
+	//! ユーザー辞書に言葉を追加
+	User_Dict_Word,
+	//! ユーザー辞書に登録されている言葉を更新
+	User_Dict_Word_Put,
+	//! ユーザー辞書に登録されている言葉を削除
+	User_Dict_Word_Delete,
+	//! 他のユーザー辞書をインポート
+	Import_User_Dict,
+	//! 設定ページを取得
+	Setting_Get,
+	//! 設定を更新
+	Setting_Post,
+};
+
+/**
  * @enum EVoicevoxRequestVerb
  * @brief VOICEVOX WEB APIで使用すｒHTTPリクエストメソッドを示す列挙体
  */
