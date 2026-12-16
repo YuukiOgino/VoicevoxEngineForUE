@@ -315,12 +315,12 @@ void UVoicevoxWebApiObject::RequestSynthesisMorphing(const FVoicevoxAudioQuery& 
 /**
  * @brief エンジンのバージョンを取得
  */
-void UVoicevoxWebApiObject::RequestVersions()
+void UVoicevoxWebApiObject::RequestVersion()
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
-		Subsystem->RequestVersions();
+		Subsystem->RequestVersion();
 	}
 }
 	

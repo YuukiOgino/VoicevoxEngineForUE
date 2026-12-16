@@ -118,7 +118,7 @@ public:
 	FReceiveVersionNative ReceiveVersionNative;
 	
 	//! コアバージョン情報取得デリゲート(c++)
-	FReceiveCoreVersionNative ReceiveCoreVersionNative;
+	FReceiveCoreVersionNative ReceiveCoreVersionsNative;
 	
 	//! ユーザー辞書登録一覧取得デリゲート(c++)
 	FReceiveUserDictNative ReceiveUserDictNative;
@@ -172,7 +172,7 @@ public:
 	
 	//! コアバージョン情報取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
-	FReceiveCoreVersion ReceiveCoreVersion;	
+	FReceiveCoreVersion ReceiveCoreVersions;	
 	
 	//! ユーザー辞書登録一覧取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -373,8 +373,8 @@ public:
 	/**
 	 * @brief エンジンのバージョンを取得
 	 */
-	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestVersions"))		
-	void RequestVersions() const;
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestVersion"))		
+	void RequestVersion() const;
 	
 	/**
 	 * @brief 利用可能なコアのバージョン一覧を取得

@@ -243,7 +243,7 @@ public:
 	/**
 	 * @brief エンジンのバージョンを取得
 	 */
-	VOICEVOXUECORE_API virtual void RequestVersions() override;
+	VOICEVOXUECORE_API virtual void RequestVersion() override;
 	
 	/**
 	 * @brief 利用可能なコアのバージョン一覧を取得

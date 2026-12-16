@@ -196,9 +196,9 @@ void UVoicevoxEngineSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuer
 /**
  * @brief エンジンのバージョンを取得
  */
-void UVoicevoxEngineSubsystem::RequestVersions() const
+void UVoicevoxEngineSubsystem::RequestVersion() const
 {
-	WebInstance->RequestVersions();
+	WebInstance->RequestVersion();
 }
 	
 /**
@@ -390,8 +390,8 @@ void UVoicevoxEngineSubsystem::OnReceiveVersion(FString Version)
  */
 void UVoicevoxEngineSubsystem::OnReceiveCoreVersions(TArray<FString> Versions)
 {
-	ReceiveCoreVersionNative.Broadcast(Versions);
-	ReceiveCoreVersion.Broadcast(Versions);
+	ReceiveCoreVersionsNative.Broadcast(Versions);
+	ReceiveCoreVersions.Broadcast(Versions);
 }
 
 /**

@@ -586,7 +586,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 /**
  * @brief エンジンのバージョンを取得
  */
-void UVoicevoxEngineOssSubsystem::RequestVersions()
+void UVoicevoxEngineOssSubsystem::RequestVersion()
 {
 	Send(EVoicevoxHttpApi::Version, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
 	{

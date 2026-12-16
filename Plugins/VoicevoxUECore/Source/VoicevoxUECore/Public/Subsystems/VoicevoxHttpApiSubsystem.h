@@ -292,7 +292,7 @@ public:
 	/**
 	 * @brief エンジンのバージョンを取得
 	 */
-	virtual void RequestVersions() {}
+	virtual void RequestVersion() {}
 	
 	/**
 	 * @brief 利用可能なコアのバージョン一覧を取得
