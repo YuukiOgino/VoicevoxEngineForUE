@@ -9,13 +9,13 @@
 
 ## Windows
 
-* UnrealEngine5.0～5.8
+* UnrealEngine5.0～5.9
 * Windows10以上
 * VisualStudio2022もしくはJetBrains Rider
 
 ## Mac
 
-* UnrealEngine5.2～5.8(Apple シリコン)
+* UnrealEngine5.2～5.9(Apple シリコン)
 * 12.5 Monterey 以降
 * XCode14.1～27.2もしくはJetBrains Rider
 
@@ -31,6 +31,9 @@
 > [!NOTE]
 > 5.4までXCode16以上はビルドが通りません。<br/>
 > 過去バージョンは[Apple Developer](https://developer.apple.com/jp/xcode/resources/)にアクセスすれば入手できます。<br/>
+
+> [!NOTE]
+> UE5.8、5.9はXCode26以上でないとビルドが通りません。
 
 # プラグイン構成
 
@@ -84,7 +87,7 @@ VOICEVOXのマルチエンジン機能をUEで実現させるために、プラ�
 VOICEVOX COREのReadMEに従って、CPUモード、もしくはGPUモードの動作に必要なライブラリを取得します。
 
 > [!NOTE]
-> v2.3は以下のVOICEVOX COREライブラリで開発しました。<br/><br/>
+> v2.4は以下のVOICEVOX COREライブラリで開発しました。<br/><br/>
 > [VOICEVOX CORE 0.16.4](https://github.com/VOICEVOX/voicevox_core/releases/tag/0.16.4)<br/><br/>
 > v1.3は以下のVOICEVOX COREライブラリで開発しました。<br/><br/>
 > [VOICEVOX CORE 0.15.7](https://github.com/VOICEVOX/voicevox_core/releases/tag/0.15.7)<br/>
@@ -249,6 +252,8 @@ VOICEVOX ENGINEのライセンスを継承し、LGPL v3と、ソースコード�
 
 # 更新履歴
 
+- 2026/12/16
+  - 2.4 UE5.9対応。不具合修正。
 - 2026/11/14
   - 2.3 中規模のアップデートを実施。以下、更新内容要約。<br/>・VOICEVOX CORE 0.16.4対応。<br/>・ユーザー辞書のAPIを一部修正。<br/>・ユーザー辞書のアセットを追加。<br/>・ソング機能のAPIを追加。
 - 2026/11/04

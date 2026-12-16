@@ -245,7 +245,7 @@ UVoicevoxAudioQueryToSpeechAsyncTask* UVoicevoxAudioQueryToSpeechAsyncTask::Voic
 	UVoicevoxAudioQueryToSpeechAsyncTask* Task = NewObject<UVoicevoxAudioQueryToSpeechAsyncTask>();
 	if (VoicevoxQuery == nullptr)
 	{
-		Task->StyleId = 0;
+		Task->StyleId = -1;
 		return nullptr;
 	}
 	Task->StyleId = VoicevoxQuery->StyleId;
