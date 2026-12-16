@@ -372,6 +372,48 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisCancellable(const FVoicevoxAud
 }
 
 /**
+ * @brief ストリーミングで音声合成を実行
+ */
+void UVoicevoxEngineOssSubsystem::RequestStreamingSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, 
+	const bool bEnableInterrogativeUpspeak, const float StartOffset, const float SegmentLength)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
+	QueryString.Appendf(TEXT("start_offset=%f&"), StartOffset);
+	QueryString.Appendf(TEXT("segment_length=%f&"), SegmentLength);
+	QueryString.Appendf(TEXT("enable_interrogative_upspeak=%s"), bEnableInterrogativeUpspeak ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	FString OutputString;
+	FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(AudioQuery, OutputString);
+	
+	Send(VoicevoxWebApi::Cancellable_Synthesis, EVoicevoxRequestVerb::POST, QueryString.ToString(), OutputString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});
+}
+
+/**
  * @brief 歌唱音声合成を行う。
  */
 void UVoicevoxEngineOssSubsystem::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, const VoicevoxStyleId StyleId)

@@ -243,10 +243,20 @@ void UVoicevoxWebApiObject::RequestSynthesisCancellable(const FVoicevoxAudioQuer
 }
 
 /**
+ * @brief ストリーミングで音声合成を実行
+ */
+void UVoicevoxWebApiObject::RequestStreamingSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId,
+	const bool bEnableInterrogativeUpspeak, const float StartOffset, const float SegmentLength)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestStreamingSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak, StartOffset, SegmentLength);
+	}
+}
+
+/**
  * @brief 歌唱音声合成を行う。
- *
- * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリ
- * @param [in] StyleId スタイルID
  */
 void UVoicevoxWebApiObject::RequestFrameSynthesis(const FVoicevoxFrameAudioQuery& FrameAudioQuery, VoicevoxStyleId StyleId)
 {

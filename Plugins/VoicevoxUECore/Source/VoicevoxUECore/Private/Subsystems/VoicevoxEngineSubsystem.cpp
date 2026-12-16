@@ -148,6 +148,15 @@ void UVoicevoxEngineSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQ
 {
 	WebInstance->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
 }
+
+/**
+ * @brief ストリーミングで音声合成を実行
+ */
+void UVoicevoxEngineSubsystem::RequestStreamingSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId,
+	const bool bEnableInterrogativeUpspeak, const float StartOffset, const float SegmentLength) const
+{
+	WebInstance->RequestStreamingSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak, StartOffset, SegmentLength);
+}
 	
 /**
  * @brief 歌唱音声合成を行う。

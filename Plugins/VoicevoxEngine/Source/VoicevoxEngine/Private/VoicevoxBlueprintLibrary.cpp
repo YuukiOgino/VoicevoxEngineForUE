@@ -13,6 +13,18 @@
 #include "Subsystems/VoicevoxCoreSubsystem.h"
 #include "Subsystems/VoicevoxLipSyncSubsystem.h"
 
+//----------------------------------------------------------------
+// Function
+//----------------------------------------------------------------
+	
+//----------------------------------------------------------------
+// VOICEVOX APIアクセス関数
+//----------------------------------------------------------------
+	
+//--------------------------------
+// VOICEVOX CORE Initialize関連
+//--------------------------------
+
 /**
  * @brief 全てのVOICEVOX CORE 初期化が完了しているか
  */
@@ -20,6 +32,10 @@ bool UVoicevoxBlueprintLibrary::IsInitialize()
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetIsInitialize();
 }
+
+//--------------------------------
+// VOICEVOX CORE Finalize関連
+//--------------------------------
 
 /**
  * @brief VOICEVOX CORE 終了処理(Blueprint公開ノード)
@@ -29,6 +45,10 @@ void UVoicevoxBlueprintLibrary::Finalize()
 	GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->Finalize();
 }
 
+//--------------------------------
+// VOICEVOX CORE OpenJtake関連
+//--------------------------------
+
 /**
  * @brief 日本語のテキストを解析する。
  */
@@ -36,6 +56,10 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxBlueprintLibrary::OpenJTalkRcAnalyze(cons
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->OpenJTalkRcAnalyze(Text);
 }
+
+//--------------------------------
+// VOICEVOX CORE VMM関連
+//--------------------------------
 
 /**
  * @breaf 音声モデルの読み込みを解除する。
@@ -53,6 +77,10 @@ bool UVoicevoxBlueprintLibrary::IsLoadedVoiceModel(const FString VvmFileName)
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->IsLoadedVoiceModel(VvmFileName);
 }
 
+//--------------------------------
+// VOICEVOX CORE プラグイン名取得
+//--------------------------------
+
 /**
  * @brief 初期化済みのVOICEVOX CORE名のリスト取得
  */
@@ -60,6 +88,10 @@ TArray<FString> UVoicevoxBlueprintLibrary::GetCoreNameList()
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetCoreNameList();
 }
+
+//--------------------------------
+// VOICEVOX CORE Meta関連
+//--------------------------------
 
 /**
  * @brief VOICEVOX CORE メタ情報を取得する(Blueprint公開ノード)
@@ -85,6 +117,10 @@ TArray<FVoicevoxMeta> UVoicevoxBlueprintLibrary::GetAllVoiceModelFileMetaList(co
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetAllVoiceModelFileMetaList(Type);
 }
 
+//--------------------------------
+// VOICEVOX CORE SupportedDevices関連
+//--------------------------------
+
 /**
  * @brief サポートデバイス情報を取得する(Blueprint公開ノード)
  */
@@ -92,6 +128,10 @@ FVoicevoxSupportedDevices UVoicevoxBlueprintLibrary::GetSupportedDevices(const F
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetSupportedDevices(CoreName);
 }
+
+//--------------------------------
+// VOICEVOX CORE Version関連
+//--------------------------------
 
 /**
  * @brief VOICEVOX COREのバージョン情報を取得する
@@ -101,6 +141,10 @@ FString UVoicevoxBlueprintLibrary::GetVoicevoxCoreVersion(const FString& CoreNam
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetVoicevoxVersion(CoreName);
 }
 
+//--------------------------------
+// VOICEVOX CORE GpuMode関連
+//--------------------------------
+
 /**
  * @brief ハードウェアアクセラレーションがGPUモードか判定する
  */
@@ -108,6 +152,10 @@ bool UVoicevoxBlueprintLibrary::IsVoicevoxGpuMode(const FString& CoreName)
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->IsGpuMode(CoreName);
 }
+
+//--------------------------------
+// VOICEVOX CORE TextToSpeech関連
+//--------------------------------
 
 /**
  * @brief VOICEVOX COREで変換した音声データを元にSoundWaveを生成(Blueprint公開ノード)
@@ -136,6 +184,10 @@ USoundWave* UVoicevoxBlueprintLibrary::TextToAudioQueryOutput(const int32 StyleI
 	}
 	return nullptr;
 }
+
+//--------------------------------
+// VOICEVOX CORE AudioQuery関連
+//--------------------------------
 
 /**
  * @brief  VOICEVOX COREで変換したAudioQueryを取得する(Blueprint公開ノード)
@@ -168,6 +220,10 @@ TArray<FVoicevoxAccentPhrase> UVoicevoxBlueprintLibrary::SynthesizerReplace(cons
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->SynthesizerReplace(ReplaceType, AccentPhrases, StyleId);
 }
+
+//--------------------------------
+// VOICEVOX CORE Synthesis関連
+//--------------------------------
 
 /**
  * @brief VOICEVOX COREで取得したAudioQuery元にSoundWaveを作成(Blueprint公開ノード)
@@ -230,6 +286,10 @@ USoundWave* UVoicevoxBlueprintLibrary::CreateSoundWave(TArray<uint8> PCMData)
 	return nullptr;
 }
 
+//--------------------------------
+// VOICEVOX CORE LipSync関連
+//--------------------------------
+
 /**
  * @brief VOICEVOX COREで取得したAudioQuery元に、中品質なLipSyncに必要なデータリストを取得(Blueprint公開ノード)
  */
@@ -237,6 +297,10 @@ TArray<FVoicevoxLipSync> UVoicevoxBlueprintLibrary::GetLipSyncList(const FVoicev
 {
 	return GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery);
 }
+
+//--------------------------------
+// VOICEVOX CORE Sing関連
+//--------------------------------
 
 /**
  * @brief 楽譜から歌唱音声合成用のクエリを取得する。(Blueprint公開ノード)

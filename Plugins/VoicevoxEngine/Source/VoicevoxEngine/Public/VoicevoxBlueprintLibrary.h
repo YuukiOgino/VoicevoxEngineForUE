@@ -31,12 +31,28 @@ class VOICEVOXENGINE_API UVoicevoxBlueprintLibrary : public UBlueprintFunctionLi
 
 public:
 
+	//----------------------------------------------------------------
+	// Function
+	//----------------------------------------------------------------
+	
+	//----------------------------------------------------------------
+	// VOICEVOX APIアクセス関数
+	//----------------------------------------------------------------
+	
+	//--------------------------------
+	// VOICEVOX CORE Initialize関連
+	//--------------------------------
+	
 	/**
 	 * @brief 全てのVOICEVOX CORE 初期化が完了しているか
 	 * @return 全てのCOREの初期化実行済みの場合はtrue
 	 */
 	UFUNCTION(BlueprintPure, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxIsInitialize"))
 	static UPARAM(DisplayName="IsInitialize")  bool IsInitialize();
+	
+	//--------------------------------
+	// VOICEVOX CORE Finalize関連
+	//--------------------------------
 	
 	/**
 	 * @fn
@@ -49,6 +65,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxFinalize"))
 	static void Finalize();
 
+	//--------------------------------
+	// VOICEVOX CORE OpenJtake関連
+	//--------------------------------
+	
 	/**
 	 * @brief 日本語のテキストを解析する。
 	 * @param [in] Text 日本語テキスト
@@ -56,6 +76,10 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "GetOpenJTalkRcAnalyze"))
 	static UPARAM(DisplayName="OpenJTalkAnalyze") TArray<FVoicevoxAccentPhrase> OpenJTalkRcAnalyze(const FString& Text);
+	
+	//--------------------------------
+	// VOICEVOX CORE VMM関連
+	//--------------------------------
 	
 	/**
 	 * @breaf 音声モデルの読み込みを解除する。
@@ -73,6 +97,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxIsLoadedVoiceModel"))
 	static bool IsLoadedVoiceModel(FString VvmFileName);
 	
+	//--------------------------------
+	// VOICEVOX CORE プラグイン名取得
+	//--------------------------------
+	
 	/**
 	 * @fn
 	 *  初期化済みのVOICEVOX CORE名のリスト取得(Blueprint公開ノード)
@@ -81,6 +109,10 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "GetVoicevoxCoreNameList"))
 	static UPARAM(DisplayName="CoreNameList") TArray<FString> GetCoreNameList();
+	
+	//--------------------------------
+	// VOICEVOX CORE Meta関連
+	//--------------------------------
 	
 	/**
 	 * @fn
@@ -108,6 +140,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "GetAllVoicevoxModelFileMetas"))
 	static UPARAM(DisplayName="Metas")   TArray<FVoicevoxMeta> GetAllVoiceModelFileMetaList(EGetMetaType Type);
 	
+	//--------------------------------
+	// VOICEVOX CORE SupportedDevices関連
+	//--------------------------------
+	
 	/**
 	 * @brief サポートデバイス情報を取得する(Blueprint公開ノード)
 	 * @return サポートデバイス情報の構造体
@@ -115,6 +151,10 @@ public:
 	UFUNCTION(BlueprintPure, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "GetVoicevoxSupportedDevices"))
 	static UPARAM(DisplayName="SupportedDevices") FVoicevoxSupportedDevices GetSupportedDevices(const FString& CoreName);
 
+	//--------------------------------
+	// VOICEVOX CORE Version関連
+	//--------------------------------
+	
 	/**
 	 * @brief VOICEVOX COREのバージョン情報を取得する
 	 * @return VOICEVOX COREのバージョン情報
@@ -122,12 +162,20 @@ public:
 	UFUNCTION(BlueprintPure, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxVersion"))
 	static UPARAM(DisplayName="VoicevoxCoreVersion") FString GetVoicevoxCoreVersion(const FString& CoreName);
 
+	//--------------------------------
+	// VOICEVOX CORE GpuMode関連
+	//--------------------------------
+	
 	/**
 	 * @brief ハードウェアアクセラレーションがGPUモードか判定する
 	 * @return GPUモードならtrue、そうでないならfalse
 	 */
 	UFUNCTION(BlueprintPure, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "IsVoicevoxGpuMode"))
 	static UPARAM(DisplayName="GPU Mode") bool IsVoicevoxGpuMode(const FString& CoreName);
+	
+	//--------------------------------
+	// VOICEVOX CORE TextToSpeech関連
+	//--------------------------------	
 	
 	/**
 	 * @brief VOICEVOX COREで変換した音声データを元にSoundWaveを生成(Blueprint公開ノード)
@@ -150,6 +198,10 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxToTextAudioQueryOutput"))
 	static UPARAM(DisplayName="Sound") USoundWave* TextToAudioQueryOutput(int32 StyleId, FString Message, bool bRunKana = false, bool bEnableInterrogativeUpspeak = true);
+	
+	//--------------------------------
+	// VOICEVOX CORE AudioQuery関連
+	//--------------------------------		
 	
 	/**
 	 * @fn
@@ -190,6 +242,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxReplace"))
 	static UPARAM(DisplayName="AccentPhraseAnalyze") TArray<FVoicevoxAccentPhrase> SynthesizerReplace(EReplaceType ReplaceType, const TArray<FVoicevoxAccentPhrase>& AccentPhrases, int32 StyleId);
 	
+	//--------------------------------
+	// VOICEVOX CORE Synthesis関連
+	//--------------------------------
+	
 	/**
 	 * @brief VOICEVOX COREで取得したAudioQueryを元にSoundWaveを作成(Blueprint公開ノード)
 	 * @param[in] AudioQuery						AudioQuery構造体
@@ -216,6 +272,10 @@ public:
 	 */
 	static USoundWave* CreateSoundWave(TArray<uint8> PCMData);
 
+	//--------------------------------
+	// VOICEVOX LipSync関連
+	//--------------------------------
+	
 	/**
 	 * @brief VOICEVOX COREで取得したAudioQuery元に、中品質なLipSyncに必要なデータリストを取得(Blueprint公開ノード)
 	 * @param[in] AudioQuery AudioQuery構造体
@@ -223,6 +283,10 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "GetVoicevoxLipSyncList"))
 	static UPARAM(DisplayName="LipSyncList") TArray<FVoicevoxLipSync> GetLipSyncList(FVoicevoxAudioQuery AudioQuery);
+	
+	//--------------------------------
+	// VOICEVOX CORE Sing関連
+	//--------------------------------
 	
 	/**
 	 * @brief 楽譜から歌唱音声合成用のクエリを取得する。(Blueprint公開ノード)
@@ -350,7 +414,6 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameVolume", DeprecatedFunction, DeprecationMessage = "CreateVoicevoxScoreAndFrameQueryAssetToSingFrameVolumeは廃止予定です。CreateVoicevoxScoreAndFrameQueryAssetToSingFrameを使用してください。"))
 	static UPARAM(DisplayName="Volume")TArray<float> CreateScoreAndFrameQueryAssetToSingFrameVolume(const UVoicevoxSingScore* Score, const UVoicevoxSingFrameQuery* FrameAudioQuery);
-	
 	
 	/**
 	 * @brief 歌唱音声合成を行う。(Blueprint公開ノード)

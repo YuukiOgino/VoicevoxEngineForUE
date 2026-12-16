@@ -29,13 +29,13 @@ void UVoicevoxLipSyncSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 }
 
 //--------------------------------
-// VOICEVOX CORE LipSync関連
+// VOICEVOX LipSync関連
 //--------------------------------
 	
 /**
  * @brief VOICEVOXで取得したAudioQuery元に、中品質なLipSyncに必要なデータリストを取得
  */
-TArray<FVoicevoxLipSync> UVoicevoxLipSyncSubsystem::GetLipSyncList(FVoicevoxAudioQuery AudioQuery, bool bIsSimple, float PitchModulation)
+TArray<FVoicevoxLipSync> UVoicevoxLipSyncSubsystem::GetLipSyncList(FVoicevoxAudioQuery AudioQuery, const bool bIsSimple)
 {
 	TArray<FVoicevoxLipSync> List;
 	List.Empty();

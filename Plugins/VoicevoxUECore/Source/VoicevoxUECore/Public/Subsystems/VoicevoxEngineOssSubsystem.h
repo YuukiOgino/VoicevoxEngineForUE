@@ -184,6 +184,16 @@ public:
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
 	VOICEVOXUECORE_API virtual void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
+
+	/**
+	 * @brief ストリーミングで音声合成を実行
+	 * @param [in] AudioQuery AudioQuery
+	 * @param [in] StyleId スタイルID
+	 * @param [in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 * @param [in] StartOffset  音声の開始位置
+	 * @param [in] SegmentLength 一度に合成する音声の長さ
+	 */
+	VOICEVOXUECORE_API virtual void RequestStreamingSynthesis(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak, float StartOffset=0.0f, float SegmentLength=0.3f) override;
 	
 	/**
 	 * @brief 歌唱音声合成を行う。

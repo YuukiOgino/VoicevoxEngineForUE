@@ -419,6 +419,19 @@ public:
 	static UVoicevoxWepApiSynthesisTask* RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak);
 	
 	/**
+	 * @brief ストリーミングで音声合成を実行(Blueprint公開ノード)
+	 * @param [in] WorldContextObject
+	 * @param [in] AudioQuery AudioQuery
+	 * @param [in] StyleId スタイルID
+	 * @param [in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 * @param [in] StartOffset  音声の開始位置
+	 * @param [in] SegmentLength 一度に合成する音声の長さ
+	 */
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestStreamingSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxWepApiSynthesisTask*  RequestStreamingSynthesis(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int StyleId, 
+		bool bEnableInterrogativeUpspeak, float StartOffset=0.0f, float SegmentLength=0.3f);
+	
+	/**
 	 * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
 	 * @param [in] AudioQuery : AudioQuery
@@ -448,6 +461,12 @@ public:
 	
 	//! 疑問文の調整を有効
 	bool bEnableInterrogativeUpspeak = true;
+	
+	//! 音声の開始位置
+	float StartOffset = 0.0f;
+	
+	//! 一度に合成する音声の長さ
+	float SegmentLength = 0.3f;
 	
 	//! FrameAudioQuery
 	FVoicevoxFrameAudioQuery FrameAudioQuery;

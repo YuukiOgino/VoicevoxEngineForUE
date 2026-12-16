@@ -21,6 +21,10 @@ class VOICEVOXUECORE_API UVoicevoxLipSyncSubsystem : public UEngineSubsystem
 {
 	GENERATED_BODY()
 	
+	//----------------------------------------------------------------
+	// Variable
+	//----------------------------------------------------------------
+	
 	//! 母音に対するLipSyncのMap
 	TMap<FString, ELipSyncVowelType> VowelMap;
 	
@@ -47,8 +51,7 @@ public:
 	 * @brief VOICEVOXで取得したAudioQuery元に、中品質なLipSyncに必要なデータリストを取得
 	 * @param[in] AudioQuery AudioQuery構造体
 	 * @param[in] bIsSimple 簡易のリップシンクで再生するか
-	 * @param[in] PitchModulation USoundWave再生時のピッチ
 	 * @return AudioQuery情報を元に生成した、中品質のLipSyncに必要なデータリスト
 	 */
-	TArray<FVoicevoxLipSync> GetLipSyncList(FVoicevoxAudioQuery AudioQuery, bool bIsSimple = false, float PitchModulation = 1.0f);
+	TArray<FVoicevoxLipSync> GetLipSyncList(FVoicevoxAudioQuery AudioQuery, bool bIsSimple = false);
 };

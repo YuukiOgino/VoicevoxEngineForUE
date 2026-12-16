@@ -406,6 +406,23 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisCanc
 }
 
 /**
+ * @brief ストリーミングで音声合成を実行(Blueprint公開ノード)
+ */
+UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestStreamingSynthesis(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int StyleId, 
+	bool bEnableInterrogativeUpspeak, float StartOffset, float SegmentLength)
+{
+	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	Task->RequestType = 4;
+	Task->StyleId = StyleId;
+	Task->AudioQuery = AudioQuery;
+	Task->StartOffset = StartOffset;
+	Task->SegmentLength = SegmentLength;
+	Task->bEnableInterrogativeUpspeak = bEnableInterrogativeUpspeak;
+	Task->RegisterWithGameInstance(WorldContextObject);
+	return Task;
+}
+
+/**
  * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
  */
 UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, 
@@ -467,6 +484,10 @@ void UVoicevoxWepApiSynthesisTask::Activate()
 	else if (RequestType == 3)
 	{
 		Subsystem->RequestSynthesisMorphing(AudioQuery, StyleId, TargetSpeaker, MorphRate, bEnableInterrogativeUpspeak);
+	}
+	else if (RequestType == 4)
+	{
+		Subsystem->RequestStreamingSynthesis(AudioQuery, StyleId, bEnableInterrogativeUpspeak, StartOffset, SegmentLength);
 	}
 }
 
