@@ -15,6 +15,7 @@
 #include "Engine/Engine.h"
 #include "Sound/SoundWaveProcedural.h"
 #include "Subsystems/VoicevoxCoreSubsystem.h"
+#include "Subsystems/VoicevoxLipSyncSubsystem.h"
 
 DEFINE_LOG_CATEGORY(LogVoicevoxLipSync);
 
@@ -514,7 +515,7 @@ void UAbstractLipSyncAudioComponent::SetLipSyncDataToAudioQuery(const FVoicevoxA
 	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
 	// LipSyncに必要なデータを生成する
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
-	LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
+	LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
 	Algo::Reverse(LipSyncList);
 	LipSyncTime = 0.0f;
 }
@@ -530,7 +531,7 @@ void UAbstractLipSyncAudioComponent::SetLipSyncDataToAudioQueryAsset(UVoicevoxQu
 	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
 	// LipSyncに必要なデータを生成する
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
-	LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
+	LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
 	Algo::Reverse(LipSyncList);
 	LipSyncTime = 0.0f;
 }
@@ -563,7 +564,7 @@ void UAbstractLipSyncAudioComponent::ToSoundWave(const int64 SpeakerType, const 
 		bIsExecTts = true;
 
 		// LipSyncに必要なデータを生成する
-		LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
+		LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
 		Algo::Reverse(LipSyncList);
 		LipSyncTime = 0.0f;
 		// USoundWaveを生成する。Launch内でPlayを実行するとクラッシュするため、Play処理はTickComponentで行う

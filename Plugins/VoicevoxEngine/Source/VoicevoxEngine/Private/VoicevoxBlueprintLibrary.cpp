@@ -11,6 +11,7 @@
 #include "Audio.h"
 #include "Engine/Engine.h"
 #include "Subsystems/VoicevoxCoreSubsystem.h"
+#include "Subsystems/VoicevoxLipSyncSubsystem.h"
 
 /**
  * @brief 全てのVOICEVOX CORE 初期化が完了しているか
@@ -234,7 +235,7 @@ USoundWave* UVoicevoxBlueprintLibrary::CreateSoundWave(TArray<uint8> PCMData)
  */
 TArray<FVoicevoxLipSync> UVoicevoxBlueprintLibrary::GetLipSyncList(const FVoicevoxAudioQuery AudioQuery)
 {
-	return GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetLipSyncList(AudioQuery);
+	return GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery);
 }
 
 /**
