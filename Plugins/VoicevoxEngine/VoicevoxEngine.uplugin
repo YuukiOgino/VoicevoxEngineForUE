@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
-	"Version": 14,
-	"VersionName": "2.3",
+	"Version": 15,
+	"VersionName": "2.4",
 	"FriendlyName": "VoicevoxEngine",
 	"Description": "Voicevox Engine for UnrealEngine",
 	"Category": "TextToSpeech",
