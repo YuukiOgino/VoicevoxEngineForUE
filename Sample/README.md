@@ -112,7 +112,11 @@ sh MacGenerateProjectFile.sh 5.3
 > UE5.2～4では、XCode16以上では**ビルドに失敗します**。XCode14.x及びXCode15.xでビルドをしてください。<br/>
 > 過去バージョンは[Apple Developer](https://developer.apple.com/jp/xcode/resources/)にアクセスすれば入手できます。<br/>
 > ※サンプルプロジェクトはXCode15.4で確認しています
-> 
+
+> [!NOTE]
+> UE5.8～9では、XCode26以上では**ビルドに失敗します**。XCode26以上でビルドをしてください。<br/>
+
+> [!NOTE]
 > macOS 27 Golden Gateでは古いバージョンのXCodeは起動しなくなったため、ターミナルで切り替えてください。<br/><br/>
 > 以下、コマンド例です。最後にXCode15.4であるかを確認しています。<br/>
 > sudo xcode-select --switch /Applications/Xcode15.4.app/Contents/Developer<br/>
