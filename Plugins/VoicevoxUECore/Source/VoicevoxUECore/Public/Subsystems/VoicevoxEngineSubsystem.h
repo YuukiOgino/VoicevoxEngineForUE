@@ -27,7 +27,7 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TA
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTargetNative, FMorphableTarget);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveVersionNative, FString);
-DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersionNative, TArray<FString>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersionsNative, TArray<FString>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWordNative, FGuid);
 
@@ -36,13 +36,13 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveParseKanaError, FParseKanaBa
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveHttpStatusError, int, HttpStatus);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAudioQuery, FVoicevoxAudioQuery, AudioQuery);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveFrameAudioQuery, FVoicevoxFrameAudioQuery, FrameAudioQuery);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>, AccentPhrase);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhrase,const TArray<FVoicevoxAccentPhrase>&, AccentPhrase);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, EReplaceType, Type, TArray<FVoicevoxAccentPhrase>, AccentPhraseReplace);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, TArray<float>, SingFrame);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, const TArray<float>&, SingFrame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUserDict, UserDict);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTarget, FMorphableTarget, MorphableTarget);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveVersion, FString, Version);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersion, TArray<FString>, Versions);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersions, const TArray<FString>&, Versions);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWord, FGuid, UUID);
 
 //----------------------------------------------------------------
@@ -118,7 +118,7 @@ public:
 	FReceiveVersionNative ReceiveVersionNative;
 	
 	//! コアバージョン情報取得デリゲート(c++)
-	FReceiveCoreVersionNative ReceiveCoreVersionsNative;
+	FReceiveCoreVersionsNative ReceiveCoreVersionsNative;
 	
 	//! ユーザー辞書登録一覧取得デリゲート(c++)
 	FReceiveUserDictNative ReceiveUserDictNative;
@@ -172,7 +172,7 @@ public:
 	
 	//! コアバージョン情報取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
-	FReceiveCoreVersion ReceiveCoreVersions;	
+	FReceiveCoreVersions ReceiveCoreVersions;	
 	
 	//! ユーザー辞書登録一覧取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
