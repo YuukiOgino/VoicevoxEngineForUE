@@ -33,7 +33,7 @@
 > 過去バージョンは[Apple Developer](https://developer.apple.com/jp/xcode/resources/)にアクセスすれば入手できます。<br/>
 
 > [!NOTE]
-> MacでUE5.8、5.9はXCode26以上でないとビルドが通りません。
+> UE5.8、5.9はXCode26以上でないとビルドが通りません。
 
 # プラグイン構成
 
