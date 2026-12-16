@@ -485,6 +485,27 @@ FMorphableTarget FVoicevoxJsonObjectConverter::JsonObjectConverterToMorphableTar
 	const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
 	if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
 	{
+		if (TArray<TSharedPtr<FJsonValue>>* JsonArray = nullptr; JsonValue->TryGetArray(JsonArray))
+		{
+			for (const TSharedPtr<FJsonValue>& Element : *JsonArray)
+			{
+				if (TSharedPtr<FJsonObject>* Object; Element->TryGetObject(Object))
+				{
+					FAdditionalProperties AdditionalProperties;
+					for (const TPair<FString, TSharedPtr<FJsonValue>>& Value : Object->ToSharedRef()->Values)
+					{
+						TSharedPtr<FJsonObject>* IsMorphableObject;
+						if (Value.Value->TryGetObject(IsMorphableObject))
+						{
+							int32 StyleId = FCString::Atoi(*Value.Key);
+							AdditionalProperties.Is_MorphableCollapse.Add({StyleId, IsMorphableObject->ToSharedRef()->GetBoolField(TEXT("is_morphable"))}); 
+						}
+					}
+					
+					MorphableTarget.AdditionalProperties.Add(AdditionalProperties);
+				}
+			}
+		}
 	}
 	
 	return MorphableTarget;

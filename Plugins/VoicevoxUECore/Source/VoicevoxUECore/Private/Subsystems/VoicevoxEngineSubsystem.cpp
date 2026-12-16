@@ -351,7 +351,7 @@ void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
 }
 
 /**
- * @brief
+ * @brief モーフィング可リスト受信コールバック関数
  */
 void UVoicevoxEngineSubsystem::OnReceiveMorphableTarget(FMorphableTarget MorphableTarget)
 {
