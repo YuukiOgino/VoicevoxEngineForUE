@@ -1,32 +1,24 @@
 // Copyright Yuuki Ogino. All Rights Reserved.
 
 /**
- * @brief VOICEVOXのWeb APIを実行する基礎Subsystem CPPファイル
+ * @brief VOICEVOXのHTTP APIを実行する基礎Subsystem CPPファイル
  * @author Yuuki Ogino
  */
 
-#include "Subsystems/VoicevoxWebApiSubsystem.h"
+#include "Subsystems/VoicevoxHttpApiSubsystem.h"
 #include "HttpModule.h"
 #include "Interfaces/IHttpResponse.h"
 
-DEFINE_LOG_CATEGORY(LogVoicevoxWebApi);
+DEFINE_LOG_CATEGORY(LogVoicevoxHttpApi);
 
 //--------------------------------
 // 通信設定関連
 //--------------------------------
 
 /**
- * @brief 接続先のURLをセットする
- */
-void UVoicevoxWebApiSubsystem::SetBaseUrl(const FString& NewBaseUrl)
-{
-	BaseUrl = NewBaseUrl;
-}
-
-/**
  * @brief 使用するVOICEVOX COREバージョンをセットする
  */
-void UVoicevoxWebApiSubsystem::SetCoreVersion(const FString& Version)
+void UVoicevoxHttpApiSubsystem::SetCoreVersion(const FString& Version)
 {
 	CoreVersion = Version;
 }
@@ -34,7 +26,7 @@ void UVoicevoxWebApiSubsystem::SetCoreVersion(const FString& Version)
 /**
  * @brief タイムアウト秒数をセットする
  */
-void UVoicevoxWebApiSubsystem::SetTimeOut(const float Secs)
+void UVoicevoxHttpApiSubsystem::SetTimeOut(const float Secs)
 {
 	TimeoutSecs = Secs;
 }
@@ -46,7 +38,7 @@ void UVoicevoxWebApiSubsystem::SetTimeOut(const float Secs)
 /**
  * @brief サーバー通信を実施
  */
-void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FResponsesCallback& Callback) const
+void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FResponsesCallback& Callback) const
 {
 	Send(Api, Verb, Query, TEXT(""), Callback);
 }
@@ -54,7 +46,7 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 /**
  * @brief サーバー通信を実施
  */
-void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const
+void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesCallback Callback) const
 {
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
@@ -112,23 +104,23 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 			switch (HttpRequest->GetStatus()) 
 			{
 				case EHttpRequestStatus::Failed_ConnectionError:
-					UE_LOG(LogVoicevoxWebApi, Error, TEXT("Connection failed."));
+					UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Connection failed."));
 					break;
 				case EHttpRequestStatus::Failed:
-					UE_LOG(LogVoicevoxWebApi, Error, TEXT("Failed."));
+					UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Failed."));
 					break;
 				default:
 					break;
 			}
 			
-			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
+			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
 		}
 		
 		// バリデートエラーの場合はJSONをログに表示(実験機能は404で返ってくるので特例処置)
 		if  (Code == 422 || Code == 404)
 		{
-			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
-			UE_LOG(LogVoicevoxWebApi, Error, TEXT("%s"), *Json);
+			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
+			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("%s"), *Json);
 		}
 		
 		Callback(Code, Json);
@@ -140,7 +132,7 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 /**
  * @brief サーバー通信を実施（バイナリデータ取得）
  */
-void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const
+void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRequestVerb Verb, const FString& Query, const FString& Body, FResponsesWavCallback Callback) const
 {
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
@@ -182,25 +174,25 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 			switch (HttpRequest->GetStatus()) 
 			{
 			case EHttpRequestStatus::Failed_ConnectionError:
-				UE_LOG(LogVoicevoxWebApi, Error, TEXT("Connection failed."));
+				UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Connection failed."));
 				break;
 			case EHttpRequestStatus::Failed:
-				UE_LOG(LogVoicevoxWebApi, Error, TEXT("Failed."));
+				UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Failed."));
 				break;
 			default:
 				break;
 			}
 			
 			Json = HttpResponse->GetContentAsString();
-			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
+			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
 		}
 			
 		// バリデートエラーの場合はJSONをログに表示(実験機能は404で返ってくるので特例処置)
 		if  (Code == 422 || Code == 404)
 		{
 			Json = HttpResponse->GetContentAsString();
-			UE_LOG(LogVoicevoxWebApi, Error, TEXT("ResponseCode : %d"), Code);
-			UE_LOG(LogVoicevoxWebApi, Error, TEXT("%s"), *Json);
+			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
+			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("%s"), *Json);
 		}
 		else if (Code == 200)
 		{
@@ -216,7 +208,7 @@ void UVoicevoxWebApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxReq
 /**
  * @brief HTTPページ表示
  */
-void UVoicevoxWebApiSubsystem::LaunchURL(const VoicevoxWebApi Api) const
+void UVoicevoxHttpApiSubsystem::LaunchURL(const VoicevoxWebApi Api) const
 {
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())

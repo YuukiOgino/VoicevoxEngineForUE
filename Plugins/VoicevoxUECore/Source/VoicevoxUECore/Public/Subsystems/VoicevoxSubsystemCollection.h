@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "VoicevoxWebApiSubsystem.h"
+#include "VoicevoxHttpApiSubsystem.h"
 #include "Subsystems/VoicevoxNativeCoreSubsystem.h"
 #include "Subsystems/SubsystemCollection.h"
 
@@ -82,5 +82,5 @@ public:
 	/**
 	 * @brief コンストラクタ
 	 */
-	FVoicevoxWebSubsystemCollection() : FSubsystemCollectionBase(UVoicevoxWebApiSubsystem::StaticClass()) {}
+	FVoicevoxWebSubsystemCollection() : FSubsystemCollectionBase(UVoicevoxHttpApiSubsystem::StaticClass()) {}
 };

@@ -1,8 +1,8 @@
 // Copyright Yuuki Ogino. All Rights Reserved.
 
 /**
- * @headerfile VoicevoxWebApiSubsystem.h
- * @brief VOICEVOXのWeb APIを実行する基礎Subsystemヘッダーファイル
+ * @headerfile VoicevoxHttpApiSubsystem.h
+ * @brief VOICEVOXのHttp APIを実行する基礎Subsystemヘッダーファイル
  * @author Yuuki Ogino
  */
 
@@ -11,7 +11,7 @@
 #include "CoreMinimal.h"
 #include "VoicevoxApiDefined.h"
 #include "VoicevoxUEDefined.h"
-#include "VoicevoxWebApiSubsystem.generated.h"
+#include "VoicevoxHttpApiSubsystem.generated.h"
 
 /**
  * @typedef FResponsesCallback
@@ -26,11 +26,11 @@ using FResponsesCallback = TFunction<void(const int, const FString&)>;
 using FResponsesWavCallback = TFunction<void(const int, TArray<uint8>, const FString&)>;
 
 /**
- * @class UVoicevoxWebApiSubsystem
- * @brief VOICEVOXのWeb APIを実行する基礎Subsystemクラス
+ * @class UVoicevoxHttpApiSubsystem
+ * @brief VOICEVOXのHTTP APIを実行する基礎Subsystemクラス
  */
 UCLASS(Abstract, MinimalAPI)
-class UVoicevoxWebApiSubsystem : public USubsystem
+class UVoicevoxHttpApiSubsystem : public USubsystem
 {
 	GENERATED_BODY()
 	
@@ -81,14 +81,14 @@ protected:
 	 * @brief コンストラクタ
 	 * @param Overrides 
 	 */
-	explicit UVoicevoxWebApiSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides) : ApiNameMap(CreateMap(Overrides)) {}
+	explicit UVoicevoxHttpApiSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides) : ApiNameMap(CreateMap(Overrides)) {}
 	
 public:
 	
 	/**
 	 * @brief コンストラクタ
 	 */
-	UVoicevoxWebApiSubsystem():ApiNameMap({}){}
+	UVoicevoxHttpApiSubsystem():ApiNameMap({}){}
 
 protected:
 	
@@ -141,7 +141,10 @@ public:
 	 * @brief 接続先のURLをセットする
 	 * @param NewBaseUrl : 接続先のURL（デフォルトはhttp://127.0.0.1:50021/）
 	 */
-	void SetBaseUrl(const FString& NewBaseUrl);
+	virtual void SetBaseUrl(const FString& NewBaseUrl)
+	{
+		BaseUrl = NewBaseUrl;
+	}
 	
 	/**
 	 * @brief 使用するVOICEVOX COREバージョンをセットする
@@ -323,4 +326,4 @@ public:
 	
 };
 
-DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxWebApi, Log, All);
+DECLARE_LOG_CATEGORY_EXTERN(LogVoicevoxHttpApi, Log, All);

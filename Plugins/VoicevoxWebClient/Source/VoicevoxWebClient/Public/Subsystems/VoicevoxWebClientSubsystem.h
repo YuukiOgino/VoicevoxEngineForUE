@@ -8,7 +8,7 @@
 #pragma once
 
 #include "Subsystems/VoicevoxEngineOssSubsystem.h"
-#include "Subsystems/VoicevoxWebApiSubsystem.h"
+#include "Subsystems/VoicevoxHttpApiSubsystem.h"
 #include "VoicevoxWebClientSubsystem.generated.h"
 
 //------------------------------------------------------------------------

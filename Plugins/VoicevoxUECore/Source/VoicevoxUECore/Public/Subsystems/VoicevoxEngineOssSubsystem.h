@@ -9,7 +9,7 @@
 
 #include "CoreMinimal.h"
 #include "VoicevoxUEDefined.h"
-#include "VoicevoxWebApiSubsystem.h"
+#include "VoicevoxHttpApiSubsystem.h"
 #include "VoicevoxEngineOssSubsystem.generated.h"
 
 //----------------------------------------------------------------
@@ -34,7 +34,7 @@ DECLARE_DELEGATE_OneParam(ReceiveUserDictWord, FGuid);
  * @brief VOICEVOX Engine OSSのAPIを実行する基礎Subsystemクラス
  */
 UCLASS(Abstract, MinimalAPI)
-class UVoicevoxEngineOssSubsystem : public UVoicevoxWebApiSubsystem
+class UVoicevoxEngineOssSubsystem : public UVoicevoxHttpApiSubsystem
 {
 	GENERATED_BODY()
 	
@@ -97,7 +97,7 @@ protected:
 	/**
 	 * @brief コンストラクタ
 	 */
-	explicit UVoicevoxEngineOssSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides):UVoicevoxWebApiSubsystem(Overrides){}
+	explicit UVoicevoxEngineOssSubsystem(const TMap<VoicevoxWebApi, FString>& Overrides):UVoicevoxHttpApiSubsystem(Overrides){}
 	
 public:
 	
