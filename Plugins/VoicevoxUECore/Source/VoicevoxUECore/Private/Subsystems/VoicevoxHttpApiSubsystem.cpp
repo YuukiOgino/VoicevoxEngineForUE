@@ -103,14 +103,14 @@ void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRe
 		{
 			switch (HttpRequest->GetStatus()) 
 			{
-				case EHttpRequestStatus::Failed_ConnectionError:
-					UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Connection failed."));
-					break;
-				case EHttpRequestStatus::Failed:
-					UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Failed."));
-					break;
-				default:
-					break;
+			case EHttpRequestStatus::Failed_ConnectionError:
+				ShowHttpErrorMessage(TEXT("Connection failed."));
+				break;
+			case EHttpRequestStatus::Failed:
+				ShowHttpErrorMessage(TEXT("Failed."));
+				break;
+			default:
+				break;
 			}
 			
 			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
@@ -119,8 +119,9 @@ void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRe
 		// バリデートエラーの場合はJSONをログに表示(実験機能は404で返ってくるので特例処置)
 		if  (Code == 422 || Code == 404)
 		{
-			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
-			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("%s"), *Json);
+			const FString Message = FString::Printf(TEXT("ResponseCode : %d"), Code);
+			ShowHttpErrorMessage(Message);
+			ShowHttpErrorMessage(Json);
 		}
 		
 		Callback(Code, Json);
@@ -174,25 +175,27 @@ void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRe
 			switch (HttpRequest->GetStatus()) 
 			{
 			case EHttpRequestStatus::Failed_ConnectionError:
-				UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Connection failed."));
+				ShowHttpErrorMessage(TEXT("Connection failed."));
 				break;
 			case EHttpRequestStatus::Failed:
-				UE_LOG(LogVoicevoxHttpApi, Error, TEXT("Failed."));
+				ShowHttpErrorMessage(TEXT("Failed."));
 				break;
 			default:
 				break;
 			}
 			
 			Json = HttpResponse->GetContentAsString();
-			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
+			const FString Message = FString::Printf(TEXT("Failed ResponseCode : %d"), Code);
+			ShowHttpErrorMessage(Message);
 		}
 			
 		// バリデートエラーの場合はJSONをログに表示(実験機能は404で返ってくるので特例処置)
 		if  (Code == 422 || Code == 404)
 		{
 			Json = HttpResponse->GetContentAsString();
-			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("ResponseCode : %d"), Code);
-			UE_LOG(LogVoicevoxHttpApi, Error, TEXT("%s"), *Json);
+			const FString Message = FString::Printf(TEXT("ResponseCode : %d"), Code);
+			ShowHttpErrorMessage(Message);
+			ShowHttpErrorMessage(Json);
 		}
 		else if (Code == 200)
 		{
@@ -218,4 +221,16 @@ void UVoicevoxHttpApiSubsystem::LaunchURL(const VoicevoxWebApi Api) const
 	
 	const FString Url = FString::Printf(TEXT("%s%s"), *BaseUrl, *ApiName);
 	FPlatformProcess::LaunchURL(*Url, nullptr, nullptr);
+}
+
+/**
+ * @brief 受信時に取得したエラーメッセージを表示
+ * @param[in] MessageFormat : エラーメッセージのフォーマット
+ */
+void UVoicevoxHttpApiSubsystem::ShowHttpErrorMessage(const FString& MessageFormat)
+{
+	UE_LOG(LogVoicevoxHttpApi, Error, TEXT("%s"), *MessageFormat);
+	const FColor Col = FColor::Red;
+	const FVector2D Scl = FVector2D(1.0f, 1.0f);
+	GEngine->AddOnScreenDebugMessage(-1, 3.0f, Col, *MessageFormat, true, Scl);
 }

@@ -131,6 +131,12 @@ protected:
 	 */
 	void LaunchURL(VoicevoxWebApi Api) const;
 	
+	/**
+	 * @brief 受信時に取得したエラーメッセージを表示
+	 * @param[in] MessageFormat : エラーメッセージのフォーマット
+	 */
+	VOICEVOXUECORE_API static void ShowHttpErrorMessage(const FString& MessageFormat);	
+	
 public:
 	
 	//--------------------------------
