@@ -233,12 +233,24 @@ void UVoicevoxWebApiObject::RequestSynthesis(const FVoicevoxAudioQuery& AudioQue
 /**
  * @brief AudioQueryを音声データに変換する。(キャンセル可能)
  */
-void UVoicevoxWebApiObject::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak)
+void UVoicevoxWebApiObject::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
 {
 	for (const auto Element : SubsystemClasses)
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+	}
+}
+
+/**
+ * @brief 複数まとめて音声合成する
+ */
+void UVoicevoxWebApiObject::RequestMultiSynthesis(const TArray<FVoicevoxAudioQuery>& AudioQueryList, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestMultiSynthesis(AudioQueryList, StyleId, bEnableInterrogativeUpspeak);
 	}
 }
 

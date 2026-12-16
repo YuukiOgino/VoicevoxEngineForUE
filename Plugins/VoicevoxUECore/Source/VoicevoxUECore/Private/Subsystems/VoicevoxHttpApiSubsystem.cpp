@@ -51,7 +51,8 @@ void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRe
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
 	{
-		Callback(404, TEXT(""));
+		ShowHttpErrorMessage(TEXT("No HTTP API"));
+		Callback(404, TEXT("No HTTP API"));
 		return;
 	}
 	
@@ -138,7 +139,8 @@ void UVoicevoxHttpApiSubsystem::Send(const VoicevoxWebApi Api, const EVoicevoxRe
 	const FString ApiName = *ApiNameMap.Find(Api);
 	if (ApiName.IsEmpty())
 	{
-		Callback(404, {}, TEXT(""));
+		ShowHttpErrorMessage(TEXT("No HTTP API"));
+		Callback(404, {}, TEXT("No HTTP API"));
 		return;
 	}
 	

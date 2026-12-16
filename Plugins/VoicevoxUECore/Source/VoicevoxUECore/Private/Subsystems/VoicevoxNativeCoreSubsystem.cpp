@@ -1010,7 +1010,7 @@ TArray<uint8> UVoicevoxNativeCoreSubsystem::RunSynthesis(const char* AudioQueryJ
 TArray<uint8> UVoicevoxNativeCoreSubsystem::RunSynthesis(const FVoicevoxAudioQuery& AudioQuery, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak)
 {
 	FString OutputJson = "";
-	FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(AudioQuery, OutputJson);
+	FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQuery, OutputJson);
 	
 	TArray<uint8> OutputWAV = RunSynthesis(TCHAR_TO_UTF8(*OutputJson), StyleId, bEnableInterrogativeUpspeak);
 	return OutputWAV;

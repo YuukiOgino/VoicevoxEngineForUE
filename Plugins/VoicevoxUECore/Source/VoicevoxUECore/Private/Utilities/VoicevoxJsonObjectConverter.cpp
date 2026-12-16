@@ -11,7 +11,38 @@
 /**
  * @brief AudioQueryをJSON(AudioQuery型)へ変換する
  */
-bool FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(const FVoicevoxAudioQuery& AudioQuery, FString& OutJsonString)
+bool FVoicevoxJsonObjectConverter::AudioQueryToJsonString(const FVoicevoxAudioQuery& AudioQuery, FString& OutJsonString)
+{
+	const TSharedRef<FJsonObject> JsonObject = AudioQueryToJsonObject(AudioQuery);
+	const auto Writer = TJsonWriterFactory<>::Create(&OutJsonString);
+	FJsonSerializer::Serialize(JsonObject, Writer);
+	return true;
+}
+
+/**
+ * @brief AudioQueryの配列をJSON(AudioQuery型の配列)へ変換する
+ * @param [in] AudioQueryList : 音声合成用のクエリの配列
+ * @param [out] OutJsonString : JSON(AudioQuery型の配列)
+ * @return 出力処理が成功したか
+ */
+bool FVoicevoxJsonObjectConverter::AudioQueryToJsonString(const TArray<FVoicevoxAudioQuery>& AudioQueryList, FString& OutJsonString)
+{
+	// JSON値配列を作成
+	TArray<TSharedPtr<FJsonValue>> JsonArray;
+	for (auto Value : AudioQueryList)
+	{
+		JsonArray.Add(MakeShared<FJsonValueObject>(AudioQueryToJsonObject(Value)));
+	}
+		
+	const auto Writer = TJsonWriterFactory<>::Create(&OutJsonString);
+	FJsonSerializer::Serialize(JsonArray, Writer);
+	return true;
+}
+
+/**
+ * @brief AudioQueryをJJsonObjectへ変換する
+ */
+TSharedRef<FJsonObject> FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(const FVoicevoxAudioQuery& AudioQuery)
 {
 	const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
 	
@@ -34,10 +65,7 @@ bool FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(const FVoicevoxAudioQu
 	JsonObject->SetNumberField(TEXT("outputSamplingRate"),  AudioQuery.OutputSamplingRate);
 	JsonObject->SetBoolField(TEXT("outputStereo"),  AudioQuery.bOutputStereo);
 	JsonObject->SetStringField(TEXT("kana"),  AudioQuery.Kana);
-	
-	const auto Writer = TJsonWriterFactory<>::Create(&OutJsonString);
-	FJsonSerializer::Serialize(JsonObject, Writer);
-	return true;
+	return JsonObject;
 }
 
 /**

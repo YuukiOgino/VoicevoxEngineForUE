@@ -33,7 +33,7 @@ bool FVoicevoxCoreAQSimpleTest::RunTest(const FString& Parameters)
 			
 			// JSONに変換して正しい型になっているかをチェックする
 			FString OutputJson = "";
-			FVoicevoxJsonObjectConverter::AudioQueryToJsonObject(AudioQuery, OutputJson);
+			FVoicevoxJsonObjectConverter::AudioQueryToJsonString(AudioQuery, OutputJson);
 
 			const VoicevoxResultCode Code = GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->VoicevoxValidate(EVoicevoxCoreValidateType::AudioQuery, OutputJson);
 			if (Code == VoicevoxResultCode::VOICEVOX_RESULT_INVALID_AUDIO_QUERY_ERROR)

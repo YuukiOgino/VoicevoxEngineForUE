@@ -2,7 +2,7 @@
 
 /**
  * @headerfile VoicevoxEngineSubsystem.h
- * @brief  各VOICEVOX EngineのWeb APIを呼び出すSubsystemヘッダーファイル
+ * @brief  各VOICEVOX EngineのHTTP APIを呼び出すSubsystemヘッダーファイル
  * @author Yuuki Ogino
  */
 #pragma once
@@ -302,6 +302,14 @@ public:
 	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
 	void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, int StyleId, bool bEnableInterrogativeUpspeak) const;
+	
+	/**
+	 * @brief 複数まとめて音声合成する
+	 * @param[in] AudioQueryList AudioQueryの配列
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	void RequestMultiSynthesis(const TArray<FVoicevoxAudioQuery>& AudioQueryList, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) const;
 	
 	/**
 	 * @brief ストリーミングで音声合成を実行

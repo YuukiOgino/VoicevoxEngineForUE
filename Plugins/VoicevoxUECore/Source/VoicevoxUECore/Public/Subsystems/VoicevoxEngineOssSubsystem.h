@@ -186,6 +186,14 @@ public:
 	VOICEVOXUECORE_API virtual void RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;
 
 	/**
+	 * @brief 複数まとめて音声合成する
+	 * @param[in] AudioQueryList AudioQueryの配列
+	 * @param[in] StyleId スタイルID
+	 * @param[in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
+	 */
+	VOICEVOXUECORE_API virtual void RequestMultiSynthesis(const TArray<FVoicevoxAudioQuery>& AudioQueryList, VoicevoxStyleId StyleId, bool bEnableInterrogativeUpspeak) override;	
+	
+	/**
 	 * @brief ストリーミングで音声合成を実行
 	 * @param [in] AudioQuery AudioQuery
 	 * @param [in] StyleId スタイルID

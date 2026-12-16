@@ -23,7 +23,15 @@ public:
 	 * @param [out] OutJsonString : JSON(AudioQuery型)
 	 * @return 出力処理が成功したか
 	 */
-	static bool AudioQueryToJsonObject(const FVoicevoxAudioQuery& AudioQuery, FString& OutJsonString);
+	static bool AudioQueryToJsonString(const FVoicevoxAudioQuery& AudioQuery, FString& OutJsonString);
+	
+	/**
+	 * @brief AudioQueryの配列をJSON(AudioQuery型の配列)へ変換する
+	 * @param [in] AudioQueryList : 音声合成用のクエリの配列
+	 * @param [out] OutJsonString : JSON(AudioQuery型の配列)
+	 * @return 出力処理が成功したか
+	 */
+	static bool AudioQueryToJsonString(const TArray<FVoicevoxAudioQuery>& AudioQueryList, FString& OutJsonString);
 	
 	/**
 	 * @brief AccentPhraseをJSON(AccentPhrase型)へ変換する
@@ -137,6 +145,13 @@ public:
 	static FParseKanaBadRequestCollapse JsonObjectConverterToParseKananError(const FString& JsonString);
 	
 private:
+	
+	/**
+	 * @brief AudioQueryをJJsonObjectへ変換する
+	 * @param [in] AudioQuery : 音声合成用のクエリ
+	 * @return AudioQueryを変換したJsonObject
+	 */
+	static TSharedRef<FJsonObject> AudioQueryToJsonObject(const FVoicevoxAudioQuery& AudioQuery);
 	
 	/**
 	 * @brief AccentPhraseをJsonObjectへ変換する

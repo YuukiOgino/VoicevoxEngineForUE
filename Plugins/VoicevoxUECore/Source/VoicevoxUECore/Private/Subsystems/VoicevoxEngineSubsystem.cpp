@@ -1,12 +1,10 @@
 // Copyright Yuuki Ogino. All Rights Reserved.
 
 /**
- * @brief  各VOICEVOX EngineのWeb APIを呼び出すSubsystem CPPファイル
+ * @brief  各VOICEVOX EngineのHTTP APIを呼び出すSubsystem CPPファイル
  * @author Yuuki Ogino
  */
 #include "Subsystems/VoicevoxEngineSubsystem.h"
-
-#include "Utilities/VoicevoxUserDictUUIDConverter.h"
 
 //--------------------------------
 // override
@@ -147,6 +145,14 @@ void UVoicevoxEngineSubsystem::RequestSynthesis(const FVoicevoxAudioQuery& Audio
 void UVoicevoxEngineSubsystem::RequestSynthesisCancellable(const FVoicevoxAudioQuery& AudioQuery, const int StyleId, const bool bEnableInterrogativeUpspeak) const
 {
 	WebInstance->RequestSynthesisCancellable(AudioQuery, StyleId, bEnableInterrogativeUpspeak);
+}
+
+/**
+ * @brief 複数まとめて音声合成する
+ */
+void UVoicevoxEngineSubsystem::RequestMultiSynthesis(const TArray<FVoicevoxAudioQuery>& AudioQueryList, const VoicevoxStyleId StyleId, const bool bEnableInterrogativeUpspeak) const
+{
+	WebInstance->RequestMultiSynthesis(AudioQueryList, StyleId, bEnableInterrogativeUpspeak);
 }
 
 /**
