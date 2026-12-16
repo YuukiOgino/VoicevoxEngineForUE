@@ -194,6 +194,22 @@ void UVoicevoxEngineSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuer
 //--------------------------------
 
 /**
+ * @brief エンジンのバージョンを取得
+ */
+void UVoicevoxEngineSubsystem::RequestVersions() const
+{
+	WebInstance->RequestVersions();
+}
+	
+/**
+ * @brief 利用可能なコアのバージョン一覧を取得
+ */
+void UVoicevoxEngineSubsystem::RequestCoreVersions() const
+{
+	WebInstance->RequestCoreVersions();
+}
+
+/**
  * @brief ポータルページを返す。
  */
 void UVoicevoxEngineSubsystem::RequestPortalPage() const
@@ -357,6 +373,25 @@ void UVoicevoxEngineSubsystem::OnReceiveMorphableTarget(FMorphableTarget Morphab
 {
 	ReceiveMorphableTargetNative.Broadcast(MorphableTarget);
 	ReceiveMorphableTarget.Broadcast(MorphableTarget);
+}
+
+/**
+ * @brief エンジンバージョン受信コールバック関数
+ * @param Version
+ */
+void UVoicevoxEngineSubsystem::OnReceiveVersion(FString Version)
+{
+	ReceiveVersionNative.Broadcast(Version);
+	ReceiveVersion.Broadcast(Version);
+}
+
+/**
+ * @brief コアバージョン情報受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveCoreVersions(TArray<FString> Versions)
+{
+	ReceiveCoreVersionNative.Broadcast(Versions);
+	ReceiveCoreVersion.Broadcast(Versions);
 }
 
 /**

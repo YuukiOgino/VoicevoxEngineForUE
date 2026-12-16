@@ -206,6 +206,16 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	//--------------------------------
 
 	/**
+	 * @brief エンジンのバージョンを取得
+	 */
+	void RequestVersions();
+	
+	/**
+	 * @brief 利用可能なコアのバージョン一覧を取得
+	 */
+	void RequestCoreVersions();
+	
+	/**
 	 * @brief ポータルページを返す。
 	 */
 	void RequestPortalPage();	

@@ -569,7 +569,7 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 			{
 				VoicevoxErrorResultNotification(JsonString);
 				break;
-			}
+			}		
 			default:
 			{
 				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
@@ -582,6 +582,64 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 //--------------------------------
 // その他
 //--------------------------------
+
+/**
+ * @brief エンジンのバージョンを取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestVersions()
+{
+	Send(EVoicevoxHttpApi::Version, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveVersionDelegate.ExecuteIfBound(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
+ * @brief 利用可能なコアのバージョン一覧を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestCoreVersions()
+{
+	Send(EVoicevoxHttpApi::Core_Versions, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				TArray<FString> VersionList{};
+				const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(JsonString);
+				if (TSharedPtr<FJsonValue> JsonValue; FJsonSerializer::Deserialize(Reader, JsonValue) && JsonValue.IsValid())
+				{
+					if (const TArray<TSharedPtr<FJsonValue>>* JsonArray = nullptr; JsonValue->TryGetArray(JsonArray))
+					{
+						for (const TSharedPtr<FJsonValue>& Element : *JsonArray)
+						{
+							VersionList.Add(Element->AsString());
+						}
+					}
+				}
+				ReceiveCoreVersionDelegate.ExecuteIfBound(VersionList);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
 
 /**
  * @brief ポータルページを返す。

@@ -290,6 +290,16 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief エンジンのバージョンを取得
+	 */
+	virtual void RequestVersions() {}
+	
+	/**
+	 * @brief 利用可能なコアのバージョン一覧を取得
+	 */
+	virtual void RequestCoreVersions() {}
+	
+	/**
 	 * @brief ポータルページを返す。
 	 */
 	virtual void RequestPortalPage() {}

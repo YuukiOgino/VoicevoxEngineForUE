@@ -42,6 +42,8 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
 		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
 		Subsystem->ReceiveMorphableTargetDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveMorphableTarget);
+		Subsystem->ReceiveVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveVersion);
+		Subsystem->ReceiveCoreVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveCoreVersions);
 		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
 		Subsystem->ReceiveUserDictWordDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDictWord);
 	}
@@ -68,6 +70,8 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveSingFrameDelegate.Unbind();
 		Subsystem->ReceiveWavDelegate.Unbind();
 		Subsystem->ReceiveMorphableTargetDelegate.Unbind();
+		Subsystem->ReceiveVersionDelegate.Unbind();
+		Subsystem->ReceiveCoreVersionDelegate.Unbind();
 		Subsystem->ReceiveUserDictDelegate.Unbind();
 		Subsystem->ReceiveUserDictWordDelegate.Unbind();
 	}
@@ -307,6 +311,30 @@ void UVoicevoxWebApiObject::RequestSynthesisMorphing(const FVoicevoxAudioQuery& 
 //--------------------------------
 // その他
 //--------------------------------
+
+/**
+ * @brief エンジンのバージョンを取得
+ */
+void UVoicevoxWebApiObject::RequestVersions()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestVersions();
+	}
+}
+	
+/**
+ * @brief 利用可能なコアのバージョン一覧を取得
+ */
+void UVoicevoxWebApiObject::RequestCoreVersions()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestCoreVersions();
+	}
+}
 
 /**
  * @brief ポータルページを返す。

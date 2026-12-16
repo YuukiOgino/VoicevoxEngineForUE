@@ -26,6 +26,8 @@ DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoic
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
 DECLARE_DELEGATE_OneParam(ReceiveMorphableTarget, FMorphableTarget);
+DECLARE_DELEGATE_OneParam(ReceiveVersion, FString);
+DECLARE_DELEGATE_OneParam(ReceiveCoreVersion, TArray<FString>);
 DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_DELEGATE_OneParam(ReceiveUserDictWord, FGuid);
 
@@ -75,8 +77,14 @@ public:
 	//! Wavファイル取得デリゲート
 	ReceiveWav ReceiveWavDelegate;
 	
-	//! 
+	//! モーフィング可リスト取得デリゲート
 	ReceiveMorphableTarget ReceiveMorphableTargetDelegate;
+	
+	//! エンジンバージョン取得デリゲート
+	ReceiveVersion ReceiveVersionDelegate;
+	
+	//! コアバージョン取得デリゲート
+	ReceiveCoreVersion ReceiveCoreVersionDelegate;
 	
 	//! ユーザー辞書登録一覧取得デリゲート
 	ReceiveUserDict ReceiveUserDictDelegate;
@@ -232,6 +240,16 @@ public:
 	// その他
 	//--------------------------------
 
+	/**
+	 * @brief エンジンのバージョンを取得
+	 */
+	VOICEVOXUECORE_API virtual void RequestVersions() override;
+	
+	/**
+	 * @brief 利用可能なコアのバージョン一覧を取得
+	 */
+	VOICEVOXUECORE_API virtual void RequestCoreVersions() override;
+	
 	/**
 	 * @brief ポータルページを返す。
 	 */

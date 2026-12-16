@@ -26,6 +26,8 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplace
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTargetNative, FMorphableTarget);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveVersionNative, FString);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersionNative, TArray<FString>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWordNative, FGuid);
 
@@ -39,6 +41,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, ERepla
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, TArray<float>, SingFrame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUserDict, UserDict);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTarget, FMorphableTarget, MorphableTarget);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveVersion, FString, Version);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersion, TArray<FString>, Versions);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWord, FGuid, UUID);
 
 //----------------------------------------------------------------
@@ -110,6 +114,12 @@ public:
 	//! モーフィング可能リスト取得デリゲート(c++)
 	FReceiveMorphableTargetNative ReceiveMorphableTargetNative;
 	
+	//! エンジンバージョン取得デリゲート(c++)
+	FReceiveVersionNative ReceiveVersionNative;
+	
+	//! コアバージョン情報取得デリゲート(c++)
+	FReceiveCoreVersionNative ReceiveCoreVersionNative;
+	
 	//! ユーザー辞書登録一覧取得デリゲート(c++)
 	FReceiveUserDictNative ReceiveUserDictNative;
 	
@@ -155,6 +165,14 @@ public:
 	//! モーフィング可能リスト取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveMorphableTarget ReceiveMorphableTarget;
+	
+	//! エンジンバージョン取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveVersion ReceiveVersion;
+	
+	//! コアバージョン情報取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveCoreVersion ReceiveCoreVersion;	
 	
 	//! ユーザー辞書登録一覧取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -353,6 +371,18 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief エンジンのバージョンを取得
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestVersions"))		
+	void RequestVersions() const;
+	
+	/**
+	 * @brief 利用可能なコアのバージョン一覧を取得
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestCoreVersions"))		
+	void RequestCoreVersions() const;
+	
+	/**
 	 * @brief ポータルページを返す。
 	 */
 	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestPortalPage"))	
@@ -494,13 +524,27 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveMorphableTarget(FMorphableTarget MorphableTarget);
+
+	/**
+	 * @brief エンジンバージョン受信コールバック関数
+	 * @param Version
+	 */
+	UFUNCTION()
+	void OnReceiveVersion(FString Version);
+	
+	/**
+	 * @brief コアバージョン情報受信コールバック関数
+	 * @param Versions 
+	 */
+	UFUNCTION()
+	void OnReceiveCoreVersions(TArray<FString> Versions);
 	
 	/**
 	 * @brief ユーザー辞書登録一覧受信コールバック関数
 	 * @param Dict 
 	 */
 	UFUNCTION()
-	void OnReceiveUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> Dict);
+	void OnReceiveUserDict(TMap<FGuid, FVoicevoxRegisteredUserDictWord> Dict);	
 	
 	/**
 	 * @brief ユーザー辞書登録一覧受信コールバック関数
