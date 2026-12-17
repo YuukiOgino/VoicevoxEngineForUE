@@ -672,28 +672,6 @@ struct FVoicevoxPreset
 };
 
 /**
- * @struct FVoicevoxCoreProperty
- * @brief VOICEVOXのプロパティ情報をまとめた構造体
- */
-USTRUCT(BlueprintType)
-struct FVoicevoxCoreProperty
-{
-	GENERATED_USTRUCT_BODY()
-
-	//! VOICEVOX CORE バージョン
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
-	FString Version;
-
-	//! サポートデバイス情報
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
-	FVoicevoxSupportedDevices SupportedDevices;
-
-	//! GPUモードフラグ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
-	bool IsGpuMode = false;
-};
-
-/**
  * @struct FVoicevoxCoreUserDictWord
  * @brief ユーザー辞書の単語。(blueprint用)
  */
