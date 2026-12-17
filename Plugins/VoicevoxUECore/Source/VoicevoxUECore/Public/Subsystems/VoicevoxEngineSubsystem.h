@@ -398,6 +398,28 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
+	 * @param[in] Text 判定する対象の文字列
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestValidateKana"))	
+	void RequestValidateKana(const FString& Text) const;
+	
+	/**
+	 * @brief 指定されたスタイルを初期化します。
+	 * @param [in] StyleId : スタイルID
+	 * @param [in] bSkipReInit : 既に初期化済みのスタイルの再初期化をスキップするかどうか 
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestInitializeSpeaker"))	
+	void RequestInitializeSpeaker(int StyleId, bool bSkipReInit) const;	
+	
+	/**
+	 * @brief 指定されたスタイルが初期化されているかどうかを取得。
+	 * @param [in] StyleId : スタイルID
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestIsInitializedSpeaker"))	
+	void RequestIsInitializedSpeaker(int StyleId) const;	
+	
+	/**
 	 * @brief 対応デバイスの一覧を取得
 	 */
 	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSupportedDevices"))		

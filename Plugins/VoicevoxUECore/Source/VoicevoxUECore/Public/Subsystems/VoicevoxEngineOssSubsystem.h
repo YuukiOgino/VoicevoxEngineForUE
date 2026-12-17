@@ -253,6 +253,25 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
+	 * @param[in] Text 判定する対象の文字列
+	 */
+	VOICEVOXUECORE_API virtual void RequestValidateKana(const FString& Text) override;
+	
+	/**
+	 * @brief 指定されたスタイルを初期化します。
+	 * @param [in] StyleId : スタイルID
+	 * @param [in] bSkipReInit : 既に初期化済みのスタイルの再初期化をスキップするかどうか 
+	 */
+	VOICEVOXUECORE_API virtual void RequestInitializeSpeaker(VoicevoxStyleId StyleId, bool bSkipReInit) override;
+	
+	/**
+	 * @brief 指定されたスタイルが初期化されているかどうかを取得。
+	 * @param [in] StyleId : スタイルID
+	 */
+	VOICEVOXUECORE_API virtual void RequestIsInitializedSpeaker(VoicevoxStyleId StyleId) override;
+	
+	/**
 	 * @brief 対応デバイスの一覧を取得
 	 */
 	VOICEVOXUECORE_API virtual void RequestSupportedDevices() override;

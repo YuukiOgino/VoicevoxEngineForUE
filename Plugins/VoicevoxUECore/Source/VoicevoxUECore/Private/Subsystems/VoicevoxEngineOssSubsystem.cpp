@@ -584,6 +584,108 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 //--------------------------------
 
 /**
+ * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
+ */
+void UVoicevoxEngineOssSubsystem::RequestValidateKana(const FString& Text)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("text=%s"), *FPlatformHttp::UrlEncode(Text));
+	
+	Send(EVoicevoxHttpApi::Validate_Kana, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
+ * @brief 指定されたスタイルを初期化します。
+ */
+void UVoicevoxEngineOssSubsystem::RequestInitializeSpeaker(const VoicevoxStyleId StyleId, const bool bSkipReInit)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d&"), StyleId);
+	QueryString.Appendf(TEXT("skip_reinit=%s"), bSkipReInit ? TEXT("true") : TEXT("false"));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Initialize_Speaker, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});		
+}
+
+/**
+ * @brief 指定されたスタイルが初期化されているかどうかを取得。
+ */
+void UVoicevoxEngineOssSubsystem::RequestIsInitializedSpeaker(const VoicevoxStyleId StyleId)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker=%d"), StyleId);
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Is_Initialized_Speaker, EVoicevoxRequestVerb::GET, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});
+}
+
+/**
  * @brief 対応デバイスの一覧を取得
  */
 void UVoicevoxEngineOssSubsystem::RequestSupportedDevices()

@@ -614,6 +614,64 @@ struct FVoicevoxLipSync
 };
 
 /**
+ * @struct FVoicevoxPreset
+ * @brief プリセット情報構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxPreset
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! プリセットID
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	int ID;
+	
+	//!　プリセット名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Name;
+	
+	//! キャラクターのUUID
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Speaker_UUID;
+	
+	//! スタイルID
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	int Style_ID;
+	
+	//! 全体の話速
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float SpeedScale;
+	
+	//! 全体の音高
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float PitchScale;
+	
+	//! 全体の抑揚
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float IntonationScale;
+	
+	//! 全体の音量
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float VolumeScale;
+	
+	//! 音声の前の無音時間
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float PrePhonemeLength;
+	
+	//! 音声の後の無音時間
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float PostPhonemeLength;
+	
+	//! 句読点などの無音時間
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float PauseLength;
+	
+	//! 句読点などの無音時間（倍率）
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float PauseLengthScale;
+};
+
+/**
  * @struct FVoicevoxCoreProperty
  * @brief VOICEVOXのプロパティ情報をまとめた構造体
  */

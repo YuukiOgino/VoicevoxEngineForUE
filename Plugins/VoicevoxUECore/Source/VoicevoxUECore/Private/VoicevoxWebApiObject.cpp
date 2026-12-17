@@ -319,6 +319,42 @@ void UVoicevoxWebApiObject::RequestSynthesisMorphing(const FVoicevoxAudioQuery& 
 //--------------------------------
 
 /**
+ * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
+ */
+void UVoicevoxWebApiObject::RequestValidateKana(const FString& Text)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestValidateKana(Text);
+	}
+}
+
+/**
+ * @brief 指定されたスタイルを初期化します。
+ */
+void UVoicevoxWebApiObject::RequestInitializeSpeaker(const VoicevoxStyleId StyleId, const bool bSkipReInit)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestInitializeSpeaker(StyleId, bSkipReInit);
+	}
+}
+
+/**
+ * @brief 指定されたスタイルが初期化されているかどうかを取得。
+ */
+void UVoicevoxWebApiObject::RequestIsInitializedSpeaker(const VoicevoxStyleId StyleId)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestIsInitializedSpeaker(StyleId);
+	}
+}
+
+/**
  * @brief 対応デバイスの一覧を取得
  */
 void UVoicevoxWebApiObject::RequestSupportedDevices()

@@ -194,6 +194,30 @@ void UVoicevoxEngineSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuer
 //--------------------------------
 
 /**
+ * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
+ */
+void UVoicevoxEngineSubsystem::RequestValidateKana(const FString& Text) const
+{
+	WebInstance->RequestValidateKana(Text);
+}
+
+/**
+ * @brief 指定されたスタイルを初期化します。
+ */
+void UVoicevoxEngineSubsystem::RequestInitializeSpeaker(const int StyleId, const bool bSkipReInit) const
+{
+	WebInstance->RequestInitializeSpeaker(StyleId, bSkipReInit);
+}
+
+/**
+ * @brief 指定されたスタイルが初期化されているかどうかを取得。
+ */
+void UVoicevoxEngineSubsystem::RequestIsInitializedSpeaker(const int StyleId) const
+{
+	WebInstance->RequestIsInitializedSpeaker(StyleId);
+}
+
+/**
  * @brief 対応デバイスの一覧を取得
  */
 void UVoicevoxEngineSubsystem::RequestSupportedDevices() const
