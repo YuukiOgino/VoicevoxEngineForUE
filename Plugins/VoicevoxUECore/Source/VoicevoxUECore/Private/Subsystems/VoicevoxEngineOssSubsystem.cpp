@@ -723,6 +723,118 @@ void UVoicevoxEngineOssSubsystem::RequestSupportedDevices()
 }
 
 /**
+ * @brief エンジンが保持しているプリセットの設定を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestPresets()
+{
+	Send(EVoicevoxHttpApi::Presets, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				TArray<FVoicevoxPreset> Presets = FVoicevoxJsonObjectConverter::JsonObjectConverterToPresets(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
+ * @brief 新しいプリセットを追加
+ */
+void UVoicevoxEngineOssSubsystem::RequestAddPreset(FVoicevoxPreset& Preset) 
+{
+	const FString OutputString = FVoicevoxJsonObjectConverter::PresetConverterToJsonString(Preset);
+	Send(EVoicevoxHttpApi::Add_Preset, EVoicevoxRequestVerb::POST, TEXT(""), OutputString, [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}			
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
+ * @brief 既存のプリセットを更新
+ */
+void UVoicevoxEngineOssSubsystem::RequestUpdatePreset(FVoicevoxPreset& Preset)
+{
+	const FString OutputString = FVoicevoxJsonObjectConverter::PresetConverterToJsonString(Preset);
+	Send(EVoicevoxHttpApi::Update_Preset, EVoicevoxRequestVerb::POST, TEXT(""), OutputString, [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+			
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}			
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});		
+}
+
+/**
+ * @brief 既存のプリセットを削除
+ */
+void UVoicevoxEngineOssSubsystem::RequestDeletePreset(const int ID)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("id=%d"), ID);
+		
+	Send(EVoicevoxHttpApi::Delete_Preset, EVoicevoxRequestVerb::POST, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 204:
+			{
+				
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
  * @brief 喋れるキャラクターの情報の一覧を取得
  */
 void UVoicevoxEngineOssSubsystem::RequestSpeakers()

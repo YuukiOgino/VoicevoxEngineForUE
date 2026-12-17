@@ -367,6 +367,54 @@ void UVoicevoxWebApiObject::RequestSupportedDevices()
 }
 
 /**
+ * @brief エンジンが保持しているプリセットの設定を取得
+ */
+void UVoicevoxWebApiObject::RequestPresets()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestPresets();
+	}
+}
+
+/**
+ * @brief 新しいプリセットを追加
+ */
+void UVoicevoxWebApiObject::RequestAddPreset(FVoicevoxPreset& Preset)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestAddPreset(Preset);
+	}
+}
+
+/**
+ * @brief 既存のプリセットを更新
+ */
+void UVoicevoxWebApiObject::RequestUpdatePreset(FVoicevoxPreset& Preset)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestUpdatePreset(Preset);
+	}
+}
+
+/**
+ * @brief 既存のプリセットを削除
+ */
+void UVoicevoxWebApiObject::RequestDeletePreset(const int ID)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestDeletePreset(ID);
+	}
+}
+
+/**
  * @brief 喋れるキャラクターの情報の一覧を取得
  */
 void UVoicevoxWebApiObject::RequestSpeakers()

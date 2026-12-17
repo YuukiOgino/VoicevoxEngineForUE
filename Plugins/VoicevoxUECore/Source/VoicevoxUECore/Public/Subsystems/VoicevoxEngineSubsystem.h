@@ -426,6 +426,33 @@ public:
 	void RequestSupportedDevices() const;
 	
 	/**
+	 * @brief エンジンが保持しているプリセットの設定を取得
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestPresets"))			
+	void RequestPresets() const;
+
+	/**
+	 * @brief 新しいプリセットを追加
+	 * @param [in] Preset : プリセット情報 
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestAddPreset"))			
+	void RequestAddPreset(FVoicevoxPreset& Preset) const;
+
+	/**
+	 * @brief 既存のプリセットを更新
+	 * @param Preset : プリセット情報
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestUpdatePreset"))			
+	void RequestUpdatePreset(FVoicevoxPreset& Preset) const;
+
+	/**
+	 * @brief 既存のプリセットを削除
+	 * @param [int] ID : 削除するプリセットのプリセットID
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestDeletePreset"))			
+	void RequestDeletePreset(int ID) const;		
+	
+	/**
 	 * @brief 喋れるキャラクターの情報の一覧を取得
 	 */
 	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSpeakers"))		

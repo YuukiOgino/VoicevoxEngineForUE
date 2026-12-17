@@ -126,9 +126,23 @@ public:
 	/**
 	 * @brief VOICEVOXから受信したモーフィング相手としての情報のJSONを変換する
 	 * @param [in] JsonString : モーフィング相手としての情報のJSON
-	 * @retun FMorphableTarget
+	 * @retun モーフィング情報
 	 */
 	static FMorphableTarget JsonObjectConverterToMorphableTarget(const FString& JsonString);
+
+	/**
+	 * @brief VOICEVOXから受信したプリセット情報の配列のJSONを変換する
+	 * @param JsonString : プリセット情報の無名配列のJSON
+	 * @return プリセット情報の配列
+	 */
+	static TArray<FVoicevoxPreset> JsonObjectConverterToPresets(const FString& JsonString);
+
+	/**
+	 * @brief プリセット情報をJSON文字列へ変換する
+	 * @param [in] Preset プリセット情報
+	 * @return プリセット情報のJSON文字列
+	 */
+	static FString PresetConverterToJsonString(const FVoicevoxPreset& Preset);
 	
 	/**
 	 * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
@@ -194,4 +208,11 @@ private:
 	 * @return FrameAudioQueryeを変換したJsonObject
 	 */
 	static TSharedRef<FJsonObject> FrameAudioQueryConverterToJsonObject(FVoicevoxFrameAudioQuery FrameAudioQuery);
+
+	/**
+	 * プリセットをJsonObjectへ変換する
+	 * @param [in] Preset : プリセット情報
+	 * @return Presetを変換したJsonObject
+	 */
+	static TSharedRef<FJsonObject> PresetToJsonObject(const FVoicevoxPreset& Preset);
 };

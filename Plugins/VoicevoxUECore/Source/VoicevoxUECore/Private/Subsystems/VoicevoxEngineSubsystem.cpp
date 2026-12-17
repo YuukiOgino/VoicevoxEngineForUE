@@ -226,6 +226,38 @@ void UVoicevoxEngineSubsystem::RequestSupportedDevices() const
 }
 
 /**
+ * @brief エンジンが保持しているプリセットの設定を取得
+ */
+void UVoicevoxEngineSubsystem::RequestPresets() const
+{
+	WebInstance->RequestPresets();
+}
+
+/**
+ * @brief 新しいプリセットを追加
+ */
+void UVoicevoxEngineSubsystem::RequestAddPreset(FVoicevoxPreset& Preset) const
+{
+	WebInstance->RequestAddPreset(Preset);
+}
+
+/**
+ * @brief 既存のプリセットを更新
+ */
+void UVoicevoxEngineSubsystem::RequestUpdatePreset(FVoicevoxPreset& Preset) const
+{
+	WebInstance->RequestUpdatePreset(Preset);
+}
+
+/**
+ * @brief 既存のプリセットを削除
+ */
+void UVoicevoxEngineSubsystem::RequestDeletePreset(const int ID) const
+{
+	WebInstance->RequestDeletePreset(ID);
+}
+
+/**
  * @brief 喋れるキャラクターの情報の一覧を取得
  */
 void UVoicevoxEngineSubsystem::RequestSpeakers() const

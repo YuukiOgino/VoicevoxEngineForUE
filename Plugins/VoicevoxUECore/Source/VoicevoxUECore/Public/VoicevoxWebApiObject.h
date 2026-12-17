@@ -230,6 +230,29 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void RequestSupportedDevices();
 	
 	/**
+	 * @brief エンジンが保持しているプリセットの設定を取得
+	 */
+	void RequestPresets();
+
+	/**
+	 * @brief 新しいプリセットを追加
+	 * @param [in] Preset : プリセット情報 
+	 */
+	void RequestAddPreset(FVoicevoxPreset& Preset);
+
+	/**
+	 * @brief 既存のプリセットを更新
+	 * @param Preset : プリセット情報
+	 */
+	void RequestUpdatePreset(FVoicevoxPreset& Preset);
+
+	/**
+	 * @brief 既存のプリセットを削除
+	 * @param [int] ID : 削除するプリセットのプリセットID
+	 */
+	void RequestDeletePreset(int ID);	
+	
+	/**
 	 * @brief 喋れるキャラクターの情報の一覧を取得
 	 */
 	void RequestSpeakers();

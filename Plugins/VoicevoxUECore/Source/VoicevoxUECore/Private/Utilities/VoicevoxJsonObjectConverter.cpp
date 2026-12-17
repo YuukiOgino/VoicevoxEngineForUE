@@ -512,6 +512,49 @@ FMorphableTarget FVoicevoxJsonObjectConverter::JsonObjectConverterToMorphableTar
 }
 
 /**
+ * @brief VOICEVOXから受信したプリセット情報の配列のJSONを変換する
+ */
+TArray<FVoicevoxPreset> FVoicevoxJsonObjectConverter::JsonObjectConverterToPresets(const FString& JsonString)
+{
+	TArray<FVoicevoxPreset> Presets;
+	FJsonObjectConverter::JsonArrayStringToUStruct(JsonString, &Presets, 0, 0);
+	return Presets;
+}
+
+/**
+ * @brief プリセット情報をJSON文字列へ変換する
+ */
+FString FVoicevoxJsonObjectConverter::PresetConverterToJsonString(const FVoicevoxPreset& Preset)
+{
+	FString OutputString;
+	const auto Writer = TJsonWriterFactory<>::Create(&OutputString);
+	const TSharedRef<FJsonObject> Obj = PresetToJsonObject(Preset);
+	FJsonSerializer::Serialize(Obj, Writer);
+	return OutputString;
+}
+
+/**
+ * プリセットをJsonObjectへ変換する
+ */
+TSharedRef<FJsonObject> FVoicevoxJsonObjectConverter::PresetToJsonObject(const FVoicevoxPreset& Preset)
+{
+	const TSharedRef<FJsonObject> JsonObject = MakeShared<FJsonObject>();
+	
+	JsonObject->SetNumberField(TEXT("id"), Preset.ID);
+	JsonObject->SetStringField(TEXT("name"), Preset.Name);
+	JsonObject->SetStringField(TEXT("speaker_uuid"), Preset.Speaker_UUID);
+	JsonObject->SetNumberField(TEXT("style_id"), Preset.Style_ID);
+	JsonObject->SetNumberField(TEXT("speedScale"), Preset.SpeedScale);
+	JsonObject->SetNumberField(TEXT("pitchScale"), Preset.PitchScale);
+	JsonObject->SetNumberField(TEXT("volumeScale"), Preset.VolumeScale);
+	JsonObject->SetNumberField(TEXT("prePhonemeLength"), Preset.PrePhonemeLength);
+	JsonObject->SetNumberField(TEXT("postPhonemeLength"), Preset.PostPhonemeLength);
+	JsonObject->SetNumberField(TEXT("pauseLength"), Preset.PauseLength);
+	JsonObject->SetNumberField(TEXT("pauseLengthScale"), Preset.PauseLengthScale);
+	return JsonObject;
+}
+
+/**
  * @brief VOICEVOXから受信したValidationErrorのJSONを変換する
  */
 FHTTPValidationError FVoicevoxJsonObjectConverter::JsonObjectConverterToValidationError(const FString& JsonString)
