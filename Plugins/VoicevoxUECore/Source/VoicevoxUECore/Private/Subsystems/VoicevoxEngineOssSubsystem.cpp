@@ -776,7 +776,7 @@ void UVoicevoxEngineOssSubsystem::RequestPresets()
 		{
 			case 200:
 			{
-				TArray<FVoicevoxPreset> Presets = FVoicevoxJsonObjectConverter::JsonObjectConverterToPresets(JsonString);
+				const TArray<FVoicevoxPreset> Presets = FVoicevoxJsonObjectConverter::JsonObjectConverterToPresets(JsonString);
 				ReceivePresetsDelegate.ExecuteIfBound(Presets);
 				break;
 			}
