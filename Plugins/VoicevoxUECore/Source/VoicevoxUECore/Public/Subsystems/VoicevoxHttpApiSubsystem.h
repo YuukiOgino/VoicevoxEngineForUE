@@ -300,9 +300,23 @@ public:
 	virtual void RequestSpeakers() {}
 	
 	/**
+	 * @brief UUID で指定された喋れるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	virtual void RequestSpeakerInfo(FString SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64) {}
+	
+	/**
 	 * @brief 歌えるキャラクターの情報の一覧を取得
 	 */
 	virtual void RequestSingers() {}
+	
+	/**
+	 * @brief UUID で指定された歌えるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	virtual void RequestSingerInfo(FString SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64) {}
 	
 	/**
 	 * @brief エンジンのバージョンを取得

@@ -28,6 +28,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTargetNative, FMorphableTarget);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveSupportedDevicesNative, FVoicevoxSupportedDevices);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMetasNative, TArray<FVoicevoxMeta>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveSpeakerInfoNative, FVoicevoxSpeakerInfo);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveVersionNative, FString);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersionsNative, TArray<FString>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
@@ -45,6 +46,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUs
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTarget, FMorphableTarget, MorphableTarget);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveSupportedDevices, FVoicevoxSupportedDevices, SupportedDevices);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMetas, const TArray<FVoicevoxMeta>&, Metas);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveSpeakerInfo, FVoicevoxSpeakerInfo, SpeakerInfo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveVersion, FString, Version);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersions, const TArray<FString>&, Versions);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWord, FGuid, UUID);
@@ -124,6 +126,9 @@ public:
 	//! メタ情報取得デリゲート(c++)
 	FReceiveMetasNative ReceiveMetasNative;
 	
+	//! キャラクターの追加情報取得デリゲート(c++)
+	FReceiveSpeakerInfoNative ReceiveSpeakerInfoNative;
+	
 	//! エンジンバージョン取得デリゲート(c++)
 	FReceiveVersionNative ReceiveVersionNative;
 	
@@ -183,6 +188,10 @@ public:
 	//! メタ情報取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveMetas ReceiveMetas;
+	
+	//! キャラクターの追加情報取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveSpeakerInfo ReceiveSpeakerInfo;
 	
 	//! エンジンバージョン取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -401,10 +410,26 @@ public:
 	void RequestSpeakers() const;
 	
 	/**
+	 * @brief UUID で指定された喋れるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSpeakerInfo"))	
+	void RequestSpeakerInfo(const FString& SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64) const;	
+	
+	/**
 	 * @brief 歌えるキャラクターの情報の一覧を取得
 	 */
-	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestRequestSingers"))		
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingers"))		
 	void RequestSingers() const;
+	
+	/**
+	 * @brief UUID で指定された歌えるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSingerInfo"))	
+	void RequestSingerInfo(const FString& SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64) const;	
 	
 	/**
 	 * @brief エンジンのバージョンを取得
@@ -574,6 +599,13 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveMetas(TArray<FVoicevoxMeta> Metas);
+	
+	/**
+	 * @brief キャラクター情報受信コールバック関数
+	 * @param [in] SpeakerInfo
+	 */
+	UFUNCTION()
+	void OnReceiveSpeakerInfo(FVoicevoxSpeakerInfo SpeakerInfo);
 	
 	/**
 	 * @brief エンジンバージョン受信コールバック関数

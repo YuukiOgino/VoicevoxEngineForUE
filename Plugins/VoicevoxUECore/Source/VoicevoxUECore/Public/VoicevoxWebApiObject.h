@@ -216,9 +216,23 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void RequestSpeakers();
 	
 	/**
+	 * @brief UUID で指定された喋れるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	void RequestSpeakerInfo(const FString& SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64);	
+	
+	/**
 	 * @brief 歌えるキャラクターの情報の一覧を取得
 	 */
 	void RequestSingers();
+	
+	/**
+	 * @brief UUID で指定された歌えるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	void RequestSingerInfo(const FString& SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64);
 	
 	/**
 	 * @brief エンジンのバージョンを取得

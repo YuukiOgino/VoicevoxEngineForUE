@@ -44,6 +44,7 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceiveMorphableTargetDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveMorphableTarget);
 		Subsystem->ReceiveSupportedDevicesDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSupportedDevices);
 		Subsystem->ReceiveMetasDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveMetas);
+		Subsystem->ReceiveSpeakerInfoDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSpeakerInfo);
 		Subsystem->ReceiveVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveVersion);
 		Subsystem->ReceiveCoreVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveCoreVersions);
 		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
@@ -74,6 +75,7 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveMorphableTargetDelegate.Unbind();
 		Subsystem->ReceiveSupportedDevicesDelegate.Unbind();
 		Subsystem->ReceiveMetasDelegate.Unbind();
+		Subsystem->ReceiveSpeakerInfoDelegate.Unbind();
 		Subsystem->ReceiveVersionDelegate.Unbind();
 		Subsystem->ReceiveCoreVersionDelegate.Unbind();
 		Subsystem->ReceiveUserDictDelegate.Unbind();
@@ -339,6 +341,18 @@ void UVoicevoxWebApiObject::RequestSpeakers()
 		Subsystem->RequestSpeakers();
 	}
 }
+
+/**
+ * @brief UUID で指定された喋れるキャラクターの情報を取得
+ */
+void UVoicevoxWebApiObject::RequestSpeakerInfo(const FString& SpeakerUuid, const EVoicevoxResourceFormat Format)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestSpeakerInfo(SpeakerUuid, Format);
+	}
+}
 	
 /**
  * @brief 歌えるキャラクターの情報の一覧を取得
@@ -349,6 +363,18 @@ void UVoicevoxWebApiObject::RequestSingers()
 	{
 		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
 		Subsystem->RequestSingers();
+	}
+}
+
+/**
+ * @brief UUID で指定された歌えるキャラクターの情報を取得
+ */
+void UVoicevoxWebApiObject::RequestSingerInfo(const FString& SpeakerUuid, const EVoicevoxResourceFormat Format)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestSingerInfo(SpeakerUuid, Format);
 	}
 }
 

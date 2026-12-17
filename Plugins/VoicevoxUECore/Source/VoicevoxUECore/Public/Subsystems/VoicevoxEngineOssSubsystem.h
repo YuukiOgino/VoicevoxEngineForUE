@@ -28,6 +28,7 @@ DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
 DECLARE_DELEGATE_OneParam(ReceiveMorphableTarget, FMorphableTarget);
 DECLARE_DELEGATE_OneParam(ReceiveSupportedDevices, FVoicevoxSupportedDevices);
 DECLARE_DELEGATE_OneParam(ReceiveMetas, TArray<FVoicevoxMeta>);
+DECLARE_DELEGATE_OneParam(ReceiveSpeakerInfo, FVoicevoxSpeakerInfo);
 DECLARE_DELEGATE_OneParam(ReceiveVersion, FString);
 DECLARE_DELEGATE_OneParam(ReceiveCoreVersion, TArray<FString>);
 DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
@@ -87,6 +88,9 @@ public:
 	
 	//! メタ情報取得デリゲート
 	ReceiveMetas ReceiveMetasDelegate;
+	
+	//! キャラクターの追加情報取得デリゲート
+	ReceiveSpeakerInfo ReceiveSpeakerInfoDelegate;
 	
 	//! エンジンバージョン取得デリゲート
 	ReceiveVersion ReceiveVersionDelegate;
@@ -259,9 +263,23 @@ public:
 	VOICEVOXUECORE_API virtual void RequestSpeakers() override;
 	
 	/**
+	 * @brief UUID で指定された喋れるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	VOICEVOXUECORE_API virtual void RequestSpeakerInfo(FString SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64) override;
+	
+	/**
 	 * @brief 歌えるキャラクターの情報の一覧を取得
 	 */
 	VOICEVOXUECORE_API virtual void RequestSingers() override;
+	
+	/**
+	 * @brief UUID で指定された歌えるキャラクターの情報を取得
+	 * @param [in] SpeakerUuid キャラクターのUUID
+	 * @param [in] Format 画像や音声の形式　base64かurl
+	 */
+	VOICEVOXUECORE_API virtual void RequestSingerInfo(FString SpeakerUuid, EVoicevoxResourceFormat Format=EVoicevoxResourceFormat::base64) override;
 	
 	/**
 	 * @brief エンジンのバージョンを取得

@@ -208,6 +208,14 @@ void UVoicevoxEngineSubsystem::RequestSpeakers() const
 {
 	WebInstance->RequestSpeakers();
 }
+
+/**
+ * @brief UUID で指定された喋れるキャラクターの情報を取得
+ */
+void UVoicevoxEngineSubsystem::RequestSpeakerInfo(const FString& SpeakerUuid, const EVoicevoxResourceFormat Format) const
+{
+	WebInstance->RequestSpeakerInfo(SpeakerUuid, Format);
+}
 	
 /**
  * @brief 歌えるキャラクターの情報の一覧を取得
@@ -216,6 +224,14 @@ void UVoicevoxEngineSubsystem::RequestSingers() const
 {
 	WebInstance->RequestSingers();
 }
+
+/**
+ * @brief UUID で指定された歌えるキャラクターの情報を取得
+ */
+void UVoicevoxEngineSubsystem::RequestSingerInfo(const FString& SpeakerUuid, const EVoicevoxResourceFormat Format) const
+{
+	WebInstance->RequestSingerInfo(SpeakerUuid, Format);
+}	
 
 /**
  * @brief エンジンのバージョンを取得
@@ -415,6 +431,15 @@ void UVoicevoxEngineSubsystem::OnReceiveMetas(TArray<FVoicevoxMeta> Metas)
 {
 	ReceiveMetasNative.Broadcast(Metas);
 	ReceiveMetas.Broadcast(Metas);
+}
+
+/**
+ * @brief キャラクター情報受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveSpeakerInfo(FVoicevoxSpeakerInfo SpeakerInfo)
+{
+	ReceiveSpeakerInfoNative.Broadcast(SpeakerInfo);
+	ReceiveSpeakerInfo.Broadcast(SpeakerInfo);
 }
 
 /**

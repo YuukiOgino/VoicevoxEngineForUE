@@ -656,6 +656,45 @@ void UVoicevoxEngineOssSubsystem::RequestSpeakers()
 		}
 	});	
 }
+
+/**
+ * @brief UUID で指定された喋れるキャラクターの情報を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestSpeakerInfo(const FString SpeakerUuid, EVoicevoxResourceFormat Format)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker_uuid=%s"), *SpeakerUuid);
+	QueryString.Appendf(TEXT("resource_format=%s"), *StaticEnum<EVoicevoxResourceFormat>()->GetNameStringByValue(static_cast<int64>(Format)));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Speaker_Info, EVoicevoxRequestVerb::GET, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				FVoicevoxSpeakerInfo SpeakerInfo{};
+				FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &SpeakerInfo, 0, 0);
+				ReceiveSpeakerInfoDelegate
+				.ExecuteIfBound(SpeakerInfo);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});
+}
 	
 /**
  * @brief 歌えるキャラクターの情報の一覧を取得
@@ -692,6 +731,45 @@ void UVoicevoxEngineOssSubsystem::RequestSingers()
 			}
 		}
 	});	
+}
+
+/**
+ * @brief UUID で指定された歌えるキャラクターの情報を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestSingerInfo(const FString SpeakerUuid, EVoicevoxResourceFormat Format)
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT("speaker_uuid=%s"), *SpeakerUuid);
+	QueryString.Appendf(TEXT("resource_format=%s"), *StaticEnum<EVoicevoxResourceFormat>()->GetNameStringByValue(static_cast<int64>(Format)));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Singer_Info, EVoicevoxRequestVerb::GET, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				FVoicevoxSpeakerInfo SpeakerInfo{};
+				FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &SpeakerInfo, 0, 0);
+				ReceiveSpeakerInfoDelegate
+				.ExecuteIfBound(SpeakerInfo);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});
 }
 
 /**
