@@ -219,6 +219,17 @@ enum class EVoicevoxCorsPolicyMode : uint8
 	Localapps
 };
 
+/**
+ * @enum EVoicevoxResourceFormat
+ * @brief リソースフォーマットEnum
+ */
+UENUM(BlueprintType)
+enum class EVoicevoxResourceFormat : uint8
+{
+	base64, 
+	url
+};
+
 //------------------------------------------------------------------------
 // struct
 //------------------------------------------------------------------------
@@ -293,8 +304,56 @@ struct FVoicevoxMeta
 };
 
 /**
- * @struct FVoicevoxStyle
- * @brief VOICEVOXのモデルスタイル情報構造体
+ * @struct FVoicevoxStyleInfo
+ * @brief スタイルの追加情報構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxStyleInfo
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! スタイルID
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	int ID;
+	
+	//! このスタイルのアイコンをbase64エンコードしたもの、あるいはURL
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	FString Icon;
+	
+	//! このスタイルの立ち絵画像をbase64エンコードしたもの、あるいはURL
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	FString Portrait;
+	
+	//! サンプル音声をbase64エンコードしたもの、あるいはURL
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	TArray<FString> Voice_Samples;
+};
+
+/**
+ * @struct FVoicevoxSpeakerInfo
+ * @brief キャラクターの追加情報構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxSpeakerInfo
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! policy.md
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	FString Policy;
+	
+	//! 立ち絵画像をbase64エンコードしたもの、あるいはURL
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	FString Portrait;
+	
+	//! スタイルの追加情報
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	TArray<FVoicevoxStyleInfo> Style_Infos;
+};
+
+/**
+ * @struct FVoicevoxSupportedDevices
+ * @brief VOICEVOXの対応デバイス情報構造体
  */
 USTRUCT(BlueprintType)
 struct FVoicevoxSupportedDevices
