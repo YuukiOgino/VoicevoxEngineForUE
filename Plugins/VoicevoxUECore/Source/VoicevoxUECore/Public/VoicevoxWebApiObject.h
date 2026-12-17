@@ -293,6 +293,11 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void RequestCoreVersions();
 	
 	/**
+	 * @brief エンジンマニフェストを取得
+	 */
+	void RequestEngineManifest();	
+	
+	/**
 	 * @brief ポータルページを返す。
 	 */
 	void RequestPortalPage();	

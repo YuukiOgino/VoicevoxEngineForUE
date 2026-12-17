@@ -903,3 +903,179 @@ struct FParseKanaBadRequestCollapse
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
 	TMap<FString, FString> ErrorArgs;
 };
+
+/**
+ * @struct FVoicevoxSupportedFeature
+ * @brief エンジンが持つ機能の情報をまとめた構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxSupportedFeature
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! モーラごとの音高の調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Mora_Pitch;
+	
+	//! 音素ごとの長さの調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Phoneme_Length;
+	
+	//! 全体の話速の調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Speed_Scale;
+	
+	//! 全体の音高の調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Pitch_Scale;
+	
+	//! 全体の抑揚の調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Intonation_Scale;
+	
+	//! 全体の音量の調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Volume_Scale;
+	
+	//! 句読点などの無音時間の調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Adjust_Pause_Length;
+	
+	//! 疑問文の自動調整
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Interrogative_Upspeak;
+	
+	//! 2種類のスタイルでモーフィングした音声を合成
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Synthesis_Morphing;
+	
+	//! 歌唱音声合成
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Sing;
+	
+	//! 音声ライブラリのインストール・アンインストール
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Manage_Library;
+	
+	//! キャラクター情報のリソースをURLで返送
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Return_Resource_URL;
+	
+	//! 未知の英単語をカタカナ読みに変換
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Apply_Katakana_English;
+	
+	//! ストリーミング音声合成
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	bool Streaming_Synthesis;
+};
+
+/**
+ * @struct FVoicevoxDependencyLicenses
+ * @brief 依存関係のライセンス情報をまとめた構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxDependencyLicenses
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! 依存ライブラリ名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Name;
+	
+	//! 依存ライブラリのバージョン
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Version;
+	
+	//! 依存ライブラリのライセンス名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString License;
+	
+	//! 依存ライブラリのライセンス本文
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Text;
+};
+
+/**
+ * @struct FVoicevoxUpdateInfo
+ * @brief VOICEVOX ENGINEのアップデート情報をまとめた構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxUpdateInfo
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! エンジンのバージョン名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Version;
+	
+	//! アップデートの詳細についての説明
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FString> Descriptions;
+	
+	//! 貢献者名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FString> Contributors;
+};
+
+/**
+ * @struct FVoicevoxEngineManifest
+ * @brief VOICEVOX ENGINE自体に関する情報をまとめた構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxEngineManifest
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! マニフェストのバージョン
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Manifest_Version;
+	
+	//! エンジン名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Name;
+	
+	//! ブランド名
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Brand_Name;
+	
+	//! エンジンのUUID
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString UUID;
+	
+	//! エンジンのURL
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString URL;
+	
+	//! エンジンのアイコンをBASE64エンコードしたもの
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Icon;
+	
+	//! デフォルトのサンプリング周波数
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	int Default_Sampling_Rate;
+	
+	//! エンジンのフレームレート
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	float Frame_Rate;
+	
+	//! エンジンの利用規約
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Terms_Of_Service;
+	
+	//! エンジンのアップデート情報
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FVoicevoxUpdateInfo> Update_Infos;
+	
+	//! 依存関係のライセンス情報
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	TArray<FVoicevoxDependencyLicenses> Dependency_Licenses;
+	
+	//! エンジンが対応するvvlibのバージョン
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FString Supported_Vvlib_Manifest_Version;
+	
+	//! エンジンが持つ機能
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	FVoicevoxSupportedFeature Supported_Features;
+};

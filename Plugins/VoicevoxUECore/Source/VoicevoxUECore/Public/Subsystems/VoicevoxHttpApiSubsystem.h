@@ -375,6 +375,11 @@ public:
 	 * @brief 利用可能なコアのバージョン一覧を取得
 	 */
 	virtual void RequestCoreVersions() {}
+
+	/**
+	 * @brief エンジンマニフェストを取得
+	 */
+	virtual void RequestEngineManifest() {}
 	
 	/**
 	 * @brief ポータルページを返す。

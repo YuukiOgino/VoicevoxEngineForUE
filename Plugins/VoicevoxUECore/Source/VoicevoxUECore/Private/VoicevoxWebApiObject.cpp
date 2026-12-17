@@ -54,6 +54,7 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceivePresetDeleteDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceivePresetDelete);
 		Subsystem->ReceiveVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveVersion);
 		Subsystem->ReceiveCoreVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveCoreVersions);
+		Subsystem->ReceiveEngineManifestDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveEngineManifest);
 		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
 		Subsystem->ReceiveUserDictWordDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDictWord);
 	}
@@ -92,6 +93,7 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveSpeakerInfoDelegate.Unbind();
 		Subsystem->ReceiveVersionDelegate.Unbind();
 		Subsystem->ReceiveCoreVersionDelegate.Unbind();
+		Subsystem->ReceiveEngineManifestDelegate.Unbind();
 		Subsystem->ReceiveUserDictDelegate.Unbind();
 		Subsystem->ReceiveUserDictWordDelegate.Unbind();
 	}
@@ -511,6 +513,19 @@ void UVoicevoxWebApiObject::RequestCoreVersions()
 		Subsystem->RequestCoreVersions();
 	}
 }
+
+/**
+ * @brief エンジンマニフェストを取得
+ */
+void UVoicevoxWebApiObject::RequestEngineManifest()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestEngineManifest();
+	}
+}	
+	
 
 /**
  * @brief ポータルページを返す。

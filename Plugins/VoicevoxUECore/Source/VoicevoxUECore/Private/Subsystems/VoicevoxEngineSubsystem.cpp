@@ -322,6 +322,14 @@ void UVoicevoxEngineSubsystem::RequestCoreVersions() const
 }
 
 /**
+ * @brief エンジンマニフェストを取得
+ */
+void UVoicevoxEngineSubsystem::RequestEngineManifest() const
+{
+	WebInstance->RequestEngineManifest();
+}
+
+/**
  * @brief ポータルページを返す。
  */
 void UVoicevoxEngineSubsystem::RequestPortalPage() const
@@ -592,6 +600,15 @@ void UVoicevoxEngineSubsystem::OnReceiveCoreVersions(TArray<FString> Versions)
 {
 	ReceiveCoreVersionsNative.Broadcast(Versions);
 	ReceiveCoreVersions.Broadcast(Versions);
+}
+
+/**
+ * @brief エンジンマニフェスト取得受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveEngineManifest(FVoicevoxEngineManifest EngineManifest)
+{
+	ReceiveEngineManifestNative.Broadcast(EngineManifest);
+	ReceiveEngineManifest.Broadcast(EngineManifest);
 }
 
 /**

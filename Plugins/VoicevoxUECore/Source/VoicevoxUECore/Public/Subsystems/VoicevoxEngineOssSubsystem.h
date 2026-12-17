@@ -38,6 +38,7 @@ DECLARE_DELEGATE_OneParam(ReceiveMetas, TArray<FVoicevoxMeta>);
 DECLARE_DELEGATE_OneParam(ReceiveSpeakerInfo, FVoicevoxSpeakerInfo);
 DECLARE_DELEGATE_OneParam(ReceiveVersion, FString);
 DECLARE_DELEGATE_OneParam(ReceiveCoreVersion, TArray<FString>);
+DECLARE_DELEGATE_OneParam(ReceiveEngineManifest, FVoicevoxEngineManifest);
 DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_DELEGATE_OneParam(ReceiveUserDictWord, FGuid);
 
@@ -125,6 +126,9 @@ public:
 	
 	//! コアバージョン取得デリゲート
 	ReceiveCoreVersion ReceiveCoreVersionDelegate;
+	
+	//! エンジンマニフェスト取得デリゲート
+	ReceiveEngineManifest ReceiveEngineManifestDelegate;
 	
 	//! ユーザー辞書登録一覧取得デリゲート
 	ReceiveUserDict ReceiveUserDictDelegate;
@@ -366,6 +370,11 @@ public:
 	 * @brief 利用可能なコアのバージョン一覧を取得
 	 */
 	VOICEVOXUECORE_API virtual void RequestCoreVersions() override;
+	
+	/**
+	 * @brief エンジンマニフェストを取得
+	 */
+	VOICEVOXUECORE_API virtual void RequestEngineManifest() override;
 	
 	/**
 	 * @brief ポータルページを返す。

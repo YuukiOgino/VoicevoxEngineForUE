@@ -1091,6 +1091,31 @@ void UVoicevoxEngineOssSubsystem::RequestCoreVersions()
 }
 
 /**
+ * @brief エンジンマニフェストを取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestEngineManifest()
+{
+	Send(EVoicevoxHttpApi::Engine_Manifest, EVoicevoxRequestVerb::GET, TEXT(""), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				FVoicevoxEngineManifest EngineManifest{};
+				FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &EngineManifest, 0, 0);
+				ReceiveEngineManifestDelegate.ExecuteIfBound(EngineManifest);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
  * @brief ポータルページを返す。
  */
 void UVoicevoxEngineOssSubsystem::RequestPortalPage()

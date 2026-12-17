@@ -38,6 +38,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMetasNative, TArray<FVoicevoxMeta>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveSpeakerInfoNative, FVoicevoxSpeakerInfo);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveVersionNative, FString);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersionsNative, TArray<FString>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveEngineManifestNative, FVoicevoxEngineManifest);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveUserDictNative, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWordNative, FGuid);
 
@@ -61,6 +62,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FReceivePresetDelete);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMetas, const TArray<FVoicevoxMeta>&, Metas);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveSpeakerInfo, FVoicevoxSpeakerInfo, SpeakerInfo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveVersion, FString, Version);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveEngineManifest, FVoicevoxEngineManifest, VoicevoxEngineManifest);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveCoreVersions, const TArray<FString>&, Versions);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDictWord, FGuid, UUID);
 
@@ -169,6 +171,9 @@ public:
 	//! コアバージョン情報取得デリゲート(c++)
 	FReceiveCoreVersionsNative ReceiveCoreVersionsNative;
 	
+	//! エンジンマニフェスト取得デリゲート(c++)
+	FReceiveEngineManifestNative ReceiveEngineManifestNative;
+	
 	//! ユーザー辞書登録一覧取得デリゲート(c++)
 	FReceiveUserDictNative ReceiveUserDictNative;
 	
@@ -258,6 +263,10 @@ public:
 	//! コアバージョン情報取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveCoreVersions ReceiveCoreVersions;	
+	
+	//! エンジンマニフェスト取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveEngineManifest ReceiveEngineManifest;
 	
 	//! ユーザー辞書登録一覧取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -547,14 +556,20 @@ public:
 	/**
 	 * @brief エンジンのバージョンを取得
 	 */
-	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestVersion"))		
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestVersion"))
 	void RequestVersion() const;
 	
 	/**
 	 * @brief 利用可能なコアのバージョン一覧を取得
 	 */
-	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestCoreVersions"))		
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestCoreVersions"))
 	void RequestCoreVersions() const;
+	
+	/**
+	 * @brief エンジンマニフェストを取得
+	 */
+	UFUNCTION(BlueprintCallable, BlueprintPure = false, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestEngineManifest"))
+	void RequestEngineManifest() const;	
 	
 	/**
 	 * @brief ポータルページを返す。
@@ -777,6 +792,13 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveCoreVersions(TArray<FString> Versions);
+
+	/**
+	 * @brief エンジンマニフェスト取得受信コールバック関数
+	 * @param EngineManifest 
+	 */
+	UFUNCTION()
+	void OnReceiveEngineManifest(FVoicevoxEngineManifest EngineManifest);
 	
 	/**
 	 * @brief ユーザー辞書登録一覧受信コールバック関数
