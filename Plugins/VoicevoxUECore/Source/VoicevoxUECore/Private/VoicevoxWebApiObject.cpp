@@ -41,6 +41,7 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceiveAccentPhraseReplaceDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveAccentPhraseReplace);
 		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
 		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
+		Subsystem->ReceiveZipDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveZip);
 		Subsystem->ReceiveMorphableTargetDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveMorphableTarget);
 		Subsystem->ReceiveValidateKanaDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveValidateKana);
 		Subsystem->ReceiveInitializeSpeakerDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveInitializeSpeaker);
@@ -78,6 +79,7 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveAccentPhraseReplaceDelegate.Unbind();
 		Subsystem->ReceiveSingFrameDelegate.Unbind();
 		Subsystem->ReceiveWavDelegate.Unbind();
+		Subsystem->ReceiveZipDelegate.Unbind();
 		Subsystem->ReceiveMorphableTargetDelegate.Unbind();
 		Subsystem->ReceiveValidateKanaDelegate.Unbind();
 		Subsystem->ReceiveInitializeSpeakerDelegate.Unbind();

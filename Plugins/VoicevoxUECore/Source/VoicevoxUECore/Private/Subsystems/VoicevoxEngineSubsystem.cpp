@@ -463,6 +463,14 @@ void UVoicevoxEngineSubsystem::OnReceiveWav(TArray<uint8> WavData)
 }
 
 /**
+ * @brief Zipデータ受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveZip(TArray<uint8> ZipData)
+{
+	ReceiveZipNative.Broadcast(ZipData);
+}
+
+/**
  * @brief モーフィング可リスト受信コールバック関数
  */
 void UVoicevoxEngineSubsystem::OnReceiveMorphableTarget(FMorphableTarget MorphableTarget)

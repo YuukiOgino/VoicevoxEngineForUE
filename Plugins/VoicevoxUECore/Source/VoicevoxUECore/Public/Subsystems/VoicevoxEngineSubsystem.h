@@ -25,6 +25,7 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveAccentPhraseNative,TArray<FVoicevoxA
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveZipNative, TArray<uint8>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTargetNative, FMorphableTarget);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveValidateKanaNative, bool);
 DECLARE_MULTICAST_DELEGATE(FReceiveInitializeSpeakerNative);
@@ -128,6 +129,9 @@ public:
 	
 	//! Wavファイル取得デリゲート(c++)
 	FReceiveWavNative ReceiveWavNative;
+	
+	//! Zipファイル取得デリゲート(c++)
+	FReceiveZipNative ReceiveZipNative;
 	
 	//! モーフィング可能リスト取得デリゲート(c++)
 	FReceiveMorphableTargetNative ReceiveMorphableTargetNative;
@@ -682,6 +686,13 @@ public:
 	UFUNCTION()
 	void OnReceiveWav(TArray<uint8> WavData);
 
+	/**
+	 * @brief Zipデータ受信コールバック関数
+	 * @param ZipData 
+	 */
+	UFUNCTION()
+	void OnReceiveZip(TArray<uint8> ZipData);
+	
 	/**
 	 * @brief モーフィング可リスト受信コールバック関数
 	 * @param MorphableTarget 

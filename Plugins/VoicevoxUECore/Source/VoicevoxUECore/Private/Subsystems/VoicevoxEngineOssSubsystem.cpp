@@ -393,7 +393,7 @@ void UVoicevoxEngineOssSubsystem::RequestMultiSynthesis(const TArray<FVoicevoxAu
 		{
 			case 200:
 			{
-				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				ReceiveZipDelegate.ExecuteIfBound(OutBytes);
 				break;
 			}
 			case 422:

@@ -25,6 +25,7 @@ DECLARE_DELEGATE_OneParam(ReceiveAccentPhrase,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoicevoxAccentPhrase>);
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
+DECLARE_DELEGATE_OneParam(ReceiveZip, TArray<uint8>);
 DECLARE_DELEGATE_OneParam(ReceiveMorphableTarget, FMorphableTarget);
 DECLARE_DELEGATE_OneParam(ReceiveValidateKana, bool);
 DECLARE_DELEGATE(ReceiveInitializeSpeaker);
@@ -85,6 +86,9 @@ public:
 	
 	//! Wavファイル取得デリゲート
 	ReceiveWav ReceiveWavDelegate;
+	
+	//! Zipファイル取得デリゲート
+	ReceiveZip ReceiveZipDelegate;
 	
 	//! モーフィング可リスト取得デリゲート
 	ReceiveMorphableTarget ReceiveMorphableTargetDelegate;
