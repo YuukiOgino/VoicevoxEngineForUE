@@ -26,7 +26,13 @@ DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplaceNative, EReplace
 DECLARE_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrameNative, ESingFrameType, TArray<float>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveWavNative, TArray<uint8>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTargetNative, FMorphableTarget);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveValidateKanaNative, bool);
+DECLARE_MULTICAST_DELEGATE(FReceiveInitializeSpeakerNative);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveIsInitializeSpeakerNative, bool);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveSupportedDevicesNative, FVoicevoxSupportedDevices);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceivePresetsNative, TArray<FVoicevoxPreset>);
+DECLARE_MULTICAST_DELEGATE_OneParam(FReceivePresetUpdateNative, int);
+DECLARE_MULTICAST_DELEGATE(FReceivePresetDeleteNative);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveMetasNative, TArray<FVoicevoxMeta>);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveSpeakerInfoNative, FVoicevoxSpeakerInfo);
 DECLARE_MULTICAST_DELEGATE_OneParam(FReceiveVersionNative, FString);
@@ -44,7 +50,13 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveAccentPhraseReplace, ERepla
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FReceiveSingFrame, ESingFrameType, Type, const TArray<float>&, SingFrame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveUserDict, FVoicevoxReceiveUserDict, UserDict);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMorphableTarget, FMorphableTarget, MorphableTarget);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveValidateKana, bool, Result);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FReceiveInitializeSpeaker);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveIsInitializeSpeaker, bool, Result);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveSupportedDevices, FVoicevoxSupportedDevices, SupportedDevices);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceivePresets, const TArray<FVoicevoxPreset>&, Presets);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceivePresetUpdate, int, PresetId);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FReceivePresetDelete);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveMetas, const TArray<FVoicevoxMeta>&, Metas);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveSpeakerInfo, FVoicevoxSpeakerInfo, SpeakerInfo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FReceiveVersion, FString, Version);
@@ -120,8 +132,26 @@ public:
 	//! モーフィング可能リスト取得デリゲート(c++)
 	FReceiveMorphableTargetNative ReceiveMorphableTargetNative;
 	
+	//! AquesTalk 風記法バリデートチェック結果デリゲート(c++)
+	FReceiveValidateKanaNative ReceiveValidateKanaNative;
+	
+	//! スタイル初期化完了デリゲート(c++)
+	FReceiveInitializeSpeakerNative ReceiveInitializeSpeakerNative;
+	
+	//! スタイル初期化済み結果デリゲート(c++)
+	FReceiveIsInitializeSpeakerNative ReceiveIsInitializeSpeakerNative;
+	
 	//! サポートデバイス取得デリゲート(c++)
 	FReceiveSupportedDevicesNative ReceiveSupportedDevicesNative;
+	
+	//! プリセットリスト取得デリゲート(c++)
+	FReceivePresetsNative ReceivePresetsNative;
+	
+	//! プリセット更新完了取得デリゲート(c++)
+	FReceivePresetUpdateNative ReceivePresetUpdateNative;
+	
+	//! プリセット削除完了デリゲート(c++)
+	FReceivePresetDeleteNative ReceivePresetDeleteNative;	
 	
 	//! メタ情報取得デリゲート(c++)
 	FReceiveMetasNative ReceiveMetasNative;
@@ -181,9 +211,33 @@ public:
 	UPROPERTY(BlueprintAssignable)
 	FReceiveMorphableTarget ReceiveMorphableTarget;
 	
+	//! AquesTalk 風記法バリデートチェック結果デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveValidateKana ReceiveValidateKana;
+	
+	//! スタイル初期化完了デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveInitializeSpeaker ReceiveInitializeSpeaker;
+	
+	//! スタイル初期化済み結果デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceiveIsInitializeSpeaker ReceiveIsInitializeSpeaker;
+	
 	//! サポートデバイス取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
 	FReceiveSupportedDevices ReceiveSupportedDevices;
+	
+	//! プリセットリスト取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceivePresets ReceivePresets;
+	
+	//! プリセット更新完了取得デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceivePresetUpdate ReceivePresetUpdate;
+	
+	//! プリセット削除完了デリゲート(blueprint)
+	UPROPERTY(BlueprintAssignable)
+	FReceivePresetDelete ReceivePresetDelete;		
 	
 	//! メタ情報取得デリゲート(blueprint)
 	UPROPERTY(BlueprintAssignable)
@@ -634,13 +688,50 @@ public:
 	 */
 	UFUNCTION()
 	void OnReceiveMorphableTarget(FMorphableTarget MorphableTarget);
-
+	
+	/**
+	 * @brief AquesTalk 風記法バリデートチェック結果受信コールバック関数
+	 * @param bResult
+	 */
+	UFUNCTION()
+	void OnReceiveValidateKana(bool bResult);
+	
+	/**
+	 * @brief スタイル初期化完了受信コールバック関数
+	 */
+	UFUNCTION()
+	void OnReceiveInitializeSpeaker();
+	
+	/**
+	 * @brief スタイル初期化済み結果受信コールバック関数
+	 * @param bResult
+	 */
+	UFUNCTION()
+	void OnReceiveIsInitializeSpeaker(bool bResult);
+	
 	/**
 	 * @brief 対応デバイスの一覧受信コールバック関数
 	 * @param SupportedDevices
 	 */
 	UFUNCTION()
 	void OnReceiveSupportedDevices(FVoicevoxSupportedDevices SupportedDevices);
+	
+	/**
+	 * @brief プリセットリスト取得受信コールバック関数
+	 * @param Presets
+	 */
+	void OnReceivePresets(TArray<FVoicevoxPreset> Presets);
+	
+	/**
+	 * @brief プリセット更新完了受信コールバック関数
+	 * @param PresetId
+	 */
+	void OnReceivePresetUpdate(int PresetId);
+	
+	/**
+	 * @brief プリセット削除完了受信コールバック関数
+	 */
+	void OnReceivePresetDelete();	
 	
 	/**
 	 * @brief メタ情報一覧受信コールバック関数

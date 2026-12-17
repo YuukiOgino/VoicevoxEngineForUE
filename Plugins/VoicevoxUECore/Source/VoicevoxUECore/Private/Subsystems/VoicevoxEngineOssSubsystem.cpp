@@ -597,9 +597,14 @@ void UVoicevoxEngineOssSubsystem::RequestValidateKana(const FString& Text)
 		{
 			case 200:
 			{
-				
+				ReceiveValidateKanaDelegate.ExecuteIfBound(JsonString.ToBool());
 				break;
 			}
+			case 400:
+			{
+				VoicevoxErrorParseKanaResultNotification(JsonString);
+				break;
+			}			
 			case 422:
 			{
 				VoicevoxErrorResultNotification(JsonString);
@@ -631,9 +636,9 @@ void UVoicevoxEngineOssSubsystem::RequestInitializeSpeaker(const VoicevoxStyleId
 	{
 		switch (Code)
 		{
-			case 200:
+			case 204:
 			{
-				
+				ReceiveInitializeSpeakerDelegate.ExecuteIfBound();
 				break;
 			}
 			case 422:
@@ -668,7 +673,7 @@ void UVoicevoxEngineOssSubsystem::RequestIsInitializedSpeaker(const VoicevoxStyl
 		{
 			case 200:
 			{
-				
+				ReceiveIsInitializeSpeakerDelegate.ExecuteIfBound(JsonString.ToBool());
 				break;
 			}
 			case 422:
@@ -734,6 +739,7 @@ void UVoicevoxEngineOssSubsystem::RequestPresets()
 			case 200:
 			{
 				TArray<FVoicevoxPreset> Presets = FVoicevoxJsonObjectConverter::JsonObjectConverterToPresets(JsonString);
+				ReceivePresetsDelegate.ExecuteIfBound(Presets);
 				break;
 			}
 			default:
@@ -757,7 +763,7 @@ void UVoicevoxEngineOssSubsystem::RequestAddPreset(FVoicevoxPreset& Preset)
 		{
 			case 200:
 			{
-				
+				ReceivePresetUpdateDelegate.ExecuteIfBound(FCString::Atoi(*JsonString));
 				break;
 			}
 			case 422:
@@ -786,7 +792,7 @@ void UVoicevoxEngineOssSubsystem::RequestUpdatePreset(FVoicevoxPreset& Preset)
 		{
 			case 200:
 			{
-			
+				ReceivePresetDeleteDelegate.ExecuteIfBound();
 				break;
 			}
 			case 422:

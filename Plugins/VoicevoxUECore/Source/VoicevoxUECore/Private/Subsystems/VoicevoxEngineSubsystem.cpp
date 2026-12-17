@@ -472,12 +472,66 @@ void UVoicevoxEngineSubsystem::OnReceiveMorphableTarget(FMorphableTarget Morphab
 }
 
 /**
+ * @brief AquesTalk 風記法バリデートチェック結果受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveValidateKana(bool bResult)
+{
+	ReceiveValidateKanaNative.Broadcast(bResult);
+	ReceiveValidateKana.Broadcast(bResult);
+}
+	
+/**
+ * @brief スタイル初期化完了受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveInitializeSpeaker()
+{
+	ReceiveInitializeSpeakerNative.Broadcast();
+	ReceiveInitializeSpeaker.Broadcast();
+}
+	
+/**
+ * @brief スタイル初期化済み結果受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveIsInitializeSpeaker(bool bResult)
+{
+	ReceiveIsInitializeSpeakerNative.Broadcast(bResult);
+	ReceiveIsInitializeSpeaker.Broadcast(bResult);
+}
+
+/**
  * @brief 対応デバイスの一覧受信コールバック関数
  */
 void UVoicevoxEngineSubsystem::OnReceiveSupportedDevices(FVoicevoxSupportedDevices SupportedDevices)
 {
 	ReceiveSupportedDevicesNative.Broadcast(SupportedDevices);
 	ReceiveSupportedDevices.Broadcast(SupportedDevices);
+}
+
+/**
+ * @brief プリセットリスト取得受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceivePresets(TArray<FVoicevoxPreset> Presets)
+{
+	ReceivePresetsNative.Broadcast(Presets);
+	ReceivePresets.Broadcast(Presets);
+}
+	
+/**
+ * @brief プリセット更新完了受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceivePresetUpdate(int PresetId)
+{
+	ReceivePresetUpdateNative.Broadcast(PresetId);
+	ReceivePresetUpdate.Broadcast(PresetId);
+}
+	
+/**
+ * @brief プリセット削除完了受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceivePresetDelete()
+{
+	ReceivePresetDeleteNative.Broadcast();
+	ReceivePresetDelete.Broadcast();
 }
 
 /**

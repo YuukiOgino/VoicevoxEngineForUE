@@ -26,7 +26,13 @@ DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoic
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
 DECLARE_DELEGATE_OneParam(ReceiveMorphableTarget, FMorphableTarget);
+DECLARE_DELEGATE_OneParam(ReceiveValidateKana, bool);
+DECLARE_DELEGATE(ReceiveInitializeSpeaker);
+DECLARE_DELEGATE_OneParam(ReceiveIsInitializeSpeaker, bool);
 DECLARE_DELEGATE_OneParam(ReceiveSupportedDevices, FVoicevoxSupportedDevices);
+DECLARE_DELEGATE_OneParam(ReceivePresets, TArray<FVoicevoxPreset>);
+DECLARE_DELEGATE_OneParam(ReceivePresetUpdate, int);
+DECLARE_DELEGATE(ReceivePresetDelete);
 DECLARE_DELEGATE_OneParam(ReceiveMetas, TArray<FVoicevoxMeta>);
 DECLARE_DELEGATE_OneParam(ReceiveSpeakerInfo, FVoicevoxSpeakerInfo);
 DECLARE_DELEGATE_OneParam(ReceiveVersion, FString);
@@ -83,8 +89,26 @@ public:
 	//! モーフィング可リスト取得デリゲート
 	ReceiveMorphableTarget ReceiveMorphableTargetDelegate;
 	
+	//! AquesTalk 風記法バリデートチェック結果デリゲート
+	ReceiveValidateKana ReceiveValidateKanaDelegate;
+	
+	//! スタイル初期化完了デリゲート
+	ReceiveInitializeSpeaker ReceiveInitializeSpeakerDelegate;
+	
+	//! スタイル初期化済み結果デリゲート
+	ReceiveIsInitializeSpeaker ReceiveIsInitializeSpeakerDelegate;
+	
 	//! サポートデバイス取得デリゲート
 	ReceiveSupportedDevices ReceiveSupportedDevicesDelegate;
+	
+	//! プリセットリスト取得デリゲート
+	ReceivePresets ReceivePresetsDelegate;
+	
+	//! プリセット更新完了取得デリゲート
+	ReceivePresetUpdate ReceivePresetUpdateDelegate;
+	
+	//! プリセット削除完了デリゲート
+	ReceivePresetDelete ReceivePresetDeleteDelegate;
 	
 	//! メタ情報取得デリゲート
 	ReceiveMetas ReceiveMetasDelegate;
