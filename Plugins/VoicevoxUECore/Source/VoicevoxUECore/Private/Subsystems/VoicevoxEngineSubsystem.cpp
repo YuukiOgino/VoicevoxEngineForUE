@@ -202,6 +202,22 @@ void UVoicevoxEngineSubsystem::RequestSupportedDevices() const
 }
 
 /**
+ * @brief 喋れるキャラクターの情報の一覧を取得
+ */
+void UVoicevoxEngineSubsystem::RequestSpeakers() const
+{
+	WebInstance->RequestSpeakers();
+}
+	
+/**
+ * @brief 歌えるキャラクターの情報の一覧を取得
+ */
+void UVoicevoxEngineSubsystem::RequestSingers() const
+{
+	WebInstance->RequestSingers();
+}
+
+/**
  * @brief エンジンのバージョンを取得
  */
 void UVoicevoxEngineSubsystem::RequestVersion() const
@@ -390,6 +406,15 @@ void UVoicevoxEngineSubsystem::OnReceiveSupportedDevices(FVoicevoxSupportedDevic
 {
 	ReceiveSupportedDevicesNative.Broadcast(SupportedDevices);
 	ReceiveSupportedDevices.Broadcast(SupportedDevices);
+}
+
+/**
+ * @brief メタ情報一覧受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveMetas(TArray<FVoicevoxMeta> Metas)
+{
+	ReceiveMetasNative.Broadcast(Metas);
+	ReceiveMetas.Broadcast(Metas);
 }
 
 /**

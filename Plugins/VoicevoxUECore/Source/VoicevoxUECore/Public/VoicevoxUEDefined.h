@@ -250,6 +250,19 @@ struct FVoicevoxStyle
 };
 
 /**
+ * @brief キャラクターの対応機能構造体
+ */
+USTRUCT(BlueprintType)
+struct FVoicevoxSupportedFeatures
+{
+	GENERATED_USTRUCT_BODY()
+	
+	//! モーフィング機能への対応。'ALL' は「全て許可」、'SELF_ONLY' は「同じキャラクター内でのみ許可」、'NOTHING' は「全て禁止」
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	FString Permitted_Synthesis_Morphing;
+};
+
+/**
  * @struct FVoicevoxMeta
  * @brief VOICEVOXのメタ情報構造体
  */
@@ -273,6 +286,10 @@ struct FVoicevoxMeta
 	//! バージョン情報
 	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
 	FString Version;
+	
+	//! キャラクターの対応機能
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	FVoicevoxSupportedFeatures Supported_Features;
 };
 
 /**

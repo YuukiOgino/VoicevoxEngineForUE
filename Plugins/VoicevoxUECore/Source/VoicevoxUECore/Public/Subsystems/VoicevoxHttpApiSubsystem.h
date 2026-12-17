@@ -295,6 +295,16 @@ public:
 	virtual void RequestSupportedDevices() {}
 	
 	/**
+	 * @brief 喋れるキャラクターの情報の一覧を取得
+	 */
+	virtual void RequestSpeakers() {}
+	
+	/**
+	 * @brief 歌えるキャラクターの情報の一覧を取得
+	 */
+	virtual void RequestSingers() {}
+	
+	/**
 	 * @brief エンジンのバージョンを取得
 	 */
 	virtual void RequestVersion() {}

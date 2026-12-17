@@ -531,7 +531,7 @@ bool UVoicevoxNativeCoreSubsystem::LoadModel(const VoicevoxStyleId StyleId)
  */
 bool UVoicevoxNativeCoreSubsystem::IsModel(const VoicevoxStyleId StyleId)
 {
-	for (auto [Name, Styles, Speaker_uuid, Version] : GetMetaList())
+	for (auto [Name, Styles, Speaker_uuid, Version, Supported_Features] : GetMetaList())
 	{
 		const auto i = Styles.IndexOfByPredicate(
 			[&](const FVoicevoxStyle& Item)

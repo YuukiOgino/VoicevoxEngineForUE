@@ -29,7 +29,7 @@ void UVoicevoxEditorSubsystem::LoadAllVvmMetaList()
  */
 FString UVoicevoxEditorSubsystem::GetMetaName(const VoicevoxStyleId StyleId) const
 {
-	for  (auto [Name, Styles, Speaker_uuid, Version] : MetaList)
+	for  (auto [Name, Styles, Speaker_uuid, Version, Supported_Features] : MetaList)
 	{
 		for (const auto Style :Styles)
 		{

@@ -211,6 +211,16 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	void RequestSupportedDevices();
 	
 	/**
+	 * @brief 喋れるキャラクターの情報の一覧を取得
+	 */
+	void RequestSpeakers();
+	
+	/**
+	 * @brief 歌えるキャラクターの情報の一覧を取得
+	 */
+	void RequestSingers();
+	
+	/**
 	 * @brief エンジンのバージョンを取得
 	 */
 	void RequestVersion();

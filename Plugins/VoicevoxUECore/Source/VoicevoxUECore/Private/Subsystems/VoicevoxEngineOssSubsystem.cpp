@@ -621,6 +621,80 @@ void UVoicevoxEngineOssSubsystem::RequestSupportedDevices()
 }
 
 /**
+ * @brief 喋れるキャラクターの情報の一覧を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestSpeakers()
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT(""));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Speakers, EVoicevoxRequestVerb::GET, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				TArray<FVoicevoxMeta> List;
+				FJsonObjectConverter::JsonArrayStringToUStruct(JsonString, &List, 0, 0);
+				ReceiveMetasDelegate.ExecuteIfBound(List);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+	
+/**
+ * @brief 歌えるキャラクターの情報の一覧を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestSingers()
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT(""));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Singers, EVoicevoxRequestVerb::GET, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				TArray<FVoicevoxMeta> List;
+				FJsonObjectConverter::JsonArrayStringToUStruct(JsonString, &List, 0, 0);
+				ReceiveMetasDelegate.ExecuteIfBound(List);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
  * @brief エンジンのバージョンを取得
  */
 void UVoicevoxEngineOssSubsystem::RequestVersion()

@@ -356,7 +356,7 @@ TArray<FVoicevoxMeta> UVoicevoxCoreSubsystem::GetAllVoiceModelFileMetaList(const
 FString UVoicevoxCoreSubsystem::GetMetaName(const VoicevoxStyleId StyleId) const
 {
 	for  (TArray<FVoicevoxMeta> List = GetAllVoiceModelFileMetaList(EGetMetaType::All);
-		auto [Name, Styles, Speaker_uuid, Version] : List)
+		auto [Name, Styles, Speaker_uuid, Version, Supported_Features] : List)
 	{
 		for (const auto Style :Styles)
 		{
