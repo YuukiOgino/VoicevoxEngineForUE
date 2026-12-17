@@ -70,7 +70,7 @@ public:
 	 * VOICEVOXの初期化処理は何度も実行可能。bUseGPUを変更して実行しなおすことも可能。
 	 * 最後に実行したbUseGPUに従って他の関数が実行される。
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxInitialize", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxInitialize", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxInitializeAsyncTask* Initialize(UObject* WorldContextObject, bool bUseGPU, int CPUNumThreads = 0);
 	
 	//! trueならGPU用、falseならCPU用の初期化を行う
@@ -110,7 +110,7 @@ public:
 	 * @detail
 	 * 必ずしも話者とモデルが1:1対応しているわけではない。
 	 */	
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxLoadModel", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxLoadModel", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxLoadModelAsyncTask* LoadModel(UObject* WorldContextObject, int32 StyleId);
 
 	//! スタイルID
@@ -145,14 +145,14 @@ public:
 	 * @param[in] WorldContextObject
 	 * @param[in] VvmFileName VVMファイル名
 	 */	
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxLoadVoiceModel", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxLoadVoiceModel", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxLoadVoiceModelAsyncTask* LoadVoiceModel(UObject* WorldContextObject, FString VvmFileName);
 
 	/**
 	 * @brief VOICEVOX COREの全てのVVMをロード
 	 * @param[in] WorldContextObject
 	 */	
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxAllLoadVoiceModel", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxAllLoadVoiceModel", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxLoadVoiceModelAsyncTask* AllLoadVoiceModel(UObject* WorldContextObject);
 	
 	//! VVMファイル名
@@ -207,7 +207,7 @@ public:
 	 * @param[in] bRunKana		AquesTalkライクな記法で実行するか
 	 * @param[in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxTextToSpeechOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxTextToSpeechOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxTextToSpeechAsyncTask* TextToSpeech(UObject* WorldContextObject, int32 StyleId, FString Message, bool bRunKana = false, bool bEnableInterrogativeUpspeak = true);
 
 	/**
@@ -218,7 +218,7 @@ public:
 	 * @param[in] bRunKana							AquesTalkライクな記法で実行するか
 	 * @param[in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxToTextAudioQueryOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxToTextAudioQueryOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxTextToSpeechAsyncTask* TextToAudioQuery(UObject* WorldContextObject, int32 StyleId, FString Message, bool bRunKana = false, bool bEnableInterrogativeUpspeak = true);
 	
 	//! スタイルID
@@ -276,7 +276,7 @@ public:
 	 * @param[in] AudioQuery						AudioQuery構造体
 	 * @param[in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxAudioQueryOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxAudioQueryOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxAudioQueryToSpeechAsyncTask* AudioQueryOutput(UObject* WorldContextObject, int32 StyleId, FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak = true);
 
 	/**
@@ -285,7 +285,7 @@ public:
 	 * @param[in] VoicevoxQuery						Queryアセット
 	 * @param[in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxQueryAssetOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxQueryAssetOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxAudioQueryToSpeechAsyncTask* VoicevoxQueryOutput(UObject* WorldContextObject, UVoicevoxQuery* VoicevoxQuery, bool bEnableInterrogativeUpspeak = true);
 	
 	//! スタイルID
@@ -338,7 +338,7 @@ public:
 	 * @param[in] StyleId							スタイルID
 	 * @param[in] FrameAudioQuery					FrameAudioQuery構造体
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxFrameSynthesisOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxFrameSynthesisOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxFrameSynthesisAsyncTask* FrameSynthesisOutput(UObject* WorldContextObject, int32 StyleId, FVoicevoxFrameAudioQuery FrameAudioQuery);
 	
 	/**
@@ -346,7 +346,7 @@ public:
 	 * @param[in] WorldContextObject
 	 * @param [in] FrameAudioQuery フレームごとの音声合成用のクエリアセット
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxSingFrameQueryAssetOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE", meta=(Keywords="voicevox", DisplayName = "VoicevoxSingFrameQueryAssetOutputAsync", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
 	static UVoicevoxFrameSynthesisAsyncTask* VoicevoxSingFrameQueryOutput(UObject* WorldContextObject, UVoicevoxSingFrameQuery* FrameAudioQuery);
 	
 	//! スタイルID
@@ -367,15 +367,15 @@ public:
 };
 
 //------------------------------------------------------------------------
-// UVoicevoxWepApiSynthesisTask
+// UVoicevoxHttpApiSynthesisTask
 //------------------------------------------------------------------------
 
 /**
- * @class UVoicevoxWepApiSynthesisTask
- * @brief BlueprintでVOICEVOX CORE APIのvoicevox_synthesizer_frame_synthesisを実行後、再生用のUSwondWaveを生成させるLatentノードクラス
+ * @class UVoicevoxHttpApiSynthesisTask
+ * @brief BlueprintでVOICEVOX HTTP APIの合成音声リクエストを実行後、レスポンス後に再生用のUSwondWaveを生成させるLatentノードクラス
  */
 UCLASS()
-class VOICEVOXENGINE_API UVoicevoxWepApiSynthesisTask : public UBlueprintAsyncActionBase
+class VOICEVOXENGINE_API UVoicevoxHttpApiSynthesisTask : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 	
@@ -390,36 +390,36 @@ public:
 	FVoicevoxCoreAsyncTaskDelegate OnFail;
 	
 	/**
-	 * @brief WebAPIで音声合成を行う(Blueprint公開ノード)
+	 * @brief HTTP APIで音声合成を行う(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
 	 * @param [in] StyleId							スタイルID
 	 * @param [in] AudioQuery						AudioQuery構造体
 	 * @param [in] bEnableInterrogativeUpspeak		疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
-	static UVoicevoxWepApiSynthesisTask* RequestSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak);
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX ENGINE", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxHttpApiSynthesisTask* RequestSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak);
 	
 	/**
-	 * @brief WebAPIで歌唱音声合成を行う(Blueprint公開ノード)
+	 * @brief HTTP APIで歌唱音声合成を行う(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
 	 * @param [in] StyleId							スタイルID
 	 * @param [in] FrameAudioQuery					FrameAudioQuery構造体
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestFrameSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
-	static UVoicevoxWepApiSynthesisTask* RequestFrameSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxFrameAudioQuery FrameAudioQuery);
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX ENGINE", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestFrameSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxHttpApiSynthesisTask* RequestFrameSynthesis(UObject* WorldContextObject, int32 StyleId, FVoicevoxFrameAudioQuery FrameAudioQuery);
 	
 	/**
-	 * @brief AudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
+	 * @brief HTTP APIでAudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
 	 * @param [in] AudioQuery AudioQuery
 	 * @param [in] StyleId スタイルID
 	 * @param [in] bEnableInterrogativeUpspeak 疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category = "VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisCancellable", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject", DeprecatedFunction, DeprecationMessage = "C APIに対応してないため非推奨"))	
-	static UVoicevoxWepApiSynthesisTask* RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak);
+	UFUNCTION(BlueprintCallable, Category = "VOICEVOX ENGINE", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisCancellable", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject", DeprecatedFunction, DeprecationMessage = "C APIに対応してないため非推奨"))	
+	static UVoicevoxHttpApiSynthesisTask* RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak);
 	
 	/**
-	 * @brief ストリーミングで音声合成を実行(Blueprint公開ノード)
+	 * @brief HTTP APIでストリーミングで音声合成を実行(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
 	 * @param [in] AudioQuery AudioQuery
 	 * @param [in] StyleId スタイルID
@@ -427,12 +427,12 @@ public:
 	 * @param [in] StartOffset  音声の開始位置
 	 * @param [in] SegmentLength 一度に合成する音声の長さ
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestStreamingSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
-	static UVoicevoxWepApiSynthesisTask*  RequestStreamingSynthesis(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int StyleId, 
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX ENGINE", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestStreamingSynthesis", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxHttpApiSynthesisTask*  RequestStreamingSynthesis(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int StyleId, 
 		bool bEnableInterrogativeUpspeak, float StartOffset=0.0f, float SegmentLength=0.3f);
 	
 	/**
-	 * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
+	 * @brief HTTP APIで指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
 	 * @param [in] WorldContextObject
 	 * @param [in] AudioQuery : AudioQuery
 	 * @param [in] BaseSpeaker :  基本のStyleID
@@ -440,8 +440,8 @@ public:
 	 * @param [in] MorphRate :モーフィングの割合
 	 * @param [in] bEnableInterrogativeUpspeak : 疑問文の調整を有効にする
 	 */
-	UFUNCTION(BlueprintCallable, Category="VOICEVOX Engine", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisMorphing", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
-	static UVoicevoxWepApiSynthesisTask* RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int BaseSpeaker, 
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX ENGINE", meta=(Keywords="voicevox", DisplayName = "VoicevoxRequestSynthesisMorphing", BlueprintInternalUseOnly="true", WorldContext="WorldContextObject"))
+	static UVoicevoxHttpApiSynthesisTask* RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int BaseSpeaker, 
 		int TargetSpeaker, float MorphRate, bool bEnableInterrogativeUpspeak);
 	
 	//! リクエスト種類

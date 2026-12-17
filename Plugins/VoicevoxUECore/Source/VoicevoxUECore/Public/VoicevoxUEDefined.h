@@ -244,19 +244,19 @@ struct FVoicevoxStyle
 	GENERATED_USTRUCT_BODY()
 
 	//! スタイル名
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Name;
 
 	//! スタイルID
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int32 Id = 0;
 	
 	//! スタイルの種類
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Type;
 	
 	//! 並び順
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE")
 	int32 Order = 0;
 };
 
@@ -269,7 +269,7 @@ struct FVoicevoxSupportedFeatures
 	GENERATED_USTRUCT_BODY()
 	
 	//! モーフィング機能への対応。'ALL' は「全て許可」、'SELF_ONLY' は「同じキャラクター内でのみ許可」、'NOTHING' は「全て禁止」
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Permitted_Synthesis_Morphing;
 };
 
@@ -283,23 +283,23 @@ struct FVoicevoxMeta
 	GENERATED_USTRUCT_BODY()
 
 	//! モデル名
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Name;
 
 	//! スタイル情報リスト
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<FVoicevoxStyle> Styles;
 
 	//! スピーカーユニークID
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Speaker_uuid;
 
 	//! バージョン情報
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Version;
 	
 	//! キャラクターの対応機能
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FVoicevoxSupportedFeatures Supported_Features;
 };
 
@@ -313,19 +313,19 @@ struct FVoicevoxStyleInfo
 	GENERATED_USTRUCT_BODY()
 	
 	//! スタイルID
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	int ID;
 	
 	//! このスタイルのアイコンをbase64エンコードしたもの、あるいはURL
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	FString Icon;
 	
 	//! このスタイルの立ち絵画像をbase64エンコードしたもの、あるいはURL
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	FString Portrait;
 	
 	//! サンプル音声をbase64エンコードしたもの、あるいはURL
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	TArray<FString> Voice_Samples;
 };
 
@@ -339,15 +339,15 @@ struct FVoicevoxSpeakerInfo
 	GENERATED_USTRUCT_BODY()
 	
 	//! policy.md
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	FString Policy;
 	
 	//! 立ち絵画像をbase64エンコードしたもの、あるいはURL
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	FString Portrait;
 	
 	//! スタイルの追加情報
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX ENGINE")
 	TArray<FVoicevoxStyleInfo> Style_Infos;
 };
 
@@ -361,15 +361,15 @@ struct FVoicevoxSupportedDevices
 	GENERATED_USTRUCT_BODY()
 
 	//! CPU使用可フラグ
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool Cpu = false;
 
 	//! GPU(cuda)使用可フラグ
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool Cuda = false;
 
 	//! GPU(dml)使用可フラグ
-	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool Dml = false;
 };
 
@@ -383,27 +383,27 @@ struct FVoicevoxMora
 	GENERATED_USTRUCT_BODY()
 
 	//! カナ文字（１～２文字）
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Text;
 
 	//! 子音
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Consonant;
 
 	//! 子音長さ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	float Consonant_Length = 0;
 
 	//! 母音
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Vowel;
 
 	//! 母音長さ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	float Vowel_Length = 0;
 
 	//! イントネーション
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	float Pitch = 0;
 };
 
@@ -417,19 +417,19 @@ struct FVoicevoxAccentPhrase
 	GENERATED_USTRUCT_BODY()
 
 	//! モーラ情報リスト
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<FVoicevoxMora> Moras;
 
 	//! アクセント場所
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int Accent = 0;
 
 	//! 句読点モーラ情報（カナで句読点が存在する場合、無音時間が格納）
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FVoicevoxMora Pause_Mora;
 
 	//! 疑問文か
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool bIs_Interrogative = false;
 };
 
@@ -443,51 +443,51 @@ struct FVoicevoxAudioQuery
 	GENERATED_USTRUCT_BODY()
 	
 	//! アクセントリスト
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<FVoicevoxAccentPhrase> Accent_Phrases;
 
 	//! 話速
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "0.5", ClampMax = "2.0", UIMin = "0.5", UIMax = "2.0"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "0.5", ClampMax = "2.0", UIMin = "0.5", UIMax = "2.0"))
 	float SpeedScale = 0;
 	
 	//! 音高
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "-0.15", ClampMax = "0.15", UIMin = "-0.15", UIMax = "0.15"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "-0.15", ClampMax = "0.15", UIMin = "-0.15", UIMax = "0.15"))
 	float PitchScale = 0;
 
 	//! 抑揚
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
 	float IntonationScale = 0;
 
 	//! 音量
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
 	float VolumeScale = 0;
 
 	//! 開始無音
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine",  meta = (ClampMin = "0", ClampMax = "1.5", UIMin = "0", UIMax = "1.5"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE",  meta = (ClampMin = "0", ClampMax = "1.5", UIMin = "0", UIMax = "1.5"))
 	float PrePhonemeLength = 0;
 
 	//! 終了無音
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "0", ClampMax = "1.5", UIMin = "0", UIMax = "1.5"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "0", ClampMax = "1.5", UIMin = "0", UIMax = "1.5"))
 	float PostPhonemeLength = 0;
 
 	//! 句読点などの無音時間
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
 	float PauseLength = 1.0f;
 	
 	//! 句読点などの無音時間（倍率）
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (ClampMin = "0", ClampMax = "2.0", UIMin = "0", UIMax = "2.0"))
 	float PauseLengthScale = 1.0f;
 	
 	//! 出力サンプリングレート
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int OutputSamplingRate = 0;
 
 	//! 出力時にステレオにするか
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool bOutputStereo = false;
 
 	//! カナ（AquesTalkライクな記法）
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Kana;
 };
 
@@ -501,19 +501,19 @@ struct FVoicevoxNote
 	GENERATED_USTRUCT_BODY()
 	
 	//! ID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString ID;
 	
 	//! 音階
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int Key = 0;
 	
 	//! 音符のフレーム長
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int Frame_Length = 0;
 	
 	//! 音符の歌詞
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Lyric;
 };
 
@@ -527,7 +527,7 @@ struct FVoicevoxScore
 	GENERATED_USTRUCT_BODY()
 	
 	//! 音符のリスト
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<FVoicevoxNote> Notes;
 };
 
@@ -541,15 +541,15 @@ struct FVoicevoxFramePhoneme
 	GENERATED_USTRUCT_BODY()
 	
 	//! 音素
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Phoneme;
 	
 	//! 音素のフレーム長
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int Frame_Length = 0;
 	
 	//! 音符のID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Note_ID;
 };
 
@@ -563,27 +563,27 @@ struct FVoicevoxFrameAudioQuery
 	GENERATED_USTRUCT_BODY()
 	
 	//! フレームごとの基本周波数
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<float> F0;
 
 	//! フレームごとの音量
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<float> Volume;
 	
 	//! 音素のリスト
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<FVoicevoxFramePhoneme> Phoneme;
 
 	//! 全体の音量
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	float VolumeScale = 0;
 	
 	//! 音声データの出力サンプリングレート
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int OutputSamplingRate = 0;
 	
 	//! 音声データをステレオ出力するか否か
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")		
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")		
 	bool bOutputStereo = true;
 };
 
@@ -597,19 +597,19 @@ struct FVoicevoxLipSync
 	GENERATED_USTRUCT_BODY()
 
 	//! 母音
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	ELipSyncVowelType VowelType = ELipSyncVowelType::Non;
 	
 	//! 長さ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	float Length = 0;
 
 	//! 子音の発音であるか
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool IsConsonant = false;
 
 	//! 口唇音、もしくは破裂音か（口を閉じて発音するか）
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	bool IsLabialOrPlosive = false;
 };
 
@@ -623,51 +623,51 @@ struct FVoicevoxPreset
 	GENERATED_USTRUCT_BODY()
 	
 	//! プリセットID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	int ID;
 	
 	//!　プリセット名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Name;
 	
 	//! キャラクターのUUID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Speaker_UUID;
 	
 	//! スタイルID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	int Style_ID;
 	
 	//! 全体の話速
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float SpeedScale;
 	
 	//! 全体の音高
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float PitchScale;
 	
 	//! 全体の抑揚
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float IntonationScale;
 	
 	//! 全体の音量
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float VolumeScale;
 	
 	//! 音声の前の無音時間
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float PrePhonemeLength;
 	
 	//! 音声の後の無音時間
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float PostPhonemeLength;
 	
 	//! 句読点などの無音時間
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float PauseLength;
 	
 	//! 句読点などの無音時間（倍率）
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float PauseLengthScale;
 };
 
@@ -681,15 +681,15 @@ struct FVoicevoxCoreProperty
 	GENERATED_USTRUCT_BODY()
 
 	//! VOICEVOX CORE バージョン
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Version;
 
 	//! サポートデバイス情報
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FVoicevoxSupportedDevices SupportedDevices;
 
 	//! GPUモードフラグ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool IsGpuMode = false;
 };
 
@@ -703,23 +703,23 @@ struct FVoicevoxCoreUserDictWord
 	GENERATED_USTRUCT_BODY()
 	
 	//! 表記
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (DisplayName = "単語",  ToolTip = "単語は全角と半角の区別はしません"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (DisplayName = "単語",  ToolTip = "単語は全角と半角の区別はしません"))
 	FString Surface;
 	
 	//! 読み
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (DisplayName = "単語の読み", ToolTip = "読みに使える文字はひらがなとカタカナのみ"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (DisplayName = "単語の読み", ToolTip = "読みに使える文字はひらがなとカタカナのみ"))
 	FString Pronunciation;
 	
 	//! アクセント型
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (DisplayName = "アクセント", ToolTip = "アクセント調整。音が下がる場所を指定"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (DisplayName = "アクセント", ToolTip = "アクセント調整。音が下がる場所を指定"))
 	int64 AccentType = 0;
 	
 	//! 単語の種類
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (DisplayName = "単語の種類", ToolTip = "単語の種類"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (DisplayName = "単語の種類", ToolTip = "単語の種類"))
 	EVoicevoxCoreUserDictWordType WordType = EVoicevoxCoreUserDictWordType::ProperNoun;
 	
 	//! 優先度
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine", meta = (DisplayName = "単語の優先度", ToolTip = "単語の優先度（0から10までの整数）。数字が大きいほど優先度が高くなる。1から9までの値を指定することを推奨"))
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE", meta = (DisplayName = "単語の優先度", ToolTip = "単語の優先度（0から10までの整数）。数字が大きいほど優先度が高くなる。1から9までの値を指定することを推奨"))
 	int Priority = 5;
 };
 
@@ -733,63 +733,63 @@ struct FVoicevoxRegisteredUserDictWord
 	GENERATED_USTRUCT_BODY()
 	
 	//! 表層形
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString surface;
 	
 	//! 優先度
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int priority = 0;
 	
 	//! 文脈ID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int context_ID = 0;
 	
 	//! 品詞
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString part_of_speech;
 	
 	//! 品詞細分類1
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString part_of_speech_detail_1;
 	
 	//! 品詞細分類2
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString part_of_speech_detail_2;
 
 	//! 品詞細分類3
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString part_of_speech_detail_3;
 	
 	//! 活用型
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString inflectional_type;
 	
 	//! 活用形
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString inflectional_form;
 	
 	//! 原形
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString stem;
 	
 	//! 読み
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString yomi;
 	
 	//! 発音
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString pronunciation;
 	
 	//! アクセント型
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int accent_type = 0;
 	
 	//! モーラ数
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int mora_count = 0;
 	
 	//! アクセント結合規則
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString accent_associative_rule;
 };
 
@@ -803,7 +803,7 @@ struct FVoicevoxReceiveUserDict
 	GENERATED_USTRUCT_BODY()
 	
 	//! ユーザー辞書に登録されている単語の一覧
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="VOICEVOX ENGINE")
 	TMap<FGuid, FVoicevoxRegisteredUserDictWord> UserDict;
 };
 
@@ -817,19 +817,19 @@ struct FValidationError
 	GENERATED_USTRUCT_BODY()
 	
 	//! バリデーションエラーパラメーター
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FString> Loc;
 	
 	//! エラーメッセージ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Msg;
 	
 	//! エラー種類
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Type;
 	
 	//! 入力値エラー
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Input;
 	
 	// 内容不明のため、JsonObjectのまま格納
@@ -846,7 +846,7 @@ struct FAdditionalProperties
 	GENERATED_USTRUCT_BODY()
 	
 	//! 指定したキャラクターに対してモーフィングの可否
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TMap<int, bool> Is_MorphableCollapse;
 };
 
@@ -860,7 +860,7 @@ struct FMorphableTarget
 	GENERATED_USTRUCT_BODY()
 	
 	//! モーフィング相手としての情報。
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FAdditionalProperties> AdditionalProperties;
 };
 
@@ -874,11 +874,11 @@ struct FHTTPValidationError
 	GENERATED_USTRUCT_BODY()
 	
 	//! バリデーションエラー詳細リスト
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FValidationError> Detail;
 	
 	//! エラー詳細メッセージ
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString DetailMessage;
 };
 
@@ -892,15 +892,15 @@ struct FParseKanaBadRequestCollapse
 	GENERATED_USTRUCT_BODY()
 	
 	//! エラー文言
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Text;
 	
 	//! エラー名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString ErrorName;
 	
 	//! 引数エラー詳細
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TMap<FString, FString> ErrorArgs;
 };
 
@@ -914,59 +914,59 @@ struct FVoicevoxSupportedFeature
 	GENERATED_USTRUCT_BODY()
 	
 	//! モーラごとの音高の調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Mora_Pitch;
 	
 	//! 音素ごとの長さの調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Phoneme_Length;
 	
 	//! 全体の話速の調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Speed_Scale;
 	
 	//! 全体の音高の調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Pitch_Scale;
 	
 	//! 全体の抑揚の調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Intonation_Scale;
 	
 	//! 全体の音量の調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Volume_Scale;
 	
 	//! 句読点などの無音時間の調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Adjust_Pause_Length;
 	
 	//! 疑問文の自動調整
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Interrogative_Upspeak;
 	
 	//! 2種類のスタイルでモーフィングした音声を合成
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Synthesis_Morphing;
 	
 	//! 歌唱音声合成
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Sing;
 	
 	//! 音声ライブラリのインストール・アンインストール
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Manage_Library;
 	
 	//! キャラクター情報のリソースをURLで返送
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Return_Resource_URL;
 	
 	//! 未知の英単語をカタカナ読みに変換
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Apply_Katakana_English;
 	
 	//! ストリーミング音声合成
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	bool Streaming_Synthesis;
 };
 
@@ -980,19 +980,19 @@ struct FVoicevoxDependencyLicenses
 	GENERATED_USTRUCT_BODY()
 	
 	//! 依存ライブラリ名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Name;
 	
 	//! 依存ライブラリのバージョン
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Version;
 	
 	//! 依存ライブラリのライセンス名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString License;
 	
 	//! 依存ライブラリのライセンス本文
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Text;
 };
 
@@ -1006,15 +1006,15 @@ struct FVoicevoxUpdateInfo
 	GENERATED_USTRUCT_BODY()
 	
 	//! エンジンのバージョン名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Version;
 	
 	//! アップデートの詳細についての説明
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FString> Descriptions;
 	
 	//! 貢献者名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FString> Contributors;
 };
 
@@ -1028,54 +1028,54 @@ struct FVoicevoxEngineManifest
 	GENERATED_USTRUCT_BODY()
 	
 	//! マニフェストのバージョン
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Manifest_Version;
 	
 	//! エンジン名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Name;
 	
 	//! ブランド名
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Brand_Name;
 	
 	//! エンジンのUUID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString UUID;
 	
 	//! エンジンのURL
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString URL;
 	
 	//! エンジンのアイコンをBASE64エンコードしたもの
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Icon;
 	
 	//! デフォルトのサンプリング周波数
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	int Default_Sampling_Rate;
 	
 	//! エンジンのフレームレート
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	float Frame_Rate;
 	
 	//! エンジンの利用規約
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Terms_Of_Service;
 	
 	//! エンジンのアップデート情報
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FVoicevoxUpdateInfo> Update_Infos;
 	
 	//! 依存関係のライセンス情報
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	TArray<FVoicevoxDependencyLicenses> Dependency_Licenses;
 	
 	//! エンジンが対応するvvlibのバージョン
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FString Supported_Vvlib_Manifest_Version;
 	
 	//! エンジンが持つ機能
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX Engine")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX ENGINE")
 	FVoicevoxSupportedFeature Supported_Features;
 };

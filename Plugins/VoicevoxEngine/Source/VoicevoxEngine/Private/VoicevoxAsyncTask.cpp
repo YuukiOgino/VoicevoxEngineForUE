@@ -361,15 +361,15 @@ void UVoicevoxFrameSynthesisAsyncTask::BeginDestroy()
 }
 
 //------------------------------------------------------------------------
-// UVoicevoxWepApiSynthesisTask
+// UVoicevoxHttpApiSynthesisTask
 //------------------------------------------------------------------------
 
 /**
- * @brief WebAPIで音声合成を行う(Blueprint公開ノード)
+ * @brief HTTP APIで音声合成を行う(Blueprint公開ノード)
  */
-UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesis(UObject* WorldContextObject, const int32 StyleId, const FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak)
+UVoicevoxHttpApiSynthesisTask* UVoicevoxHttpApiSynthesisTask::RequestSynthesis(UObject* WorldContextObject, const int32 StyleId, const FVoicevoxAudioQuery AudioQuery, const bool bEnableInterrogativeUpspeak)
 {
-	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	UVoicevoxHttpApiSynthesisTask* Task = NewObject<UVoicevoxHttpApiSynthesisTask>();
 	Task->RequestType = 0;
 	Task->StyleId = StyleId;
 	Task->AudioQuery = AudioQuery;
@@ -379,11 +379,11 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesis(UOb
 }
 
 /**
- * @brief WebAPIで歌唱音声合成を行う(Blueprint公開ノード)
+ * @brief HTTP APIで歌唱音声合成を行う(Blueprint公開ノード)
  */
-UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestFrameSynthesis(UObject* WorldContextObject, const int32 StyleId, const FVoicevoxFrameAudioQuery FrameAudioQuery)
+UVoicevoxHttpApiSynthesisTask* UVoicevoxHttpApiSynthesisTask::RequestFrameSynthesis(UObject* WorldContextObject, const int32 StyleId, const FVoicevoxFrameAudioQuery FrameAudioQuery)
 {
-	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	UVoicevoxHttpApiSynthesisTask* Task = NewObject<UVoicevoxHttpApiSynthesisTask>();
 	Task->RequestType = 1;
 	Task->StyleId = StyleId;
 	Task->FrameAudioQuery = FrameAudioQuery;
@@ -392,11 +392,11 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestFrameSynthesi
 }
 
 /**
- * @brief AudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
+ * @brief HTTP APIでAudioQueryを音声データに変換する。(キャンセル可能)(Blueprint公開ノード)
  */
-UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak)
+UVoicevoxHttpApiSynthesisTask* UVoicevoxHttpApiSynthesisTask::RequestSynthesisCancellable(UObject* WorldContextObject, int StyleId, const FVoicevoxAudioQuery AudioQuery, bool bEnableInterrogativeUpspeak)
 {
-	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	UVoicevoxHttpApiSynthesisTask* Task = NewObject<UVoicevoxHttpApiSynthesisTask>();
 	Task->RequestType = 2;
 	Task->StyleId = StyleId;
 	Task->AudioQuery = AudioQuery;
@@ -406,12 +406,12 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisCanc
 }
 
 /**
- * @brief ストリーミングで音声合成を実行(Blueprint公開ノード)
+ * @brief HTTP APIでストリーミングで音声合成を実行(Blueprint公開ノード)
  */
-UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestStreamingSynthesis(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int StyleId, 
+UVoicevoxHttpApiSynthesisTask* UVoicevoxHttpApiSynthesisTask::RequestStreamingSynthesis(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, int StyleId, 
 	bool bEnableInterrogativeUpspeak, float StartOffset, float SegmentLength)
 {
-	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	UVoicevoxHttpApiSynthesisTask* Task = NewObject<UVoicevoxHttpApiSynthesisTask>();
 	Task->RequestType = 4;
 	Task->StyleId = StyleId;
 	Task->AudioQuery = AudioQuery;
@@ -423,12 +423,12 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestStreamingSynt
 }
 
 /**
- * @brief 指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
+ * @brief HTTP APIで指定された2種類のスタイルで音声を合成、指定した割合でモーフィングした音声を取得(Blueprint公開ノード)
  */
-UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, 
+UVoicevoxHttpApiSynthesisTask* UVoicevoxHttpApiSynthesisTask::RequestSynthesisMorphing(UObject* WorldContextObject, const FVoicevoxAudioQuery& AudioQuery, 
 	const int BaseSpeaker, const int TargetSpeaker, const float MorphRate, const bool bEnableInterrogativeUpspeak)
 {
-	UVoicevoxWepApiSynthesisTask* Task = NewObject<UVoicevoxWepApiSynthesisTask>();
+	UVoicevoxHttpApiSynthesisTask* Task = NewObject<UVoicevoxHttpApiSynthesisTask>();
 	Task->RequestType = 3;
 	Task->StyleId = BaseSpeaker;
 	Task->TargetSpeaker= TargetSpeaker;
@@ -442,7 +442,7 @@ UVoicevoxWepApiSynthesisTask* UVoicevoxWepApiSynthesisTask::RequestSynthesisMorp
 /**
  * @brief デリゲートがバインドされた後、アクションをトリガーするために呼び出される
  */	
-void UVoicevoxWepApiSynthesisTask::Activate()
+void UVoicevoxHttpApiSynthesisTask::Activate()
 {
 	if (!GEngine || StyleId < 0)
 	{
@@ -494,7 +494,7 @@ void UVoicevoxWepApiSynthesisTask::Activate()
 /**
  * @brief BeginDestroy
  */
-void UVoicevoxWepApiSynthesisTask::BeginDestroy()
+void UVoicevoxHttpApiSynthesisTask::BeginDestroy()
 {
 	if (!GEngine)
 	{

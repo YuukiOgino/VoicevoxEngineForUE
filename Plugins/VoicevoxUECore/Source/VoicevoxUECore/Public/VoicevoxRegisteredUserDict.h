@@ -23,6 +23,6 @@ class VOICEVOXUECORE_API UVoicevoxRegisteredUserDict : public UObject
 	GENERATED_BODY()
 public:
 	//! RegisteredUserDictWord
-	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGIN")
+	UPROPERTY(BlueprintReadOnly, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TMap<FGuid, FVoicevoxRegisteredUserDictWord> RegisteredUserDictWordList;
 };

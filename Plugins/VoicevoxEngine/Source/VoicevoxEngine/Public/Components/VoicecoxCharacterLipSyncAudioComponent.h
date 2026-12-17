@@ -42,6 +42,6 @@ public:
 	 * @brief リップシンク対象のスケルタルメッシュをセット
 	 * @param [in]SkeletalMesh :  リップシンク対象のスケルタルメッシュ
 	 */
-	UFUNCTION(BlueprintCallable, Category="Voicevox|LipSync")
+	UFUNCTION(BlueprintCallable, Category="VOICEVOX CORE|VOICEVOX ENGINE|LipSync")
 	void SetSkeletalMesh(USkeletalMeshComponent* SkeletalMesh);
 };

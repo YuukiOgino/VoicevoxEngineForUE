@@ -23,6 +23,6 @@ class VOICEVOXUECORE_API UVoicevoxUserDictWord : public UObject
 	GENERATED_BODY()
 public:
 	//! UserDictWord
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	TArray<FVoicevoxCoreUserDictWord> UserDictWordList;
 };

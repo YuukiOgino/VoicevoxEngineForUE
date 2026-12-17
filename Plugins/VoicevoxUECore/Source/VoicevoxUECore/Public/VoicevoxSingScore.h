@@ -22,6 +22,6 @@ class VOICEVOXUECORE_API UVoicevoxSingScore : public UObject
 	GENERATED_BODY()
 public:
 	//! 楽譜情報
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FVoicevoxScore Score;
 };

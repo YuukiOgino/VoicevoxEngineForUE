@@ -22,10 +22,10 @@ class VOICEVOXUECORE_API UVoicevoxSingFrameQuery : public UObject
 	GENERATED_BODY()
 public:
 	//! FrameAudioQuery
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FVoicevoxFrameAudioQuery FrameAudioQuery;
 
 	//! スタイルID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int32 StyleId = 6000;
 };

@@ -22,15 +22,15 @@ class VOICEVOXUECORE_API UVoicevoxQuery : public UObject
 	GENERATED_BODY()
 public:
 	//! AudioQuery
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FVoicevoxAudioQuery VoicevoxAudioQuery;
 
 	//! スタイルID
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	int32 StyleId = 3;
 
 	//! 入力したテキスト
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString Text;
 
 	/**
@@ -41,6 +41,6 @@ public:
 	 *		assets->VoicevoxAudioQuery = GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->GetAudioQuery(assets->SpeakerType, assets->YomikataText, false)
 	 *　@endcode
 	 */
-	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE")
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE")
 	FString YomikataText;
 };
