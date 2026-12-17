@@ -456,6 +456,12 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief base64エンコードされたwavデータを一纏めにし、wavファイルで取得
+	 * @param WavDataList : Wavデータのリスト
+	 */
+	void RequestConnectWaves(TArray<TArray<uint8>> WavDataList) const;
+	
+	/**
 	 * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
 	 * @param[in] Text 判定する対象の文字列
 	 */

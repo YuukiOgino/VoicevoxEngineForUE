@@ -281,6 +281,12 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief base64エンコードされたwavデータを一纏めにし、wavファイルで取得
+	 * @param WavDataBase64List : base64エンコードされたWavデータの文字列
+	 */
+	VOICEVOXUECORE_API virtual void RequestConnectWaves(TArray<FString> WavDataBase64List) override;
+	
+	/**
 	 * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
 	 * @param[in] Text 判定する対象の文字列
 	 */

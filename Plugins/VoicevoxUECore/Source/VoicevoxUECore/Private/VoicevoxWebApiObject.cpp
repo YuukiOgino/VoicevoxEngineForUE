@@ -333,6 +333,18 @@ void UVoicevoxWebApiObject::RequestSynthesisMorphing(const FVoicevoxAudioQuery& 
 //--------------------------------
 
 /**
+ * @brief base64エンコードされたwavデータを一纏めにし、wavファイルで取得
+ */
+void UVoicevoxWebApiObject::RequestConnectWaves(TArray<FString> WavDataBase64List)
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestConnectWaves(WavDataBase64List);
+	}
+}
+
+/**
  * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
  */
 void UVoicevoxWebApiObject::RequestValidateKana(const FString& Text)

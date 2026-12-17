@@ -194,6 +194,22 @@ void UVoicevoxEngineSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuer
 //--------------------------------
 
 /**
+ * @brief base64エンコードされたwavデータを一纏めにし、wavファイルで取得
+ */
+void UVoicevoxEngineSubsystem::RequestConnectWaves(TArray<TArray<uint8>> WavDataList) const
+{
+	// VOICEVOX ENGINE側にはBase64文字列で送る必要があるので変換
+	TArray<FString> WavBase64List;
+	for (auto& WavData : WavDataList)
+	{
+		FString Base64WavData = FBase64::Encode(WavData);
+		WavBase64List.Add(Base64WavData);
+	}
+	
+	WebInstance->RequestConnectWaves(WavBase64List);
+}
+
+/**
  * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
  */
 void UVoicevoxEngineSubsystem::RequestValidateKana(const FString& Text) const

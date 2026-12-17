@@ -584,6 +584,44 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 //--------------------------------
 
 /**
+ * @brief base64エンコードされたwavデータを一纏めにし、wavファイルで取得
+ * @param WavDataBase64List : base64エンコードされたWavデータの文字列
+ */
+void UVoicevoxEngineOssSubsystem::RequestConnectWaves(TArray<FString> WavDataBase64List)
+{
+	TArray<TSharedPtr<FJsonValue>> JsonArray;
+	for (const auto& WavData : WavDataBase64List)
+	{
+		JsonArray.Add(MakeShared<FJsonValueString>(WavData));
+	}
+	FString OutputJsonString;
+	const auto Writer = TJsonWriterFactory<>::Create(&OutputJsonString);
+	FJsonSerializer::Serialize(JsonArray, Writer);
+	
+	Send(EVoicevoxHttpApi::Connect_Waves, EVoicevoxRequestVerb::POST, TEXT(""), OutputJsonString, [this](const int Code, const TArray<uint8>& OutBytes, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				ReceiveWavDelegate.ExecuteIfBound(OutBytes);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
  * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
  */
 void UVoicevoxEngineOssSubsystem::RequestValidateKana(const FString& Text)

@@ -206,6 +206,12 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	//--------------------------------
 
 	/**
+	 * @brief base64エンコードされたwavデータを一纏めにし、wavファイルで取得
+	 * @param WavDataBase64List : base64エンコードされたWavデータの文字列
+	 */
+	virtual void RequestConnectWaves(TArray<FString> WavDataBase64List);
+	
+	/**
 	 * @brief テキストがAquesTalk 風記法に従っているかどうかを判定します。
 	 * @param[in] Text 判定する対象の文字列
 	 */
