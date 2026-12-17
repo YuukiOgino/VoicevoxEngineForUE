@@ -682,6 +682,7 @@ void UVoicevoxEngineOssSubsystem::RequestSpeakerInfo(const FString SpeakerUuid, 
 				.ExecuteIfBound(SpeakerInfo);
 				break;
 			}
+			case 404:
 			case 422:
 			{
 				VoicevoxErrorResultNotification(JsonString);
@@ -758,6 +759,7 @@ void UVoicevoxEngineOssSubsystem::RequestSingerInfo(const FString SpeakerUuid, E
 				.ExecuteIfBound(SpeakerInfo);
 				break;
 			}
+			case 404:
 			case 422:
 			{
 				VoicevoxErrorResultNotification(JsonString);
