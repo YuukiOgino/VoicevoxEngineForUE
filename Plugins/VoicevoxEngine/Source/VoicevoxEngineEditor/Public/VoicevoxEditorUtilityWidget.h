@@ -45,7 +45,7 @@ public:
 	//----------------------------------------------------------------
 	
 	//! 編集するAudioQuery
-	UPROPERTY(Category=VOICEVOX, VisibleAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = "true"))
+	UPROPERTY(Category="VOICEVOX Editor", VisibleAnywhere, BlueprintReadWrite, meta=(AllowPrivateAccess = "true"))
 	FVoicevoxAudioQuery EditorAudioQueryPtr;
 
 	//----------------------------------------------------------------
