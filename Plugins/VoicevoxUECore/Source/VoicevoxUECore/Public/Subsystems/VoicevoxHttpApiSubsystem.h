@@ -290,6 +290,11 @@ public:
 	//--------------------------------
 
 	/**
+	 * @brief 対応デバイスの一覧を取得
+	 */
+	virtual void RequestSupportedDevices() {}
+	
+	/**
 	 * @brief エンジンのバージョンを取得
 	 */
 	virtual void RequestVersion() {}

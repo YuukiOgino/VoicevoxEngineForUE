@@ -42,6 +42,7 @@ void UVoicevoxWebApiObject::Init()
 		Subsystem->ReceiveSingFrameDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSingFrame);
 		Subsystem->ReceiveWavDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveWav);
 		Subsystem->ReceiveMorphableTargetDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveMorphableTarget);
+		Subsystem->ReceiveSupportedDevicesDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveSupportedDevices);
 		Subsystem->ReceiveVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveVersion);
 		Subsystem->ReceiveCoreVersionDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveCoreVersions);
 		Subsystem->ReceiveUserDictDelegate.BindUObject(GEngine->GetEngineSubsystem<UVoicevoxEngineSubsystem>(), &UVoicevoxEngineSubsystem::OnReceiveUserDict);
@@ -70,6 +71,7 @@ void UVoicevoxWebApiObject::Shutdown()
 		Subsystem->ReceiveSingFrameDelegate.Unbind();
 		Subsystem->ReceiveWavDelegate.Unbind();
 		Subsystem->ReceiveMorphableTargetDelegate.Unbind();
+		Subsystem->ReceiveSupportedDevicesDelegate.Unbind();
 		Subsystem->ReceiveVersionDelegate.Unbind();
 		Subsystem->ReceiveCoreVersionDelegate.Unbind();
 		Subsystem->ReceiveUserDictDelegate.Unbind();
@@ -311,6 +313,18 @@ void UVoicevoxWebApiObject::RequestSynthesisMorphing(const FVoicevoxAudioQuery& 
 //--------------------------------
 // その他
 //--------------------------------
+
+/**
+ * @brief 対応デバイスの一覧を取得
+ */
+void UVoicevoxWebApiObject::RequestSupportedDevices()
+{
+	for (const auto Element : SubsystemClasses)
+	{
+		const auto Subsystem = static_cast<UVoicevoxEngineOssSubsystem*>(VoicevoxSubsystemCollection.GetSubsystem(Element));
+		Subsystem->RequestSupportedDevices();
+	}
+}
 
 /**
  * @brief エンジンのバージョンを取得

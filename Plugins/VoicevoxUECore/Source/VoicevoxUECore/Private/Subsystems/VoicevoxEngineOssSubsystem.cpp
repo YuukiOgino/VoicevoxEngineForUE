@@ -584,6 +584,43 @@ void UVoicevoxEngineOssSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQ
 //--------------------------------
 
 /**
+ * @brief 対応デバイスの一覧を取得
+ */
+void UVoicevoxEngineOssSubsystem::RequestSupportedDevices()
+{
+	FStringBuilderBase QueryString;
+	QueryString.Appendf(TEXT(""));
+	if (!CoreVersion.IsEmpty())
+	{
+		QueryString.Appendf(TEXT("core_version=%s"), *CoreVersion);
+	}
+	
+	Send(EVoicevoxHttpApi::Supported_Devices, EVoicevoxRequestVerb::GET, QueryString.ToString(), [this](const int Code, const FString& JsonString)
+	{
+		switch (Code)
+		{
+			case 200:
+			{
+				FVoicevoxSupportedDevices Devices = {};
+				FJsonObjectConverter::JsonObjectStringToUStruct(JsonString, &Devices, 0, 0);
+				ReceiveSupportedDevicesDelegate.ExecuteIfBound(Devices);
+				break;
+			}
+			case 422:
+			{
+				VoicevoxErrorResultNotification(JsonString);
+				break;
+			}
+			default:
+			{
+				ReceiveHttpStatusErrorDelegate.ExecuteIfBound(Code);
+				break;
+			}
+		}
+	});	
+}
+
+/**
  * @brief エンジンのバージョンを取得
  */
 void UVoicevoxEngineOssSubsystem::RequestVersion()

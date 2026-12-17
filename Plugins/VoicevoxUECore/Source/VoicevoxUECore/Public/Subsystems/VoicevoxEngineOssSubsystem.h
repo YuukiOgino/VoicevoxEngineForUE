@@ -26,6 +26,7 @@ DECLARE_DELEGATE_TwoParams(ReceiveAccentPhraseReplace, EReplaceType,TArray<FVoic
 DECLARE_DELEGATE_TwoParams(ReceiveSingFrame, ESingFrameType, TArray<float>);
 DECLARE_DELEGATE_OneParam(ReceiveWav, TArray<uint8>);
 DECLARE_DELEGATE_OneParam(ReceiveMorphableTarget, FMorphableTarget);
+DECLARE_DELEGATE_OneParam(ReceiveSupportedDevices, FVoicevoxSupportedDevices);
 DECLARE_DELEGATE_OneParam(ReceiveVersion, FString);
 DECLARE_DELEGATE_OneParam(ReceiveCoreVersion, TArray<FString>);
 DECLARE_DELEGATE_TwoParams(ReceiveUserDict, TMap<FGuid, FVoicevoxRegisteredUserDictWord>);
@@ -79,6 +80,9 @@ public:
 	
 	//! モーフィング可リスト取得デリゲート
 	ReceiveMorphableTarget ReceiveMorphableTargetDelegate;
+	
+	//! サポートデバイス取得デリゲート
+	ReceiveSupportedDevices ReceiveSupportedDevicesDelegate;
 	
 	//! エンジンバージョン取得デリゲート
 	ReceiveVersion ReceiveVersionDelegate;
@@ -240,6 +244,11 @@ public:
 	// その他
 	//--------------------------------
 
+	/**
+	 * @brief 対応デバイスの一覧を取得
+	 */
+	VOICEVOXUECORE_API virtual void RequestSupportedDevices() override;
+	
 	/**
 	 * @brief エンジンのバージョンを取得
 	 */

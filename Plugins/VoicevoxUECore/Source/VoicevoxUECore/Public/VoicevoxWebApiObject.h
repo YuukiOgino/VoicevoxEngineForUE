@@ -206,6 +206,11 @@ class VOICEVOXUECORE_API UVoicevoxWebApiObject : public UObject
 	//--------------------------------
 
 	/**
+	 * @brief 対応デバイスの一覧を取得
+	 */
+	void RequestSupportedDevices();
+	
+	/**
 	 * @brief エンジンのバージョンを取得
 	 */
 	void RequestVersion();

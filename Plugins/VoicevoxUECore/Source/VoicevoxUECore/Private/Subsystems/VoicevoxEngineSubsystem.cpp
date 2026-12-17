@@ -194,6 +194,14 @@ void UVoicevoxEngineSubsystem::RequestSynthesisMorphing(const FVoicevoxAudioQuer
 //--------------------------------
 
 /**
+ * @brief 対応デバイスの一覧を取得
+ */
+void UVoicevoxEngineSubsystem::RequestSupportedDevices() const
+{
+	WebInstance->RequestSupportedDevices();
+}
+
+/**
  * @brief エンジンのバージョンを取得
  */
 void UVoicevoxEngineSubsystem::RequestVersion() const
@@ -376,8 +384,16 @@ void UVoicevoxEngineSubsystem::OnReceiveMorphableTarget(FMorphableTarget Morphab
 }
 
 /**
+ * @brief 対応デバイスの一覧受信コールバック関数
+ */
+void UVoicevoxEngineSubsystem::OnReceiveSupportedDevices(FVoicevoxSupportedDevices SupportedDevices)
+{
+	ReceiveSupportedDevicesNative.Broadcast(SupportedDevices);
+	ReceiveSupportedDevices.Broadcast(SupportedDevices);
+}
+
+/**
  * @brief エンジンバージョン受信コールバック関数
- * @param Version
  */
 void UVoicevoxEngineSubsystem::OnReceiveVersion(FString Version)
 {
