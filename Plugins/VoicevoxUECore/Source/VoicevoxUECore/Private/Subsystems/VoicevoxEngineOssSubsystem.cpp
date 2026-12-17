@@ -663,8 +663,8 @@ void UVoicevoxEngineOssSubsystem::RequestSpeakers()
 void UVoicevoxEngineOssSubsystem::RequestSpeakerInfo(const FString SpeakerUuid, EVoicevoxResourceFormat Format)
 {
 	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("speaker_uuid=%s"), *SpeakerUuid);
-	QueryString.Appendf(TEXT("resource_format=%s"), *StaticEnum<EVoicevoxResourceFormat>()->GetNameStringByValue(static_cast<int64>(Format)));
+	QueryString.Appendf(TEXT("speaker_uuid=%s"), *FPlatformHttp::UrlEncode(SpeakerUuid));
+	QueryString.Appendf(TEXT("&resource_format=%s"), *StaticEnum<EVoicevoxResourceFormat>()->GetNameStringByValue(static_cast<int64>(Format)));
 	if (!CoreVersion.IsEmpty())
 	{
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
@@ -739,8 +739,8 @@ void UVoicevoxEngineOssSubsystem::RequestSingers()
 void UVoicevoxEngineOssSubsystem::RequestSingerInfo(const FString SpeakerUuid, EVoicevoxResourceFormat Format)
 {
 	FStringBuilderBase QueryString;
-	QueryString.Appendf(TEXT("speaker_uuid=%s"), *SpeakerUuid);
-	QueryString.Appendf(TEXT("resource_format=%s"), *StaticEnum<EVoicevoxResourceFormat>()->GetNameStringByValue(static_cast<int64>(Format)));
+	QueryString.Appendf(TEXT("speaker_uuid=%s"), *FPlatformHttp::UrlEncode(SpeakerUuid));
+	QueryString.Appendf(TEXT("&resource_format=%s"), *StaticEnum<EVoicevoxResourceFormat>()->GetNameStringByValue(static_cast<int64>(Format)));
 	if (!CoreVersion.IsEmpty())
 	{
 		QueryString.Appendf(TEXT("&core_version=%s"), *CoreVersion);
