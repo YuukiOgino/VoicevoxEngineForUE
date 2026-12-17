@@ -27,6 +27,10 @@ class VOICEVOXUECORE_API UAbstractLipSyncAudioComponent : public UAudioComponent
 {
 	GENERATED_BODY()
 
+	//----------------------------------------------------------------
+	// Variable
+	//----------------------------------------------------------------
+	
 	//! タスク
 	UE::Tasks::FTask TtsTask;
 
@@ -51,85 +55,6 @@ class VOICEVOXUECORE_API UAbstractLipSyncAudioComponent : public UAudioComponent
 	//! 簡易リップシンク再生をしているか
 	bool bIsPlayLipSyncSimple = false;
 	
-	/**
-	 * @brief OnAudioPlaybackPercentのコールバック
-	 * @param InComponent 
-	 * @param InSoundWave 
-	 * @param InPlaybackPercentage 
-	 */
-	void HandlePlaybackPercent(const UAudioComponent* InComponent, const USoundWave* InSoundWave, const float InPlaybackPercentage);
-
-public:
-	
-	/**
-	 * @brief BeginPlay
-	 */
-	virtual void BeginPlay() override;
-	
-	/**
-	 * @brief TickComponent
-	 * @param DeltaTime 
-	 * @param TickType 
-	 * @param ThisTickFunction 
-	 */
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
-							   FActorComponentTickFunction* ThisTickFunction) override;
-	
-	/**
-	 * @brief EndPlay 
-	 * @param EndPlayReason 
-	 */
-	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
-	
-private:
-	
-	/**
-	 * @brief AudioQueryからSoundWaveへ変換
-	 * @param [in] SpeakerType						: スピーカーID
-	 * @param [in] bEnableInterrogativeUpspeak 		: 疑問文の調整を有効にする
-	 */
-	void ToSoundWave(int64 SpeakerType, bool bEnableInterrogativeUpspeak = true);
-
-	/**
-	 * @briefテキストから音声変換を実行中かチェック
-	 * @return trueの場合はテキストから音声変換のタスク実行中
-	 */
-	bool CheckExecTts() const;
-
-	/**
-	 * @brief モーフターゲット値を初期化
-	 */
-	void InitMorphNumMap();
-
-	/**
-	 * @brief 母音のモーフターゲット値リストを更新
-	 * @param [in]Alpha : α値 
-	 * @return 母音のモーフターゲット値リスト
-	 */
-	TMap<ELipSyncVowelType, float> UpdateVowelMorphNum(float Alpha);
-
-	/**
-	 * @brief 子音のモーフターゲット値リストを更新
-	 * @param [in]Alpha : α値 
-	 * @return 子音のモーフターゲット値リスト
-	 */
-	TMap<ELipSyncVowelType, float> UpdateConsonantMorphNum(float Alpha);
-
-	/**
-	 * @brief 無音のモーフターゲット値リストを更新
-	 * @param [in]Alpha : α値 
-	 * @return 無音のモーフターゲット値リスト
-	 */	
-	TMap<ELipSyncVowelType, float> UpdatePauseMorphNum(float Alpha);
-
-protected:
-	
-	/**
-	 * @brief モーフターゲット値の通知実行
-	 * @param [in] Map : 「あいうえお」、もしくは簡易リップシンクに関わるモーフターゲット値のマップ
-	 */
-	virtual void NotificationMorphNum(TMap<ELipSyncVowelType, float> Map){}
-
 public:
 
 	//! サウンド生成完了イベント
@@ -163,11 +88,132 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category="VOICEVOX CORE|VOICEVOX ENGINE|LipSync")
 	bool bEnabledSimpleLipSync = false;
 	
+	//----------------------------------------------------------------
+	// Function
+	//----------------------------------------------------------------
+	
+	//--------------------------------
+	// コンストラクタ
+	//--------------------------------
+	
 	/**
 	 * @brief コンストラクタ
 	 */
 	UAbstractLipSyncAudioComponent();
+	
+	//--------------------------------
+	// override
+	//--------------------------------
+	
+	/**
+	 * @brief BeginPlay
+	 */
+	virtual void BeginPlay() override;
+	
+	/**
+	 * @brief TickComponent
+	 * @param DeltaTime 
+	 * @param TickType 
+	 * @param ThisTickFunction 
+	 */
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
+							   FActorComponentTickFunction* ThisTickFunction) override;
+	
+	/**
+	 * @brief EndPlay 
+	 * @param EndPlayReason 
+	 */
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	
+private:
+	
+	//--------------------------------
+	// コールバック
+	//--------------------------------
+	
+	/**
+	 * @brief OnAudioPlaybackPercentのコールバック
+	 * @param InComponent 
+	 * @param InSoundWave 
+	 * @param InPlaybackPercentage 
+	 */
+	void HandlePlaybackPercent(const UAudioComponent* InComponent, const USoundWave* InSoundWave, const float InPlaybackPercentage);
+	
+	//--------------------------------
+	// サウンド生成
+	//--------------------------------
+	
+	/**
+	 * @brief AudioQueryからSoundWaveへ変換
+	 * @param [in] SpeakerType						: スピーカーID
+	 * @param [in] bEnableInterrogativeUpspeak 		: 疑問文の調整を有効にする
+	 */
+	void ToSoundWave(int64 SpeakerType, bool bEnableInterrogativeUpspeak = true);
 
+	/**
+	 * @brief サウンドウェーブを作成
+	 * @param [in] Bytes : Wavのバイナリデータ
+	 */
+	void CreateSoundWave(TArray<uint8> Bytes);
+	
+	//--------------------------------
+	// チェック処理
+	//--------------------------------
+	
+	/**
+	 * @briefテキストから音声変換を実行中かチェック
+	 * @return trueの場合はテキストから音声変換のタスク実行中
+	 */
+	bool CheckExecTts() const;
+
+	//--------------------------------
+	// リップシンク処理
+	//--------------------------------
+	
+	/**
+	 * @brief 母音のモーフターゲット値リストを更新
+	 * @param [in]Alpha : α値 
+	 * @return 母音のモーフターゲット値リスト
+	 */
+	TMap<ELipSyncVowelType, float> UpdateVowelMorphNum(float Alpha);
+
+	/**
+	 * @brief 子音のモーフターゲット値リストを更新
+	 * @param [in]Alpha : α値 
+	 * @return 子音のモーフターゲット値リスト
+	 */
+	TMap<ELipSyncVowelType, float> UpdateConsonantMorphNum(float Alpha);
+
+	/**
+	 * @brief 無音のモーフターゲット値リストを更新
+	 * @param [in]Alpha : α値 
+	 * @return 無音のモーフターゲット値リスト
+	 */	
+	TMap<ELipSyncVowelType, float> UpdatePauseMorphNum(float Alpha);
+
+	//--------------------------------
+	// モーフターゲット関連
+	//--------------------------------
+	
+	/**
+	 * @brief モーフターゲット値を初期化
+	 */
+	void InitMorphNumMap();
+	
+protected:
+	
+	/**
+	 * @brief モーフターゲット値の通知実行
+	 * @param [in] Map : 「あいうえお」、もしくは簡易リップシンクに関わるモーフターゲット値のマップ
+	 */
+	virtual void NotificationMorphNum(TMap<ELipSyncVowelType, float> Map) {}
+
+public:
+	
+	//--------------------------------
+	// blueprint公開
+	//--------------------------------
+	
 	/**
 	 * @brief オーディオ再生とリップシンク再生を止める
 	 * @details サウンド生成中の場合、生成完了するまでスレッドを停止します。ゲームの描画が長時間止まっても問題ないタイミングで実行してください。

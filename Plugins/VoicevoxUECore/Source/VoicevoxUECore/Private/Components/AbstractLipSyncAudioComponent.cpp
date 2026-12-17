@@ -22,7 +22,7 @@ DEFINE_LOG_CATEGORY(LogVoicevoxLipSync);
 /**
  * @brief コンストラクタ
  */
-UAbstractLipSyncAudioComponent::UAbstractLipSyncAudioComponent(): AudioQuery(), NowLipSync()
+UAbstractLipSyncAudioComponent::UAbstractLipSyncAudioComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 
@@ -69,7 +69,7 @@ void UAbstractLipSyncAudioComponent::EndPlay(const EEndPlayReason::Type EndPlayR
 /**
  * @brief TickComponent
  */
-void UAbstractLipSyncAudioComponent::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+void UAbstractLipSyncAudioComponent::TickComponent(const float DeltaTime, const ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
@@ -459,7 +459,7 @@ void UAbstractLipSyncAudioComponent::PlayToText(const FString Message, const boo
 	AudioQuery.VolumeScale = VolumeScale;
 	AudioQuery.PrePhonemeLength = PrePhonemeLength;
 	AudioQuery.PostPhonemeLength = PostPhonemeLength;
-	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
+	NowLipSync = {.VowelType = ELipSyncVowelType::Non, .Length = -1.0f, .IsConsonant = false, .IsLabialOrPlosive = false};
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
 	ToSoundWave(StyleId, bEnableInterrogativeUpspeak);
 }
@@ -479,7 +479,7 @@ void UAbstractLipSyncAudioComponent::PlayToAudioQuery(const FVoicevoxAudioQuery&
 
 	InitMorphNumMap();
 	AudioQuery = Query;
-	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
+	NowLipSync = {.VowelType = ELipSyncVowelType::Non, .Length = -1.0f, .IsConsonant = false, .IsLabialOrPlosive = false};
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
 	ToSoundWave(StyleId, bEnableInterrogativeUpspeak);
 }
@@ -499,7 +499,7 @@ void UAbstractLipSyncAudioComponent::PlayToAudioQueryAsset(UVoicevoxQuery* Voice
 
 	InitMorphNumMap();
 	AudioQuery = VoicevoxQuery->VoicevoxAudioQuery;
-	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
+	NowLipSync = {.VowelType = ELipSyncVowelType::Non, .Length = -1.0f, .IsConsonant = false, .IsLabialOrPlosive = false};
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
 	ToSoundWave(VoicevoxQuery->StyleId, bEnableInterrogativeUpspeak);
 }
@@ -512,7 +512,7 @@ void UAbstractLipSyncAudioComponent::SetLipSyncDataToAudioQuery(const FVoicevoxA
 	if (GetPlayState() != EAudioComponentPlayState::Stopped) return;
 	
 	AudioQuery = Query;
-	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
+	NowLipSync = {.VowelType = ELipSyncVowelType::Non, .Length = -1.0f, .IsConsonant = false, .IsLabialOrPlosive = false};
 	// LipSyncに必要なデータを生成する
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
 	LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
@@ -528,7 +528,7 @@ void UAbstractLipSyncAudioComponent::SetLipSyncDataToAudioQueryAsset(UVoicevoxQu
 	if (GetPlayState() != EAudioComponentPlayState::Stopped) return;
 	
 	AudioQuery = VoicevoxQuery->VoicevoxAudioQuery;
-	NowLipSync = {ELipSyncVowelType::Non, -1.0f, false, false};
+	NowLipSync = {.VowelType = ELipSyncVowelType::Non, .Length = -1.0f, .IsConsonant = false, .IsLabialOrPlosive = false};
 	// LipSyncに必要なデータを生成する
 	bIsPlayLipSyncSimple = bEnabledSimpleLipSync;
 	LipSyncList = GEngine->GetEngineSubsystem<UVoicevoxLipSyncSubsystem>()->GetLipSyncList(AudioQuery, bIsPlayLipSyncSimple);
@@ -571,36 +571,44 @@ void UAbstractLipSyncAudioComponent::ToSoundWave(const int64 SpeakerType, const 
 		if (const TArray<uint8> OutputWAV = GEngine->GetEngineSubsystem<UVoicevoxCoreSubsystem>()->RunSynthesis(AudioQuery, SpeakerType, bEnableInterrogativeUpspeak);
 		!OutputWAV.IsEmpty())
 		{
-			FString ErrorMessage = "";
-			if (FWaveModInfo WaveInfo; WaveInfo.ReadWaveInfo(OutputWAV.GetData(), OutputWAV.Num(), &ErrorMessage))
-			{
-				USoundWaveProcedural* SoundWave = NewObject<USoundWaveProcedural>(USoundWaveProcedural::StaticClass());
-				const int32 ChannelCount = *WaveInfo.pChannels;
-				const int32 SizeOfSample = *WaveInfo.pBitsPerSample / 8;
-				const int32 NumSamples = WaveInfo.SampleDataSize / SizeOfSample;
-				const int32 NumFrames = NumSamples / ChannelCount;
-					
-				SoundWave->RawPCMDataSize = WaveInfo.SampleDataSize;
-				SoundWave->QueueAudio(WaveInfo.SampleDataStart, WaveInfo.SampleDataSize);
-					
-				SoundWave->Duration = static_cast<float>(NumFrames) / *WaveInfo.pSamplesPerSec;
-				SoundWave->SetSampleRate(*WaveInfo.pSamplesPerSec);
-				SoundWave->NumChannels = ChannelCount;
-				SoundWave->TotalSamples = *WaveInfo.pSamplesPerSec * SoundWave->Duration;
-				SoundWave->SoundGroup = SOUNDGROUP_Default;
-
-				SetSound(SoundWave);
-
-				if (OnCreateSoundWave.IsBound())
-				{
-					OnCreateSoundWave.Broadcast();
-				}
-
-				if (OnCreateSoundWaveNative.IsBound())
-				{
-					OnCreateSoundWaveNative.Broadcast();
-				}
-			}
+			CreateSoundWave(OutputWAV);
 		}
 	});
+}
+
+/**
+ * @brief サウンドウェーブを作成
+ */
+void UAbstractLipSyncAudioComponent::CreateSoundWave(TArray<uint8> Bytes)
+{
+	FString ErrorMessage = "";
+	if (FWaveModInfo WaveInfo; WaveInfo.ReadWaveInfo(Bytes.GetData(), Bytes.Num(), &ErrorMessage))
+	{
+		USoundWaveProcedural* SoundWave = NewObject<USoundWaveProcedural>(USoundWaveProcedural::StaticClass());
+		const int32 ChannelCount = *WaveInfo.pChannels;
+		const int32 SizeOfSample = *WaveInfo.pBitsPerSample / 8;
+		const int32 NumSamples = WaveInfo.SampleDataSize / SizeOfSample;
+		const int32 NumFrames = NumSamples / ChannelCount;
+					
+		SoundWave->RawPCMDataSize = WaveInfo.SampleDataSize;
+		SoundWave->QueueAudio(WaveInfo.SampleDataStart, WaveInfo.SampleDataSize);
+					
+		SoundWave->Duration = static_cast<float>(NumFrames) / *WaveInfo.pSamplesPerSec;
+		SoundWave->SetSampleRate(*WaveInfo.pSamplesPerSec);
+		SoundWave->NumChannels = ChannelCount;
+		SoundWave->TotalSamples = *WaveInfo.pSamplesPerSec * SoundWave->Duration;
+		SoundWave->SoundGroup = SOUNDGROUP_Default;
+
+		SetSound(SoundWave);
+
+		if (OnCreateSoundWave.IsBound())
+		{
+			OnCreateSoundWave.Broadcast();
+		}
+
+		if (OnCreateSoundWaveNative.IsBound())
+		{
+			OnCreateSoundWaveNative.Broadcast();
+		}
+	}
 }
